@@ -16,10 +16,40 @@ Detro das capacidades do programa, ele deve ser capaz de cálcular quando uma da
 > ### Instruções elementares
 > Para que o computador consiga entender o programa desenvolvido, ele deve ser incumbido das seguintes noções básicas:
 > * Capacidade de somar um número ao outro.
+> * Capacidade de subtrair um númeor ao outro.
 > * Compreenção de inequações.
-> * Compreender uma data como uma representação de três conjuntos de números distintos: (conjunto 1)/(conjunto 2)/(conjunto 3), sendo eles dias, meses e anos.
 > * O ano da data inicial não é bissexto.
 > * A soma dos dias não ira ultrapassar o próximo ano bissexto.
+>
+>Além disso, o computador deve ser capaz de analizar uma data de maneira seccionada, ou seja:
+> * Compreender uma data como uma representação de três conjuntos de números distintos: (conjunto 1)/(conjunto 2)/(conjunto 3), sendo eles dias, meses e anos.
+> * Cada mês - número do (conjunto 2) - pode armazenar um respectivo número de dias - número do (conjunto 1).
+> * Ao se ultrapassar o número limite de um determinado conjunto (número de dias em um mês, ou o número de meses em um ano) então haverá uma atualização no conjunto seguinte para alocar todos os números propriamente.
+>
+>A seguir está a definição das variáveis dias, meses e anos em formas algébricas, para facilitar os cálculos:
+>* Dias = X
+>* Meses = Y
+>* Anos = Z
+>
+> Com a leitura das datas definida, falta definir quais são os limites de cada conjunto. Eles são:
+> * Mêses
+>   * Meses com 31 dias:
+>       * 01
+>       * 03
+>       * 05
+>       * 07
+>       * 08
+>       * 10
+>       * 12
+>   * Meses com 30 dias:
+>       * 04
+>       * 06
+>       * 09
+>       * 11
+>   * Meses com 28 dias:
+>       * 02
+> * Anos
+>   * Todos os anos tem 365 dias (por definição, não serão considerados anos bissextos).
 >
 > A partir das noções básicas, o programa pode comprender as seguintes instruções elementares:
 > * `some (número 1) ao (número 2)`
@@ -28,9 +58,3 @@ Detro das capacidades do programa, ele deve ser capaz de cálcular quando uma da
 
 Segue o algoritmo:
 
-    1. Tome nota da data inicial;
-    2. Tome nota do número de dias requisitado;
-    3. Some o número de dias requisitado aos dias da data inicial;
-    4. Se 
-
-1. `oewfnofneo`
