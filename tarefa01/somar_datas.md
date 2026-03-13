@@ -54,7 +54,14 @@ Detro das capacidades do programa, ele deve ser capaz de cálcular quando uma da
 > A partir das noções básicas, o programa pode comprender as seguintes instruções elementares:
 > * `some (número 1) ao (número 2)`
 > * `O (número 1) é maior que o (número 2)?`
-> 
 
-Segue o algoritmo:
-
+### O Algoritmo
+---
+1) Tome nota da data inicial;
+2) Tome nota do número requisitado de dias;
+3) *X* <- Número de dias da data inicial;
+4) *Y* <- Mês da data inicial;
+5) *Z* <- Ano da data inicial;
+6) *Dias* <- Número requisitado de dias + *X*
+7) *Limite* <- Número máximo de dias em *Y*
+8) 
