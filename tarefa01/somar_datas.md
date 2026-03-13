@@ -66,28 +66,48 @@ Detro das capacidades do programa, ele deve ser capaz de cálcular quando uma da
 
 ### O Algoritmo
 ---
+
 * Tome nota da data inicial;
 * Tome nota do número requisitado de dias;
 * X <- Número de dias na data inicial;
 * Y <- Mês da data inicial;
 * Z <- Ano da data inicial;
-* *Dias* <- Número requisitado de dias + X;
-* *Limite* <- Número máximo de dias em Y;
-* Se *Dias* > *Limite*:
-    * Repita o seguinte até *Dias* &le; *Limite*
-        * *Dias* <- *Dias* - *Limite*
-        * Y <- Y + 1
-        * Se Y > 12:
-            * Z <- Z + 1
-            * Y <- Y - 12
-* Formule a data final no formato *Dias*/Y/Z;
-* Devolva a data final.
+* Se X, Y, Z ou o número requisitado de dias não forem inteiros positivos:
+    * Devolva a mensagem de "ERRO";
+* Se X > 31:
+    * Devolva a mensagem de "ERRO";
+* Se Y > 12:
+    * Devolva a mensagem de "ERRO";
+* D <- X + Número requisitado de dias;
+* L <- Número máximo de dias no mês;
+* Se Y = {01, 03, 05, 07, 08, 10, 12}:
+    * L = 31;
+* Se Y = {04, 06, 09, 11}:
+    * L = 30
+* Se Y = {02}:
+    * L = 28
+* Se D > L:
+    * D <- D - L
+    * Y <- Y + 1
+    * Se Y > 12:
+        * Z <- Z + 1
+        * Y <- Y - 12
+    * Volte para o início do programa;
+* Do contrário:
+    * Formule a data final no formato D/Y/Z;
+    * Devolva a data final.
 
 ## c) Soma das datas contando os dias úteis
 
 ### Definição 
-Nesse novo problema, o númeoro de dias requisitado carrega uma limitação, que impede sua soma direta no número de dias da data inicial. Nesse caso, devemos contar somento os dias úteis, ou seja, sábados e domingos devem ser desconsiderados. 
+Nesse novo problema, o númeoro de dias requisitado carrega uma limitação, que impede sua soma direta no número de dias da data inicial. Nesse caso, devemos contar somento os dias úteis, ou seja, sábados e domingos devem ser desconsiderados. Dessa maneira, o novo problema consiste em somar um número de dias à uma data inicial, contando somente os dias úteis e apresentando a nova data, acrescida dos dias, ao final do programa.
 
 ### Diferença
 A principal diferença entre os dois problemas é o fato de que devemos desconsiderar os finais de semana na contagem. Isso resulta na necessidade de mais informações de entrada para que o programa consiga calcular uma data final.\
 Um dos caminhos possíveis poderia ser um programa que peça as seguintes informações de entrada:
+* Data inicial;
+* Número de dias que serão acrescentados;
+* Dia da semana da data inicial.
+
+Com a nova informação do dias da semana, poderiamos criar um programa que some os dias até chegar no sábado, então acresente dois números extras à data, que a faria "pular" o final de semana sem utilizar da contagem de dias úteis requisitada. Isso poderia formar um loop até que a contagem não alcance o próximo sábado. Além disso, terimanos que definir os dias do ano que são feriados, de maneira que eles não sejam contados e possam ser "pulados". O mesmo vale para férias. As que ocorrem periodicamente no ano têm dias fixos, que pode ser definidos diretamente, entretando, caso os dias de férias facultativas também devam ser considerados, então deveria haver mais uma informação de entrada para isso.\
+Com isso, a saída manteria o mesmo formato do problema inicial, no qual era devolvido um dia, um mês e um ano (dia/mês/ano).
