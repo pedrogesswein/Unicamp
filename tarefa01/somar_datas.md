@@ -14,10 +14,14 @@ Detro das capacidades do programa, ele deve ser capaz de cálcular quando uma da
 ## b) Escrevendo o algoritmo
 
 > ### Instruções elementares
-> Para que o computador consiga entender o programa desenvolvido, ele deve ser incumbido das seguintes noções básicas:
-> * Capacidade de somar um número ao outro.
-> * Capacidade de subtrair um númeor ao outro.
-> * Compreenção de inequações.
+> Para que o computador consiga entender o programa desenvolvido, ele deve ser incumbido das seguintes capacidades básicas:
+> * Somatória
+> * Subtração
+> * Inequações
+> * Atribuição de valores a uma variável
+> * Atualizações no valor de uma variável
+>
+>O Programa deve ter as seguintes definições:
 > * O ano da data inicial não é bissexto.
 > * A soma dos dias não ira ultrapassar o próximo ano bissexto.
 >
@@ -49,19 +53,41 @@ Detro das capacidades do programa, ele deve ser capaz de cálcular quando uma da
 >   * Meses com 28 dias:
 >       * 02
 > * Anos
->   * Todos os anos tem 365 dias (por definição, não serão considerados anos bissextos).
+>   * Todos os anos tem 365 dias (por definição, não serão considerados anos bissextos)
+>   * Todos os anos são compostos de 12 meses
 >
 > A partir das noções básicas, o programa pode comprender as seguintes instruções elementares:
-> * `some (número 1) ao (número 2)`
-> * `O (número 1) é maior que o (número 2)?`
+> * Atribuir um valor numérico a uma variável `X <- (número)`
+> * Atualizar o valor atribuido a uma variável `X <- X + (número)`
+> * Somar uma variável a um número `(número) + X`
+> * Somar ou subtrair duas variáveis `X + Y`, `X - Y`
+> * Reconhecer inequações entre variáveis `X < Y`
+> * Reconhecer inequações entre uma variável e um número `X < 31`
 
 ### O Algoritmo
 ---
-1) Tome nota da data inicial;
-2) Tome nota do número requisitado de dias;
-3) *X* <- Número de dias da data inicial;
-4) *Y* <- Mês da data inicial;
-5) *Z* <- Ano da data inicial;
-6) *Dias* <- Número requisitado de dias + *X*
-7) *Limite* <- Número máximo de dias em *Y*
-8) 
+* Tome nota da data inicial;
+* Tome nota do número requisitado de dias;
+* X <- Número de dias na data inicial;
+* Y <- Mês da data inicial;
+* Z <- Ano da data inicial;
+* *Dias* <- Número requisitado de dias + X;
+* *Limite* <- Número máximo de dias em Y;
+* Se *Dias* > *Limite*:
+    * Repita o seguinte até *Dias* &le; *Limite*
+        * *Dias* <- *Dias* - *Limite*
+        * Y <- Y + 1
+        * Se Y > 12:
+            * Z <- Z + 1
+            * Y <- Y - 12
+* Formule a data final no formato *Dias*/Y/Z;
+* Devolva a data final.
+
+## c) Soma das datas contando os dias úteis
+
+### Definição 
+Nesse novo problema, o númeoro de dias requisitado carrega uma limitação, que impede sua soma direta no número de dias da data inicial. Nesse caso, devemos contar somento os dias úteis, ou seja, sábados e domingos devem ser desconsiderados. 
+
+### Diferença
+A principal diferença entre os dois problemas é o fato de que devemos desconsiderar os finais de semana na contagem. Isso resulta na necessidade de mais informações de entrada para que o programa consiga calcular uma data final.\
+Um dos caminhos possíveis poderia ser um programa que peça as seguintes informações de entrada:
