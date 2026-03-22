@@ -92,4 +92,11 @@ As variáveis presentes nos dois programas são
 > * **print**(contrúdo a ser exibido)
 
 ## c) Últimas questões
-* 
+* Em qual exemplo utilizamos iteração condicional?
+    > A iteração condicional foi utilizada no segundo programa, o da rotina de verificação de senha. Isso porque o comando **while** estabelece um laço baseado em uma condição, de maneira que sua duração é indefinida e dependente do estado dessa condição. Logo, essa iteração não é limitada por um valor, mas sim por uma característica qualitativa ou quantitativa, cuja frequência de mudança está fora do controle do programador. 
+* Explique se poderíamos reescrever os dois algoritmos usando **while** ou **for**.
+    > Sim.
+    >
+    > No primeiro caso, o uso do **while** pode substituir o **for**...**in**... se ele significar "enquanto houver termos a serem processados na lista". Dessa maneira, o comando tratará de todos os itens do conjunto e, quando acabarem, o programa continuará normalmente.
+    >
+    > No segundo caso, o **for**...**in**... também pode ser usado no lugar no **while**. Afinal, a verificação de senha é limitada a 4 tentativas, logo, basta criar um conjunto de quatro itens, e iterar o laço 4 vezes, parando quando a senha digitada for igual a senha da entrada, ou os itens da lista acabarem, e o programa devolver "ERRO".
