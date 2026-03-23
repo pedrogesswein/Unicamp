@@ -39,4 +39,4 @@ else:
             print("Não há crescimento exponencial, ajuste a temperatura.")
         else:
             tempo_de_duplicação = math.log(2, r)
-            print(f"Tempo de duplicação: {tempo_de_duplicação:0.1f} minutos.")
+            print(f"Tempo de duplicação: {tempo_de_duplicação:0.1f} minutos")
