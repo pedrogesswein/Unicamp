@@ -30,7 +30,7 @@ else:
     if temperatura_ambiente < tmin:
         print("Temperatura muito baixa, aqueça a incubadora.")
     elif temperatura_ambiente > tmax:
-        print("temperatura muito alta, esfrie a incubadora.")
+        print("Temperatura muito alta, esfrie a incubadora.")
     elif tmin <= temperatura_ambiente <= tmax:
         rmax = 1.03526
         r = rmax*math.e**(-((temperatura_ambiente - topt)**2)/(topt**2))
