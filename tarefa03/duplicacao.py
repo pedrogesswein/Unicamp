@@ -1,6 +1,6 @@
 import math
 
-tipo = str(input("Tipo da bactéria: "))
+tipo = str(input("Tipo de bactéria: "))
 temperatura_ambiente = float(input("Temperatura ambiente: "))
 
 psicrofilos = (tipo == "Psicrófilos") or (tipo == "psicrófilos") or (tipo == "psicrófilo") or (tipo == "psicrofilos") or (tipo == "psicrofilo") or (tipo == "Psicrofilos") or (tipo == "Psicrofilo") or (tipo == "Psicrófilo")
