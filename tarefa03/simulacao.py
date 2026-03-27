@@ -42,8 +42,7 @@ else:
 print(f"Após {t_decorrido} minutos: {n}")
 while duracao > 0 and w >= 1:
     t_decorrido += 1
-    if duracao - t_decorrido > 0:
-        duracao -= 1
+    duracao -= 1
         
     r = rmax*math.e**(-((temperatura - topt)**2)/(topt**2))
     n = int(n*r)
@@ -57,8 +56,7 @@ while duracao > 0 and w >= 1:
 
 while duracao > 0 and w < 1:
     t_decorrido += 1
-    if duracao - t_decorrido > 0:
-        duracao -= 1
+    duracao -= 1
 
     r = rmax*math.e**(-((temperatura - topt)**2)/(topt**2))
     n = int(n*w*r)
