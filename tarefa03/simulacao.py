@@ -1,0 +1,75 @@
+# Entradas: 
+# - Nome do tipo da bactéria;
+# - Duração total do experimento;
+# - Temperatura ambiente;
+# - Saturação inicial da placa (sempre > 1);
+# - A população inicial.
+# - Saídas:
+# - Tempo decorrido em minutos;
+# - População atual a cada minuto;
+#       - Seja aumentando ou diminuindo;
+# - Mensagem: População extinta:
+#       - População total for < 1;
+
+import math
+
+tipo = str(input())
+duracao = float(input())
+temperatura = float(input())
+w = float(input())
+n = int(input())
+
+psicrofilos = (tipo == "Psicrófilos") or (tipo == "psicrófilos") or (tipo == "psicrófilo") or (tipo == "psicrofilos") or (tipo == "psicrofilo") or (tipo == "Psicrofilos") or (tipo == "Psicrofilo") or (tipo == "Psicrófilo")
+mesofilos = (tipo == "Mesófilos") or (tipo == "mesófilos") or (tipo == "mesofilos") or (tipo == "mesófilo") or (tipo == "mesofilo") or (tipo == "Mesofilos") or (tipo == "Mesófilo") or (tipo == "Mesofilo")
+termofilo = (tipo == "Termófilo") or (tipo == "termófilo") or (tipo == "termófilos") or (tipo == "termofilo") or (tipo == "termofilos") or (tipo == "Termófilos") or (tipo == "Termofilo") or (tipo == "Termofilos")
+
+rmax = 1.03526
+topt = 0
+t_decorrido = 0
+alpha = 0.97
+beta = 1.6*(10**(-10))
+
+if not (psicrofilos or mesofilos or termofilo):
+    print("O nome da bactéria está errado. ")
+else:
+    if psicrofilos:
+        topt = 10
+    elif mesofilos:
+        topt = 35
+    elif termofilo:
+        topt = 75
+
+print(f"Após {t_decorrido} minutos: {n}")
+while duracao > 0 and w >= 1:
+    t_decorrido += 1
+    if duracao - t_decorrido > 0:
+        duracao -= 1
+        
+    r = rmax*math.e**(-((temperatura - topt)**2)/(topt**2))
+    n = n*r
+
+    if alpha*w >= beta*n:
+        w = alpha*w - beta*n
+    else:
+        w = 0
+
+    print(f"Após {t_decorrido} minutos: {n}")
+
+while duracao > 0 and w < 1:
+    t_decorrido += 1
+    if duracao - t_decorrido > 0:
+        duracao -= 1
+
+    r = rmax*math.e**(-((temperatura - topt)**2)/(topt**2))
+    n = n*w*r
+
+    if alpha*w >= beta*n:
+        w = alpha*w - beta*n
+    else:
+        w = 0
+    
+    if n > 0:
+        print(f"Após {t_decorrido} minutos: {n}")
+    else:
+        print("População extinta.")
+        duracao = 0
