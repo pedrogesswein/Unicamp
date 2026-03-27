@@ -46,7 +46,7 @@ while duracao > 0 and w >= 1:
         duracao -= 1
         
     r = rmax*math.e**(-((temperatura - topt)**2)/(topt**2))
-    n = n*r
+    n = int(n*r)
 
     if alpha*w >= beta*n:
         w = alpha*w - beta*n
@@ -61,14 +61,14 @@ while duracao > 0 and w < 1:
         duracao -= 1
 
     r = rmax*math.e**(-((temperatura - topt)**2)/(topt**2))
-    n = n*w*r
+    n = int(n*w*r)
 
     if alpha*w >= beta*n:
         w = alpha*w - beta*n
     else:
         w = 0
     
-    if n > 0:
+    if n >= 1:
         print(f"Após {t_decorrido} minutos: {n}")
     else:
         print("População extinta.")
