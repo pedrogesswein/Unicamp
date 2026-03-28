@@ -39,13 +39,24 @@ else:
     elif termofilo:
         topt = 75
 
-print(f"Após {t_decorrido} minutos: {n}")
-while duracao > 0 and w >= 1:
+if w < 1:
+    print("Saturação inicial insuficiente")
+    duracao = 0
+elif n < 1:
+    print("População extinta.")
+else:
+    print(f"Após {t_decorrido} minutos: {n}")
+
+while duracao > 0 and w >= 1 and n >=1:
     t_decorrido += 1
     duracao -= 1
         
     r = rmax*math.e**(-((temperatura - topt)**2)/(topt**2))
-    n = int(n*r)
+    
+    if n*r < int(n*r):
+        n = int(n*r) -1
+    else:
+        n = int(n*r)
 
     if alpha*w >= beta*n:
         w = alpha*w - beta*n
@@ -54,12 +65,16 @@ while duracao > 0 and w >= 1:
 
     print(f"Após {t_decorrido} minutos: {n}")
 
-while duracao > 0 and w < 1:
+while duracao > 0 and w < 1 and n >= 1:
     t_decorrido += 1
     duracao -= 1
 
     r = rmax*math.e**(-((temperatura - topt)**2)/(topt**2))
-    n = int(n*w*r)
+    
+    if n*w*r < int(n*w*r):
+        n = int(n*w*r) -1
+    else:
+        n = int(n*w*r)
 
     if alpha*w >= beta*n:
         w = alpha*w - beta*n
