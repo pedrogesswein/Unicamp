@@ -47,42 +47,47 @@ elif n < 1:
 else:
     print(f"Após {t_decorrido} minutos: {n}")
 
-while duracao > 0 and w >= 1 and n >=1:
-    t_decorrido += 1
-    duracao -= 1
+while duracao > 0 and n >=1:
+    if w >=1:
+        t_decorrido += 1
+        duracao -= 1
         
-    r = rmax*math.e**(-((temperatura - topt)**2)/(topt**2))
-    
-    if n*r < int(n*r):
-        n = int(n*r) -1
-    else:
-        n = int(n*r)
+        r = rmax*math.e**(-((temperatura - topt)**2)/(topt**2))
+        n_antigo = n
 
-    if alpha*w >= beta*n:
-        w = alpha*w - beta*n
-    else:
-        w = 0
+        # Caso n*r arredonde para cima:
+        if n*r < int(n*r):
+            n = int(n*r) -1
+        else:
+            n = int(n*r)
 
-    print(f"Após {t_decorrido} minutos: {n}")
+        # O novo w deve ser calculado a partir do w antigo e do n antigo!!:
+        if alpha*w >= beta*n_antigo:
+            w = alpha*w - beta*n_antigo
+        else:
+            w = 0
 
-while duracao > 0 and w < 1 and n >= 1:
-    t_decorrido += 1
-    duracao -= 1
-
-    r = rmax*math.e**(-((temperatura - topt)**2)/(topt**2))
-    
-    if n*w*r < int(n*w*r):
-        n = int(n*w*r) -1
-    else:
-        n = int(n*w*r)
-
-    if alpha*w >= beta*n:
-        w = alpha*w - beta*n
-    else:
-        w = 0
-    
-    if n >= 1:
         print(f"Após {t_decorrido} minutos: {n}")
-    else:
-        print("População extinta.")
-        duracao = 0
+
+    elif w < 1:
+        t_decorrido += 1
+        duracao -= 1
+
+        r = rmax*math.e**(-((temperatura - topt)**2)/(topt**2))
+        n_antigo = n
+
+        if n*w*r < int(n*w*r):
+            n = int(n*w*r) -1
+        else:
+            n = int(n*w*r)
+
+        if alpha*w >= beta*n_antigo:
+            w = alpha*w - beta*n_antigo
+        else:
+            w = 0
+    
+        if n >= 1:
+            print(f"Após {t_decorrido} minutos: {n}")
+        else:
+            print("População extinta.")
+            duracao = 0
