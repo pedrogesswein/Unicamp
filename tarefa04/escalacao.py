@@ -32,46 +32,51 @@ for i in range(n_de_dados):
     jogos.append(data)
     gols.append(pontos)
 
-    gols_jogadores = []
-    for g in gols:
-        gols_jogadores.append(g)
-
 if i > 0:
     escalados = input().split()
     contagem = -1
+    jogos_distintos = []
+    pontuacao_jogo = []
 
-    for dia in jogos:
-        jogos_distintos = []
-        pontuacao_jogo = []
-
-        if dia not in jogos_distintos:
+    gols_jogadores = []
+    for g in gols:
+        gols_jogadores.append(g)
+    
+    j = len(jogos)
+    for x in range(j):
+        if jogos[0] not in jogos_distintos:
             contagem += 1
-            jogos_distintos.append(dia)
+            jogos_distintos.append(jogos[0])
             pontuacao_jogo.append(gols[0])
             gols.pop(0)
-            jogos.pop(contagem)
-            
+            jogos.pop(0)
+
         else:
-            jogos.pop(contagem)
-            pontuacao_jogo[contagem] += gols[0]
-            gols.pop(0)
+            for y in range(contagem):
+                if jogos[0] == jogos_distintos[y]:
+                    jogos.pop(0)
+                    pontuacao_jogo[y] += gols[0]
+                    gols.pop(0)
 
     contagem = -1
-    for p in jogadores:
-        jogadores_distintos = []
-        pontuacao_jogador = []
-
-        if p not in jogadores_distintos:
+    jogadores_distintos = []
+    pontuacao_jogador = []
+    
+    w = len(jogadores)
+    for z in range(w):
+        if jogadores[0] not in jogadores_distintos:
             contagem += 1
-            jogadores_distintos.append(p)
+            jogadores_distintos.append(jogadores[0])
             pontuacao_jogador.append(gols_jogadores[0])
             gols_jogadores.pop(0)
-            jogadores.pop(contagem)
+            jogadores.pop(0)
 
         else:
-            jogadores.pop(contagem)
-            pontuacao_jogador[contagem] += gols_jogadores[0]
-            gols_jogadores.pop(0)
+            for h in range(contagem):
+                if jogadores == jogadores_distintos[h]:    
+                    jogadores.pop(0)
+                    pontuacao_jogador[h] += gols_jogadores[0]
+                    gols_jogadores.pop(0)
 
     print(jogos_distintos)
     print(pontuacao_jogo)
