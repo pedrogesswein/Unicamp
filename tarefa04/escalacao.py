@@ -61,10 +61,12 @@ if n_de_dados > 0:
     contagem_jogadores = 0
     jogadores_distintos = []
     pontuacao_jogador = []
+    participacao_total = []
     
     while jogadores:
         if jogadores[0] not in jogadores_distintos:
             contagem_jogadores += 1
+            participacao_total.append(1)
             jogadores_distintos.append(jogadores[0])
             pontuacao_jogador.append(gols_jogadores[0])
             gols_jogadores.pop(0)
@@ -74,6 +76,7 @@ if n_de_dados > 0:
             for h in range(contagem_jogadores):
                 if jogadores[0] == jogadores_distintos[h]:    
                     jogadores.pop(0)
+                    participacao_total[h] += 1
                     pontuacao_jogador[h] += gols_jogadores[0]
                     gols_jogadores.pop(0)
 
@@ -91,7 +94,7 @@ if n_de_dados > 0:
             n_player = len(jogadores_distintos)
             for p in range(n_player):
                 if escalado == jogadores_distintos[p]:
-                  media_de_gols = (pontuacao_jogador[p])/(contagem_jogos)
+                  media_de_gols = (pontuacao_jogador[p])/(participacao_total[p])
         
             medias.append(media_de_gols)
             gols_esperados = sum(medias)
