@@ -34,7 +34,7 @@ for i in range(n_de_dados):
 
 if i > 0:
     escalados = input().split()
-    contagem = -1
+    contagem = 0
     jogos_distintos = []
     pontuacao_jogo = []
 
@@ -42,8 +42,7 @@ if i > 0:
     for g in gols:
         gols_jogadores.append(g)
     
-    j = len(jogos)
-    for x in range(j):
+    while jogos:
         if jogos[0] not in jogos_distintos:
             contagem += 1
             jogos_distintos.append(jogos[0])
@@ -58,12 +57,11 @@ if i > 0:
                     pontuacao_jogo[y] += gols[0]
                     gols.pop(0)
 
-    contagem = -1
+    contagem = 0
     jogadores_distintos = []
     pontuacao_jogador = []
     
-    w = len(jogadores)
-    for z in range(w):
+    while jogadores:
         if jogadores[0] not in jogadores_distintos:
             contagem += 1
             jogadores_distintos.append(jogadores[0])
@@ -73,12 +71,27 @@ if i > 0:
 
         else:
             for h in range(contagem):
-                if jogadores == jogadores_distintos[h]:    
+                if jogadores[0] == jogadores_distintos[h]:    
                     jogadores.pop(0)
                     pontuacao_jogador[h] += gols_jogadores[0]
                     gols_jogadores.pop(0)
 
-    print(jogos_distintos)
-    print(pontuacao_jogo)
-    print(jogadores_distintos)
-    print(pontuacao_jogador)
+    maior_pts = 0
+    for pts in pontuacao_jogo:
+        if pts > maior_pts:
+            maior_pts = pts
+    print(f"Melhor placar recente: {maior_pts}")
+
+    gols_esperados = 0
+    media_de_gols = 0
+    medias = []
+    for escalado in escalados:
+        n_player = len(jogadores_distintos)
+        for p in range(n_player):
+            if escalado == jogadores_distintos[p]:
+                media_de_gols = (pontuacao_jogador[p])/(contagem)
+        
+        medias.append(media_de_gols)
+        gols_esperados = sum(medias)
+
+    print(f"Número de gols esperados: {gols_esperados}")
