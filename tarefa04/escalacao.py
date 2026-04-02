@@ -87,12 +87,13 @@ if n_de_dados > 0:
     media_de_gols = 0
     medias = []
     for escalado in escalados:
-        n_player = len(jogadores_distintos)
-        for p in range(n_player):
-            if escalado == jogadores_distintos[p]:
-                media_de_gols = (pontuacao_jogador[p])/(contagem_jogos)
+        if escalado in jogadores_distintos:
+            n_player = len(jogadores_distintos)
+            for p in range(n_player):
+                if escalado == jogadores_distintos[p]:
+                  media_de_gols = (pontuacao_jogador[p])/(contagem_jogos)
         
-        medias.append(media_de_gols)
-        gols_esperados = sum(medias)
+            medias.append(media_de_gols)
+            gols_esperados = sum(medias)
 
     print(f"Número de gols esperados: {gols_esperados}")
