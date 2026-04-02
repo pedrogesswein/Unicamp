@@ -14,35 +14,66 @@
 #   - Maior número de gols em uma partida recente;
 #   - Número de gols esperado.
 
-gols = 0
-data = 0
-pontuacao = 0
+jogadores = []
+jogos = []
+gols = []
 
 n_de_dados = int(input())
+
 for i in range(n_de_dados):
-    mesmo_jogo = True
-
-    gols_antes = gols
-    data_antes = data
-    pontuacao_antes = pontuacao
-
     dados = input()
-    jogador, data, gols = dados.split()
+    atleta, data, pontos = dados.split()
+
+    atleta = str(atleta)
+    data = str(data)
+    pontos = int(pontos)
     
+    jogadores.append(atleta)
+    jogos.append(data)
+    gols.append(pontos)
 
+    gols_jogadores = []
+    for g in gols:
+        gols_jogadores.append(g)
 
+if i > 0:
+    escalados = input().split()
+    contagem = -1
 
+    for dia in jogos:
+        jogos_distintos = []
+        pontuacao_jogo = []
 
-    if data != data_antes:
-        mesmo_jogo = False
-        pontuacao = gols_antes + gols + pontuacao_antes
-    
-    if data != data_antes and i > 1:
-        
+        if dia not in jogos_distintos:
+            contagem += 1
+            jogos_distintos.append(dia)
+            pontuacao_jogo.append(gols[0])
+            gols.pop(0)
+            jogos.pop(contagem)
+            
+        else:
+            jogos.pop(contagem)
+            pontuacao_jogo[contagem] += gols[0]
+            gols.pop(0)
 
+    contagem = -1
+    for p in jogadores:
+        jogadores_distintos = []
+        pontuacao_jogador = []
 
+        if p not in jogadores_distintos:
+            contagem += 1
+            jogadores_distintos.append(p)
+            pontuacao_jogador.append(gols_jogadores[0])
+            gols_jogadores.pop(0)
+            jogadores.pop(contagem)
 
+        else:
+            jogadores.pop(contagem)
+            pontuacao_jogador[contagem] += gols_jogadores[0]
+            gols_jogadores.pop(0)
 
-escalados = input().split()
-
-
+    print(jogos_distintos)
+    print(pontuacao_jogo)
+    print(jogadores_distintos)
+    print(pontuacao_jogador)
