@@ -14,12 +14,11 @@
 #   - Maior número de gols em uma partida recente;
 #   - Número de gols esperado.
 
+# Aqui é um bloco para separar e classificar as informações de uma única linha de entrada.
 jogadores = []
 jogos = []
 gols = []
-
 n_de_dados = int(input())
-
 for i in range(n_de_dados):
     dados = input()
     atleta, data, pontos = dados.split()
@@ -35,14 +34,18 @@ for i in range(n_de_dados):
 escalados = input().split()
 
 if n_de_dados > 0:
-    contagem_jogos = 0
-    jogos_distintos = []
-    pontuacao_jogo = []
-
+    
+    # Como eu dou .pop() nos elementos de gols[], decidi duplicar a lista para usá-la novamente.
     gols_jogadores = []
     for g in gols:
         gols_jogadores.append(g)
     
+    # Aqui eu crio uma nova lista que separa as datas em jogos distintos, ao mesmo tempo que contabiliza a pontuação atrelada àquela partida.
+    # Esse bloco vai relacionar os jogos e as pontuações independentemente da ordem de entrada.
+    contagem_jogos = 0
+    jogos_distintos = []
+    pontuacao_jogo = []
+
     while jogos:
         if jogos[0] not in jogos_distintos:
             contagem_jogos += 1
@@ -53,16 +56,19 @@ if n_de_dados > 0:
 
         else:
             for y in range(contagem_jogos):
-                if jogos[0] == jogos_distintos[y]:
-                    jogos.pop(0)
-                    pontuacao_jogo[y] += gols[0]
-                    gols.pop(0)
+                if jogos:
+                    if jogos[0] == jogos_distintos[y]:
+                        jogos.pop(0)
+                        pontuacao_jogo[y] += gols[0]
+                        gols.pop(0)
 
+    # Semelhante ao bloco anterioir, aqui eu separo os jogadores distintos e contabilizo quantos gols cada um fez.
+    # Essa contabilização se baseia no fato das listas jogadores_distintos[] e pontuacao_jogadores[] serem paralelas.
+    # Aqui, o funcionamento também independe da ordem das entradas.
     contagem_jogadores = 0
     jogadores_distintos = []
     pontuacao_jogador = []
     participacao_total = []
-    
     while jogadores:
         if jogadores[0] not in jogadores_distintos:
             contagem_jogadores += 1
@@ -74,20 +80,25 @@ if n_de_dados > 0:
 
         else:
             for h in range(contagem_jogadores):
-                if jogadores[0] == jogadores_distintos[h]:    
-                    jogadores.pop(0)
-                    participacao_total[h] += 1
-                    pontuacao_jogador[h] += gols_jogadores[0]
-                    gols_jogadores.pop(0)
+                if jogadores:
+                    if jogadores[0] == jogadores_distintos[h]:    
+                        jogadores.pop(0)
+                        participacao_total[h] += 1
+                        pontuacao_jogador[h] += gols_jogadores[0]
+                        gols_jogadores.pop(0)
 
+    # Nesse bloco eu parto do fato que a lista pontuacao_jogo[] é paralela a lista jogos_distintos[].
+    # Isso significa que cada item na primeira lista corresponde a um jogo diferente. Logo, basta filtrar o maior.
     maior_pts = 0
     for pts in pontuacao_jogo:
         if pts > maior_pts:
             maior_pts = pts
     print(f"Melhor placar recente: {maior_pts}")
 
+    # Em seguida eu analiso a entrada dos jogadores escalados para saber se existem dados acerca das suas participações.
+    # Com essa informação, eu as listas pontuacao_jogador[] e participacao_total[] para calcular a média de gols desse jogador.
+    # Essas duas listas são paralelas entre si e também com a lista jogadores_distintos.
     gols_esperados = 0
-    media_de_gols = 0
     medias = []
     for escalado in escalados:
         if escalado in jogadores_distintos:
