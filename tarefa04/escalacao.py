@@ -32,8 +32,9 @@ for i in range(n_de_dados):
     jogos.append(data)
     gols.append(pontos)
 
-if i > 0:
-    escalados = input().split()
+escalados = input().split()
+
+if n_de_dados > 0:
     contagem = 0
     jogos_distintos = []
     pontuacao_jogo = []
