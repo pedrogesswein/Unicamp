@@ -20,8 +20,8 @@ while True:
     try:
         jogador, media_gols_jogador, media_assistencias_jogador = input().split()
         jogadores.append(jogador)
-        media_gols.append(media_gols_jogador)
-        media_assistencias.append(media_assistencias_jogador)
+        media_gols.append(float(media_gols_jogador))
+        media_assistencias.append(float(media_assistencias_jogador))
 
     except EOFError:
         break
@@ -41,48 +41,48 @@ else:
             if (i != j) and (d not in duplas): 
                 duplas.append(d)
             
-                if media_gols[i] >= media_gols[j]:
-                    atacante = media_gols[i]
-                else:
-                    atacante = media_gols[j]
-            
-                if media_assistencias[i] >= media_assistencias[j]:
-                    meia = media_assistencias[i]
-                else:
-                    meia = media_assistencias[j]
-           
-                desempate.append(meia)
+                if media_gols[i] > media_gols[j]:
+                    p_atacante = media_gols[i]
+                    p_meia = media_assistencias[j]
+                
+                elif media_gols[i] < media_gols[j]:
+                    p_atacante = media_gols[j]
+                    p_meia = media_assistencias[i]
 
-                if atacante >= meia:
-                    gols_esperados.append(meia)
                 else:
-                    gols_esperados.append(atacante)
+                    if media_assistencias[i] >= media_assistencias[j]:
+                        p_meia = media_assistencias[i]
+                        p_atacante = media_gols[j]
+                    
+                    elif media_assistencias[i] < media_assistencias[j]:
+                        p_meia = media_assistencias[j]
+                        p_atacante = media_gols[i]
+            
+                desempate.append(p_meia)
+
+                if p_atacante >= p_meia:
+                    gols_esperados.append(p_meia)
+                else:
+                    gols_esperados.append(p_atacante)
 
     melhor_dupla = []
     mais_gols_esperados = 0
+    desempate_atual = 0
     p = len(duplas)
     for x in range(p):
-        for y in range(p):
-            if (x != y):
-                if gols_esperados[x] > gols_esperados[y]:
-                    m = gols_esperados[x]
-                elif gols_esperados[x] < gols_esperados[y]:
-                    m = gols_esperados[y]
-                else:
-                    if desempate[x] > desempate [y]:
-                        m = gols_esperados[x]
-                    elif desempate[x] < desempate [y]:
-                        m = gols_esperados[y]
-                    else: 
-                        print("Impossível estimar segundo os critérios dados.")
-                
-                if m > mais_gols_esperados:
-                    if m == gols_esperados[x]:             
-                        mais_gols_esperados = m
-                        melhor_dupla.append(duplas[x])
+        if gols_esperados[x] > mais_gols_esperados:
+            mais_gols_esperados = gols_esperados[x]
+            desempate_atual = desempate[x]
+            melhor_dupla.append(duplas[x])
 
-                        w = len(melhor_dupla)
-                        if w > 1:
-                            melhor_dupla.pop(0)
-    
+        elif gols_esperados[x] == mais_gols_esperados:
+            if desempate[x] > desempate_atual:
+                mais_gols_esperados = gols_esperados[x]
+                desempate_atual = desempate[x]
+                melhor_dupla.append(duplas[x])
+
+        y = len(melhor_dupla)
+        if y > 1:
+            melhor_dupla.pop(0)
+        
     print(f"Melhor dupla tem {melhor_dupla[0]} com {mais_gols_esperados} gols esperados.")
