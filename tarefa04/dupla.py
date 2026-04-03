@@ -14,6 +14,8 @@
 #   - Uma linha com os nomes da melhor dupla e o n_de_gols_esperados.
 #   - O meia deve vir antes do atacante. 
 
+# Nesse bloco eu estabeleço um loop de input(), que só irá parar após um comando direto do usuário. 
+# Também separo as informações do input() em suas respectivas categorias.
 jogadores = []
 media_gols = []
 media_assistencias = []
@@ -27,20 +29,23 @@ while True:
     except EOFError:
         break
 
+# Aqui eu começo o processo de formação de duplas.
 n = len(jogadores)
 if n < 2:
     print("Não há dados suficienntes para estimar a melhor dupla.")
 
 else:
+    # Nessa parte, eu analiso a lista jogadores[] e crio uma nova dupla a cada dois jogadores.
     duplas = []
     desempate = []
     gols_esperados = []
     for i in range(n):
         for j in range(n):
             d = f"{jogadores[i]} e {jogadores[j]}"
-
-            if (i != j) and (d not in duplas): 
             
+            if (i != j) and (d not in duplas): 
+                
+                # Aqui eu separo a posição de cada jogador na dupla com base nas estatísticas dadas.
                 if media_gols[i] > media_gols[j]:
                     p_atacante = media_gols[i]
                     p_meia = media_assistencias[j]
@@ -58,19 +63,23 @@ else:
                         p_meia = media_assistencias[j]
                         p_atacante = media_gols[i]
             
+                # Aqui eu re-organiso a ordem dos jogadores na dupla, de maneira que o meia apareça primeiro na saída. 
                 if p_atacante == media_gols[i]:
                     d = f"{jogadores[j]} e {jogadores[i]}"
                 else:
                     d = f"{jogadores[i]} e {jogadores[j]}"
                 duplas.append(d)
 
+                # Aqui eu defino o critério de desempate que será utilizado posteriormente.
+                # Também comparo as estatísticas dos jogadores da dupla para estimar o n° de gols esperados, do jeito requisitado. 
                 desempate.append(p_meia)
-
                 if p_atacante >= p_meia:
                     gols_esperados.append(p_meia)
                 else:
                     gols_esperados.append(p_atacante)
 
+    # Nesse bloco eu filtro a melhor dupla dentre todas as duplas possíveis, montadas com os jogadores dados na entrada.
+    # Para realizar essa filtragem, eu comparo o n° de gols estimados de cada dupla e mantenho guardada somente aquela com o maior valor. 
     melhor_dupla = []
     mais_gols_esperados = 0
     desempate_atual = 0
