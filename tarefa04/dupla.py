@@ -11,7 +11,8 @@
 #   - Cada linha tem um nome, o n_médio_de_gols e o n_médio_de_assistências;
 #   - As informações são separadas por espaços. 
 # Saída:
-#   - Uma linha com os nomes da melhor dupla e o n_de_gols_esperados. 
+#   - Uma linha com os nomes da melhor dupla e o n_de_gols_esperados.
+#   - O meia deve vir antes do atacante. 
 
 jogadores = []
 media_gols = []
@@ -39,7 +40,6 @@ else:
             d = f"{jogadores[i]} e {jogadores[j]}"
 
             if (i != j) and (d not in duplas): 
-                duplas.append(d)
             
                 if media_gols[i] > media_gols[j]:
                     p_atacante = media_gols[i]
@@ -58,6 +58,12 @@ else:
                         p_meia = media_assistencias[j]
                         p_atacante = media_gols[i]
             
+                if p_atacante == media_gols[i]:
+                    d = f"{jogadores[j]} e {jogadores[i]}"
+                else:
+                    d = f"{jogadores[i]} e {jogadores[j]}"
+                duplas.append(d)
+
                 desempate.append(p_meia)
 
                 if p_atacante >= p_meia:
