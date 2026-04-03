@@ -52,7 +52,59 @@ else:
 
     combinacoes_totais = combinacoes/(2*fatorial)
         
-print(combinacoes_totais)
+duplas = []
+desempate = []
+gols_esperados = []
+n = len(jogadores)
+for i in range(n):
+    for j in range(n):
+        d = f"{jogadores[i]} e {jogadores[j]}"
+
+        if (i != j) and (d not in duplas): 
+            duplas.append(d)
+            
+            if media_gols[i] >= media_gols[j]:
+                atacante = media_gols[i]
+            else:
+                atacante = media_gols[j]
+            
+            if media_assistencias[i] >= media_assistencias[j]:
+                meia = media_assistencias[i]
+            else:
+                meia = media_assistencias[j]
+           
+            desempate.append(meia)
+
+            if atacante > meia:
+                gols_esperados.append(meia)
+            else:
+                gols_esperados.append(atacante)
+                
+            mg = media_gols[i] + media_gols[j]
+            ma = media_assistencias[i] + media_assistencias[j]
+            mfinal_gols.append(mg)
+            mfinal_assistencias.append(ma)
+
+maior_ma = 0
+maior_mg = 0
+melhor_dupla = []
+p = len(duplas)
+for h in range(p):
+    if (mfinal_gols[h] > maior_mg) or (mfinal_assistencias[h] > maior_ma):
+        maior_mg = mfinal_gols[h]
+        maior_ma = mfinal_assistencias[h]
+        melhor_dupla.append(duplas[h])
+
+    elif 
+
+        x = len(melhor_dupla)
+        if x > 1:
+            melhor_dupla.pop(0)
+
+print(f"Melhor dupla tem {melhor_dupla[0]} com ")
+
+
+
             
 
 
