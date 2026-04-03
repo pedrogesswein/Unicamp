@@ -26,3 +26,35 @@ while True:
     except EOFError:
         break
 
+n = len(jogadores)
+if n < 2:
+    print("Não há dados suficienntes para estimar a melhor dupla.")
+
+else:
+    combinacoes = 1
+    fatorial = 1
+    if n % 2 == 0:
+        if n != 2:
+            for f in range(2, (n-1), 2):
+                fatorial *= (f - 1)*f
+            for i in range(2, (n + 1), 2):
+                combinacoes *= ((i - 1)*i)
+    
+    elif n == 3:
+        for i in range(3, (n + 1), 2):
+            combinacoes *= ((i - 1)*i)
+    
+    else:
+        for f in range(3, (n-1), 2):
+            fatorial *= (f - 1)*f
+        for i in range(3, (n + 1), 2):
+            combinacoes = combinacoes*((i - 1)*i)
+
+    combinacoes_totais = combinacoes/(2*fatorial)
+        
+print(combinacoes_totais)
+            
+
+
+
+
