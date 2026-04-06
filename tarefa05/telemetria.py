@@ -1,3 +1,5 @@
+import math
+
 def ler_trajetoria():
     """
     Lê os dados de telemetria da entrada padrão.
@@ -32,6 +34,8 @@ def distancia(x1, y1, x2, y2):
     Exemplo: distancia(0, 0, 3, 4) devolve 5.0.
     """
 
+    distancia = math.sqrt((x2 - x1)**2 + (y2 - y1)**2)
+    
 
 def detectar_corrompidas(leituras, v_max):
     """
@@ -43,6 +47,27 @@ def detectar_corrompidas(leituras, v_max):
 
     Exemplo de uso: corrompidas = detectar_corrompidas(leituras, v_max)
     """
+
+    status = []
+    q = len(leituras)
+    for h in range(q):
+        corrompida = False
+        if h == 1 or h == q:
+            continue
+
+        else:
+            c1 = leituras[h - 1]
+            c2 = leituras[h]
+
+            v = (distancia(c1[1], c1[2], c2[1], c2[2]))/(c2[0] - c1[0])
+            if v > v_max:
+                corrompida = True
+            else:
+                continue
+
+        status.append(corrompida)
+    
+    return status
 
 
 def interpolar(xa, ya, ta, xb, yb, tb, t):
