@@ -8,6 +8,21 @@ def ler_trajetoria():
     Exemplo de uso: v_max, leituras = ler_trajetoria()
     """
 
+    N = int(input())
+    v_max = float(input())
+    tuplas = []
+    for l in range(N):
+        t, coordenada_x, coordenada_y = input().split()
+
+        float(t)
+        float(coordenada_x)
+        float(coordenada_y)
+
+        ponto = (t, coordenada_x, coordenada_y)
+        tuplas.append(ponto)
+    
+    return v_max, tuplas
+    
 
 def distancia(x1, y1, x2, y2):
     """
