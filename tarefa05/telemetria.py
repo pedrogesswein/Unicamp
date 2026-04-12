@@ -13,12 +13,12 @@ def ler_trajetoria():
     N = int(input())
     v_max = float(input())
     tuplas = []
-    for l in range(N):
+    for n in range(N):
         t, coordenada_x, coordenada_y = input().split()
 
-        float(t)
-        float(coordenada_x)
-        float(coordenada_y)
+        t = float(t)
+        coordenada_x = float(coordenada_x)
+        coordenada_y = float(coordenada_y)
 
         ponto = (t, coordenada_x, coordenada_y)
         tuplas.append(ponto)
@@ -33,8 +33,7 @@ def distancia(x1, y1, x2, y2):
 
     Exemplo: distancia(0, 0, 3, 4) devolve 5.0.
     """
-
-    distancia = math.sqrt((x2 - x1)**2 + (y2 - y1)**2)
+    return math.sqrt((x2 - x1)**2 + (y2 - y1)**2)
     
 
 def detectar_corrompidas(leituras, v_max):
@@ -52,20 +51,21 @@ def detectar_corrompidas(leituras, v_max):
     q = len(leituras)
     for h in range(q):
         corrompida = False
-        if h == 1 or h == q:
-            continue
+        if h == 0 or h == q - 1:
+            status.append(corrompida)
 
         else:
             c1 = leituras[h - 1]
             c2 = leituras[h]
 
-            v = (distancia(c1[1], c1[2], c2[1], c2[2]))/(c2[0] - c1[0])
+            d = distancia(c1[1], c1[2], c2[1], c2[2])
+            v = d/(c2[0] - c1[0])
+
             if v > v_max:
                 corrompida = True
+                status.append(corrompida)
             else:
-                continue
-
-        status.append(corrompida)
+                status.append(corrompida)
     
     return status
 
@@ -80,6 +80,13 @@ def interpolar(xa, ya, ta, xb, yb, tb, t):
     Exemplo: interpolar(0, 0, 0, 10, 10, 4, 2) devolve 5.0, 5.0.
     """
 
+    x_corrigido = xa + (xb - xa)*((t - ta)/(tb - ta))
+
+    y_corrigido = ya + (yb - ya)*((t - ta)/(tb - ta))
+
+    return x_corrigido, y_corrigido
+
+
 
 def reconstruir(leituras, corrompidas):
     """
@@ -92,6 +99,22 @@ def reconstruir(leituras, corrompidas):
 
     Exemplo de uso: corrigida = reconstruir(leituras, corrompidas)
     """
+    reconstruidas = []
+    for r in range(len(leituras)):
+        if corrompidas[r] == False:
+            reconstruidas.append(leituras[r])
+
+        else:
+            c_antes = leituras[r - 1]
+            c_depois = leituras[r + 1]
+            c_atual = leituras[r]
+
+            x_corrigido, y_corrigido  = interpolar(c_antes[1], c_antes[2], c_antes[0], c_depois[1], c_depois[2], c_depois[0], c_atual[0])
+
+            ponto = (c_atual[0], x_corrigido, y_corrigido)
+            reconstruidas.append(ponto)
+
+    return reconstruidas
 
 
 def max_variacao(valores):

@@ -1,9 +1,15 @@
 import telemetria
 
-v_max, leituras = telemetria.ler_trajetoria()
+def main():
+    v_max, leituras = telemetria.ler_trajetoria()
 
-status = telemetria.detectar_corrompidas(leituras, v_max)
+    status = telemetria.detectar_corrompidas(leituras, v_max)
 
-print(v_max)
-print(leituras)
-print(status)
+    reconstruidas = telemetria.reconstruir(leituras, status)
+
+    for r in range(len(reconstruidas)):
+        saída = reconstruidas[r]
+
+        print(f"{saída[0]:.2f} {saída[1]:.2f} {saída[2]:.2f}")
+
+main()
