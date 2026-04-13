@@ -47,25 +47,32 @@ def detectar_corrompidas(leituras, v_max):
     Exemplo de uso: corrompidas = detectar_corrompidas(leituras, v_max)
     """
 
-    status = []
+    cópia = []
+    for i in leituras:
+        cópia.append(leituras[i])
+
     q = len(leituras)
+    status = []
+    corrompida = False
     for h in range(q):
-        corrompida = False
-        if h == 0 or h == q - 1:
-            status.append(corrompida)
-
-        else:
-            c1 = leituras[h - 1]
-            c2 = leituras[h]
-
-            d = distancia(c1[1], c1[2], c2[1], c2[2])
-            v = d/(c2[0] - c1[0])
-
-            if v > v_max:
-                corrompida = True
+        if corrompida == False:
+            if h == 0 or h == q - 1:
                 status.append(corrompida)
+
             else:
-                status.append(corrompida)
+                c1 = cópia[h - 1]
+                c2 = cópia[h]
+
+                d = distancia(c1[1], c1[2], c2[1], c2[2])
+                v = d/(c2[0] - c1[0])
+
+                if v > v_max:
+                    corrompida = True
+                    status.append(corrompida)
+                    cópia.pop(h)
+
+                else:
+                    status.append(corrompida)
     
     return status
 
