@@ -16,7 +16,7 @@ def ler_trajetoria():
     for n in range(N):
         t, coordenada_x, coordenada_y = input().split()
 
-        t = float(t)
+        t = int(t)
         coordenada_x = float(coordenada_x)
         coordenada_y = float(coordenada_y)
 
@@ -104,16 +104,17 @@ def reconstruir(leituras, corrompidas):
     Exemplo de uso: corrigida = reconstruir(leituras, corrompidas)
     """
     reconstruidas = []
-    for r in range(len(leituras)):
+    q = len(leituras)
+    for r in range(q):
         if corrompidas[r] == False:
             reconstruidas.append(leituras[r])
 
         else:
-            c_antes = leituras[r - 1]
-            c_depois = leituras[r + 1]
+            c_inicial = leituras[0]
+            c_final = leituras[q - 1]
             c_atual = leituras[r]
 
-            x_corrigido, y_corrigido  = interpolar(c_antes[1], c_antes[2], c_antes[0], c_depois[1], c_depois[2], c_depois[0], c_atual[0])
+            x_corrigido, y_corrigido  = interpolar(c_inicial[1], c_inicial[2], c_inicial[0], c_final[1], c_final[2], c_final[0], c_atual[0])
 
             ponto = (c_atual[0], x_corrigido, y_corrigido)
             reconstruidas.append(ponto)

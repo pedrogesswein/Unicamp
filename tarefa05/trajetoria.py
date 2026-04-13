@@ -10,6 +10,6 @@ def main():
     for r in range(len(reconstruidas)):
         saída = reconstruidas[r]
 
-        print(f"{saída[0]:.0f} {saída[1]:.2f} {saída[2]:.2f}")
+        print(f"{saída[0]} {saída[1]:.2f} {saída[2]:.2f}")
 
 main()
