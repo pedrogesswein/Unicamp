@@ -103,7 +103,7 @@ def corrigindo_codigo(vendas_corrigidas):
             codigos.append(codigo)
         
         else:
-            c_antes = codigo[v - 1]
+            c_antes = codigos[v - 1]
             
             caracteres = list(c_antes)
             n = len(caracteres)
@@ -112,7 +112,7 @@ def corrigindo_codigo(vendas_corrigidas):
             
             if c_antes != (f"{base}{base}"):
                 novo_codigo = (f"{base}{base}")
-                codigo.append(novo_codigo)
+                codigos.append(novo_codigo)
 
             else:
                 for u in range(v, len(codigo)):
@@ -123,7 +123,7 @@ def corrigindo_codigo(vendas_corrigidas):
                 if base_depois - base >= 1:
                     base += 1
                     novo_codigo = (f"{base}{base}")
-                    codigo.append(novo_codigo)
+                    codigos.append(novo_codigo)
                 
             dado_restaurado = (hora,novo_codigo,tipo,valor)
             vendas_restauradas.append(dado_restaurado)
