@@ -48,10 +48,10 @@ def detectar_corrompidas(leituras, v_max):
     """
 
     cópia = []
-    for i in leituras:
+    q = len(leituras)
+    for i in range(q):
         cópia.append(leituras[i])
 
-    q = len(leituras)
     status = []
     corrompida = False
     for h in range(q):
