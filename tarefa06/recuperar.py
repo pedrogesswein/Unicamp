@@ -56,24 +56,73 @@ def comparar_dados(vendas, logs):
     return status
 
 def correcao(status, vendas, logs):
-    e_dinossauros = 0
-    e_carros = 0
-    valor_soma = 0
+    'Compara o status de cada item em logs para decidir qual está faltando.'
+    'Adiciona os dados faltantes na lista corrigida de vendas.'
+    'Deixa vazio o espaço para o código. Isso será decidido depois.'
+    # Assumindo que o primeiro e o último item em logs estão presentes em vendas:
+
     vendas_corrigidas = []
     for i in range(len(logs)):
         if status[i] == True:
-            vendas.corrigidas.append(vendas[0])
+            vendas_corrigidas.append(vendas[0])
             vendas.pop(0)
-            dado_presente = logs[i]
-            hora, estoque_d, estoque_c, valor_total = dado_presente.plit(",")
-            e_dinossauros
 
         else: 
             dado_falta = logs[i]
-            hora, estoque_d, estoque_c, valor_total = dado_falta.plit(",")
+            hora, estoque_d, estoque_c, valor_soma = dado_falta
+            ed = int(estoque_d)
+            ec = int(estoque_c)
+            vs = float(valor_soma)
+
+            dado_antes = logs[i - 1]
+            ed_antes = int(dado_antes[1])
+            ec_antes = int(dado_antes[2])
+            valor_antes = float(dado_antes[3])         
+            
+            if ed < ed_antes:
+                tipo = "dinossauro"
+            elif ec < ec_antes:
+                tipo = "carro"
+
+            valor_item = vs - valor_antes
+
+            codigo = "-"
+
+            dado_corrigido = (hora,codigo,tipo,valor_item)
+            vendas_corrigidas.append(dado_corrigido)
 
     return vendas_corrigidas
 
+def corrigindo_codigo(vendas_corrigidas):
+    vendas_restauradas = []
+    codigos = []
+    for v in range(len(vendas_corrigidas)):
+        dado = vendas_corrigidas(v)
+        hora, codigo, tipo, valor = dado
+        codigos.append(codigo)
+        
+    for c in range(len(codigo)):
+        if codigo[c] == "-":
+            c_antes = codigo[c - 1]
+            
+            for d in range(c, len(codigo)):
+                if d != "-":
+                    c_depois = codigo[d]
+                    break
+            
+            na = list(c_antes)
+            tamanho = len(na)
+            base = []
+            for digito in range(tamanho/2):
+                base.append(na[digito])
+            
+
+
+
+
+
+
+    return vendas_restauradas
 
 def main():
     'Compara o número de itens nos arquivos e restitui as vendas deletadas.'
@@ -83,8 +132,11 @@ def main():
 
     status = comparar_dados(vendas, logs)
 
-    print(vendas)
-    print(logs)
-    print(status)
+    vendas_corrigidas = correcao(status, vendas, logs)
+
+    vendas_restauradas = corrigindo_codigo(vendas_corrigidas)
+
+    for i in range(len(vendas_restauradas)):
+        print(vendas_restauradas[i])
 
 main()
