@@ -125,7 +125,7 @@ def corrigindo_codigo(vendas_corrigidas):
                     novo_codigo = (f"{base}{base}")
                     codigos.append(novo_codigo)
                 
-            dado_restaurado = (f"{hora},{novo_codigo},{tipo},{valor}")
+            dado_restaurado = (f"{hora},{novo_codigo},{tipo},{valor:.2f}")
             vendas_restauradas.append(dado_restaurado)
 
     return vendas_restauradas
