@@ -1,3 +1,5 @@
+# Consegui de primeira!!!
+
 import telemetria
 
 def distancia_total(reconstruidas):
