@@ -142,3 +142,19 @@ def max_variacao(valores):
     Exemplo: max_variacao([1.0, 3.0, 2.0, 5.0]) devolve 3.0,
     pois |5.0 - 2.0| = 3.0 é a maior variação consecutiva.
     """
+    maior_variacao = 0
+    for v in range(1, len(valores)):
+        v1 = valores[v - 1]
+        v2 = valores[v]
+
+        variacao1 = v2 - v1
+        variacao2 = abs(v1 - v2)
+        if variacao1 > variacao2:
+           maior = variacao1
+        else:
+            maior = variacao2
+
+        if maior > maior_variacao:
+            maior_variacao = maior
+
+    return maior_variacao
