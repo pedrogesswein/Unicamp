@@ -62,34 +62,38 @@ def correcao(status, vendas, logs):
     # Assumindo que o primeiro e o último item em logs estão presentes em vendas:
 
     vendas_corrigidas = []
-    for i in range(len(logs)):
-        if status[i] == True:
-            vendas_corrigidas.append(vendas[0])
-            vendas.pop(0)
+    if False in status:
+        for i in range(len(logs)):
+            if status[i] == True:
+                vendas_corrigidas.append(vendas[0])
+                vendas.pop(0)
 
-        else: 
-            dado_falta = logs[i]
-            hora, estoque_d, estoque_c, valor_soma = dado_falta
-            ed = int(estoque_d)
-            ec = int(estoque_c)
-            vs = float(valor_soma)
+            else: 
+                dado_falta = logs[i]
+                hora, estoque_d, estoque_c, valor_soma = dado_falta
+                ed = int(estoque_d)
+                ec = int(estoque_c)
+                vs = float(valor_soma)
 
-            dado_antes = logs[i - 1]
-            ed_antes = int(dado_antes[1])
-            ec_antes = int(dado_antes[2])
-            valor_antes = float(dado_antes[3])         
-            
-            if ed < ed_antes:
-                tipo = "dinossauro"
-            elif ec < ec_antes:
-                tipo = "carro"
+                dado_antes = logs[i - 1]
+                ed_antes = int(dado_antes[1])
+                ec_antes = int(dado_antes[2])
+                valor_antes = float(dado_antes[3])         
+                
+                if ed == ed_antes and ec == ec_antes:
+                    continue
+                else:
+                    if ed < ed_antes:
+                        tipo = "dinossauro"
+                    elif ec < ec_antes:
+                        tipo = "carro"
 
-            valor_item = vs - valor_antes
+                    valor_item = vs - valor_antes
 
-            codigo = "-"
+                    codigo = "-"
 
-            dado_corrigido = (hora,codigo,tipo,valor_item)
-            vendas_corrigidas.append(dado_corrigido)
+                    dado_corrigido = (hora,codigo,tipo,valor_item)
+                    vendas_corrigidas.append(dado_corrigido)
 
     return vendas_corrigidas
 
