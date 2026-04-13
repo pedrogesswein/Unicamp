@@ -104,19 +104,22 @@ def reconstruir(leituras, corrompidas):
     Exemplo de uso: corrigida = reconstruir(leituras, corrompidas)
     """
     reconstruidas = []
+    indice = 0
     q = len(leituras)
     for r in range(q):
         if r == 0 or r == q - 1:
             reconstruidas.append(leituras[r])
+            indice += 1
 
         else:
             if corrompidas[r] == False:
                 reconstruidas.append(leituras[r])
+                indice += 1
 
             else:            
-                for resto in range(r + 1, q):
+                for resto in range(r, q):
                     if corrompidas[resto] == False:
-                        c_antes = reconstruidas[r - 1]
+                        c_antes = reconstruidas[indice - 1]
                         c_depois = leituras[resto]
                         c_atual = leituras[r]
 
@@ -124,7 +127,8 @@ def reconstruir(leituras, corrompidas):
 
                         ponto = (c_atual[0], x_corrigido, y_corrigido)
                         reconstruidas.append(ponto)
-                    break
+                        indice += 1
+                        break
 
     return reconstruidas
 
