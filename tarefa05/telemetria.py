@@ -106,18 +106,25 @@ def reconstruir(leituras, corrompidas):
     reconstruidas = []
     q = len(leituras)
     for r in range(q):
-        if corrompidas[r] == False:
+        if r == 0 or r == q - 1:
             reconstruidas.append(leituras[r])
 
         else:
-            c_inicial = leituras[0]
-            c_final = leituras[q - 1]
-            c_atual = leituras[r]
+            if corrompidas[r] == False:
+                reconstruidas.append(leituras[r])
 
-            x_corrigido, y_corrigido  = interpolar(c_inicial[1], c_inicial[2], c_inicial[0], c_final[1], c_final[2], c_final[0], c_atual[0])
+            else:            
+                for resto in range(r + 1, q):
+                    if corrompidas[resto] == False:
+                        c_antes = reconstruidas[r - 1]
+                        c_depois = leituras[resto]
+                        c_atual = leituras[r]
 
-            ponto = (c_atual[0], x_corrigido, y_corrigido)
-            reconstruidas.append(ponto)
+                        x_corrigido, y_corrigido  = interpolar(c_antes[1], c_antes[2], c_antes[0], c_depois[1], c_depois[2], c_depois[0], c_atual[0])
+
+                        ponto = (c_atual[0], x_corrigido, y_corrigido)
+                        reconstruidas.append(ponto)
+                    break
 
     return reconstruidas
 
