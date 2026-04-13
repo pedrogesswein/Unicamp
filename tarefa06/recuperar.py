@@ -97,30 +97,36 @@ def corrigindo_codigo(vendas_corrigidas):
     vendas_restauradas = []
     codigos = []
     for v in range(len(vendas_corrigidas)):
-        dado = vendas_corrigidas(v)
-        hora, codigo, tipo, valor = dado
-        codigos.append(codigo)
+        hora, codigo, tipo, valor = vendas_corrigidas[v]
+
+        if codigo != "-":
+            codigos.append(codigo)
         
-    for c in range(len(codigo)):
-        if codigo[c] == "-":
-            c_antes = codigo[c - 1]
+        else:
+            c_antes = codigo[v - 1]
             
-            for d in range(c, len(codigo)):
-                if d != "-":
-                    c_depois = codigo[d]
-                    break
+            caracteres = list(c_antes)
+            n = len(caracteres)
+            nhalf = n//2
+            base = int(c_antes[:nhalf])
             
-            na = list(c_antes)
-            tamanho = len(na)
-            base = []
-            for digito in range(tamanho/2):
-                base.append(na[digito])
-            
+            if c_antes != (f"{base}{base}"):
+                novo_codigo = (f"{base}{base}")
+                codigo.append(novo_codigo)
 
+            else:
+                for u in range(v, len(codigo)):
+                    if codigo[u] != "-":    
+                        c_depois = codigo[u]
 
-
-
-
+                base_depois = int(c_depois[nhalf])
+                if base_depois - base >= 1:
+                    base += 1
+                    novo_codigo = (f"{base}{base}")
+                    codigo.append(novo_codigo)
+                
+            dado_restaurado = (hora,novo_codigo,tipo,valor)
+            vendas_restauradas.append(dado_restaurado)
 
     return vendas_restauradas
 
