@@ -32,8 +32,9 @@ def comparar_dados(vendas, logs):
     status = []
 
     if nv == nl:
-        situacao = "O arquivo está completo."
-        status.append(situacao)
+        for p in range(nv):
+            presente = True
+            status.append(presente)
 
     else:
         for j in range(nv):
@@ -94,41 +95,60 @@ def correcao(status, vendas, logs):
 
                     dado_corrigido = (hora,codigo,tipo,valor_item)
                     vendas_corrigidas.append(dado_corrigido)
+    else:
+        for venda in vendas:
+            vendas_corrigidas.append(venda)
 
     return vendas_corrigidas
 
 def corrigindo_codigo(vendas_corrigidas):
+    'Recebe a lista "vendas_corrigidas" e separa os códigos que precisam ser corrigidos.'
+    'Lê os códigos "-" e tenda decifrar o número engraçado eliminado.'
+    'Devolve uma lista contendo somente os dados que tiveram seus códigos restaurados.' 
+    
+    codigos_copia = []
+    for w in range(len(vendas_corrigidas)):
+        hora, codigo, tipo, v = vendas_corrigidas[w]
+        codigos_copia.append(codigo)
+    
     vendas_restauradas = []
-    codigos = []
+    codigos_corrigidos = []
     for v in range(len(vendas_corrigidas)):
         hora, codigo, tipo, valor = vendas_corrigidas[v]
+        valor = float(v)
 
         if codigo != "-":
-            codigos.append(codigo)
+            codigos_corrigidos.append(codigos_copia[v])
         
         else:
-            c_antes = codigos[v - 1]
-            
-            caracteres = list(c_antes)
+            # Assumindo que o primeiro sempre está correto:
+            c_antes = int(codigos_corrigidos[v - 1])
+
+            caracteres = list(str(c_antes))
             n = len(caracteres)
-            nhalf = n//2
-            base = int(c_antes[:nhalf])
-            
-            if c_antes != (f"{base}{base}"):
-                novo_codigo = (f"{base}{base}")
-                codigos.append(novo_codigo)
+
+            if n % 2 == 0:
+                nhalf = n//2
+                base = str(c_antes)[:nhalf]
+                
+                if c_antes < int(f"{base}{base}"):
+                    novo_codigo = (f"{base}{base}")
+                    codigos_corrigidos.append(novo_codigo)
+
+                else:
+                    base = int(base) + 1
+                    novo_codigo = (f"{base}{base}")
+                    codigos_corrigidos.append(novo_codigo)
 
             else:
-                for u in range(v, len(codigo)):
-                    if codigo[u] != "-":    
-                        c_depois = codigo[u]
+                nhalf = n//2
+                base = 0
+                for t in range(nhalf + 1):
+                    base += 10**t
 
-                base_depois = int(c_depois[nhalf])
-                if base_depois - base >= 1:
-                    base += 1
-                    novo_codigo = (f"{base}{base}")
-                    codigos.append(novo_codigo)
-                
+                novo_codigo = (f"{base}{base}")
+                codigos_corrigidos.append(novo_codigo)
+
             dado_restaurado = (f"{hora},{novo_codigo},{tipo},{valor:.2f}")
             vendas_restauradas.append(dado_restaurado)
 
