@@ -115,7 +115,6 @@ def corrigindo_codigo(vendas_corrigidas):
     codigos_corrigidos = []
     for v in range(len(vendas_corrigidas)):
         hora, codigo, tipo, valor = vendas_corrigidas[v]
-        valor = float(v)
 
         if codigo != "-":
             codigos_corrigidos.append(codigos_copia[v])
