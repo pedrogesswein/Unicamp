@@ -131,16 +131,21 @@ def comparar_listas(vendas, logs):
     status_preço = comparar_preço(preço_vendas, preço_logs)
 
     status = []
+   
     for i in range(len(logs)):
-        if (i == 0) or (i == len(logs) - 1):
+        if len(vendas) == len(logs):
             status.append(True)
 
         else:
-            if (status_hora[i] == True) and (status_tipo[i] == True) and (status_preço[i] == True):
+            if (i == 0) or (i == len(logs) - 1):
                 status.append(True)
 
             else:
-                status.append(False)
+                if (status_hora[i] == True) and (status_tipo[i] == True) and (status_preço[i] == True):
+                    status.append(True)
+
+                else:
+                    status.append(False)
 
     return status
 
