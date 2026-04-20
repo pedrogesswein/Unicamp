@@ -9,7 +9,7 @@ def leitura_arquivos():
     logs = []
     with open(dv) as arquivo:
         for linha in arquivo:
-            hora, código, tipo, valor = linha.split(",")
+            hora, codigo, tipo, valor = linha.split(",")
             dado_venda = (hora, código, tipo, valor)
             vendas.append(dado_venda)
 
@@ -21,6 +21,12 @@ def leitura_arquivos():
 
     return vendas, logs
 
+
+
+
+
+
+
 def comparar_dados(vendas, logs):
     'Recebe as listas da leitura e identifica quais dados em logs não estao em vendas.'
     'Devolve uma lista com o status de cada item na lista logs.'
@@ -29,7 +35,10 @@ def comparar_dados(vendas, logs):
     nl = len(logs)
     horarios_logs = []
     horarios_vendas = []
+    tipo_vendas = []
     status = []
+    ec = []
+    ed = []
 
     if nv == nl:
         for p in range(nv):
@@ -40,19 +49,46 @@ def comparar_dados(vendas, logs):
         for j in range(nv):
             dado_v = vendas[j]
             data_v = dado_v[0]
+            tipo_vendas = dado_v[3]
             horarios_vendas.append(data_v)
 
         for i in range(nl):
             dado_l = logs[i]
             data_l = dado_l[0]
+            ec.append(dado_l[3])
+            ed.append(dado_l[2])
             horarios_logs.append(data_l)
 
-            if horarios_logs[i] in horarios_vendas:
-                presente = True
-                status.append(presente)
-            else:
-                presente = False
-                status.append(presente)
+            if i > 0:
+                for e in range(len(ec)):
+                    if ec[e] < ec[e - 1]:
+                        tipo_logs = "carro"
+
+                    elif ed[e] < ed[e - 1]:
+                        tipo_logs = "dinossauro"
+                
+                if horarios_logs[i] in horarios_vendas:
+                    if horarios_logs[i] != horarios_logs[i - 1]:
+                        presente = True
+                        status.append(presente)
+                    
+                    elif horarios_logs[i] == horarios_logs[i - 1]:
+                        if tipo_logs[i] == 
+               
+               
+               
+               
+                if horarios_logs[i] in horarios_vendas and horarios_logs[i] != horarios_logs[i - 1]:
+                    presente = True
+                    status.append(presente)
+
+                elif horarios_logs[i] in horarios_vendas and horarios_logs[i] == horarios_logs[i - 1]:
+                    presente = False
+                    status.append(presente)
+
+                else:
+                    presente = False
+                    status.append(presente)
 
     return status
 
@@ -154,8 +190,12 @@ def corrigindo_codigo(vendas_corrigidas):
     return vendas_restauradas
 
 def main():
-    'Compara o número de itens nos arquivos e restitui as vendas deletadas.'
-    'Restitui os valores procurando padrões "engraçados"'
+    # Ler os arquivos de vendas e logs - Fazer listas rspectivas contendo todas as informações.
+    # Comparar as listas para checar se estão completas:
+    #   - Devolver uma lista booleana atribuindo a presença para cada item na lista logs. 
+    #   - Subfunção para comparar as listas. 
+    # Corrigir a lista vendas com os itens faltantes - Devolver uma lista vendas quase completa (faltando os codigos)
+    # Corrigir e integrar os codigos faltantes - Devolver as linhas faltantes da lista vendas original. 
 
     vendas, logs = leitura_arquivos()
 
