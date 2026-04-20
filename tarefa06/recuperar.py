@@ -10,7 +10,7 @@ def leitura_arquivos():
     with open(dv) as arquivo:
         for linha in arquivo:
             hora, codigo, tipo, valor = linha.split(",")
-            dado_venda = (hora, código, tipo, valor)
+            dado_venda = (hora, codigo, tipo, valor)
             vendas.append(dado_venda)
 
     with open(dl) as arquivo:
@@ -21,78 +21,130 @@ def leitura_arquivos():
 
     return vendas, logs
 
+def comparar_hora(hv, hl):
+    'Recebe as listas de horários e os compara.'
+    'Devolve uma lista indicando quais horários de logs estão presentes em vendas.'
 
+    status_hora =[]
+    if len(hv) == 2:
+        for h in range(len(hl)):
+            if (h == 0) or (h == len(hl) - 1):
+                status_hora.append(True)
 
-
-
-
-
-def comparar_dados(vendas, logs):
-    'Recebe as listas da leitura e identifica quais dados em logs não estao em vendas.'
-    'Devolve uma lista com o status de cada item na lista logs.'
-
-    nv = len(vendas)
-    nl = len(logs)
-    horarios_logs = []
-    horarios_vendas = []
-    tipo_vendas = []
-    status = []
-    ec = []
-    ed = []
-
-    if nv == nl:
-        for p in range(nv):
-            presente = True
-            status.append(presente)
+            else:
+                status_hora.append(False)
 
     else:
-        for j in range(nv):
-            dado_v = vendas[j]
-            data_v = dado_v[0]
-            tipo_vendas = dado_v[3]
-            horarios_vendas.append(data_v)
+        for h in hl:
+            if h in hv:
+                status_hora.append(True)
+            
+            else:
+                status_hora.append(False)
 
-        for i in range(nl):
-            dado_l = logs[i]
-            data_l = dado_l[0]
-            ec.append(dado_l[3])
-            ed.append(dado_l[2])
-            horarios_logs.append(data_l)
-
-            if i > 0:
-                for e in range(len(ec)):
-                    if ec[e] < ec[e - 1]:
-                        tipo_logs = "carro"
-
-                    elif ed[e] < ed[e - 1]:
-                        tipo_logs = "dinossauro"
+    return status_hora
                 
-                if horarios_logs[i] in horarios_vendas:
-                    if horarios_logs[i] != horarios_logs[i - 1]:
-                        presente = True
-                        status.append(presente)
-                    
-                    elif horarios_logs[i] == horarios_logs[i - 1]:
-                        if tipo_logs[i] == 
-               
-               
-               
-               
-                if horarios_logs[i] in horarios_vendas and horarios_logs[i] != horarios_logs[i - 1]:
-                    presente = True
-                    status.append(presente)
+def comparar_tipo(tv, tl):
+    'Recebe as listas de tipos e os compara.'
+    'Devolve uma lista indicando os itens de logs cujos tipos estão presentes em vendas.'
 
-                elif horarios_logs[i] in horarios_vendas and horarios_logs[i] == horarios_logs[i - 1]:
-                    presente = False
-                    status.append(presente)
+    status_tipo = []
+    if len(tv) == 2:
+        for t in range(len(tl) + 1):
+            if (t == 0) or (t == len(tl) - 1):
+                status_tipo.append(True)
 
-                else:
-                    presente = False
-                    status.append(presente)
+            else:
+                status_tipo.append(False)
+
+    else:
+        for t in tl:
+            if t in tv:
+                status_tipo.append(True)
+            
+            else:
+                status_tipo.append(False)
+
+    return status_tipo
+
+def comparar_preço(pv, pl):
+    'Recebe as listas de preços e os compara.'
+    'Devolve uma lista indicando os itens de logs cujos preços estão presentes em vendas.'
+
+    status_preço = []
+    if len(pv) == 2:
+        for p in range(len(pl)):
+            if (p == 0) or (p == len(pl) - 1):
+                status_preço.append(True)
+
+            else:
+                status_preço.append(False)
+
+    else:
+        for p in pl:
+            if p in pv:
+                status_preço.append(True)
+
+            else:
+                status_preço.append(False)
+
+    return status_preço
+
+def comparar_listas(vendas, logs):
+    'Recebe as listas criadas na entrada e as compara.'
+    'Devolve uma lista booleana indicando a presença de cada item de logs em vendas.'
+
+    hora_vendas = []
+    codigo_vendas = []
+    tipo_vendas = []
+    preço_vendas = []
+    for v in range(len(vendas)):
+        hv, c, tv, pv = vendas[v]
+        hora_vendas.append(hv)
+        codigo_vendas.append(c)
+        tipo_vendas.append(tv)
+        preço_vendas.append(pv)
+
+    hora_logs = []
+    tipo_logs = []
+    preço_logs = []
+    for l in range(len(logs)):
+        hl, ed, ec, vt = logs[l]
+        hora_logs.append(hl)
+        
+        if l > 0:
+            hl_a, ed_a, ec_a, vt_a = logs[l - 1]
+            
+            if int(ed) < int(ed_a):
+                tl = "dinossauro"
+            elif int(ec) < int(ec_a):
+                tl = "carro"
+            tipo_logs.append(tl)
+
+            pl = float(vt) - float(vt_a)
+            preço_logs.append(pl)
+
+    status_hora = comparar_hora(hora_vendas, hora_logs)
+
+    status_tipo = comparar_tipo(tipo_vendas, tipo_logs)
+
+    status_preço = comparar_preço(preço_vendas, preço_logs)
+
+    status = []
+    for i in range(len(logs)):
+        if (i == 0) or (i == len(logs) - 1):
+            status.append(True)
+
+        else:
+            if (status_hora[i] == True) and (status_tipo[i] == True) and (status_preço[i] == True):
+                status.append(True)
+
+            else:
+                status.append(False)
 
     return status
 
-def correcao(status, vendas, logs):
+def correçao(status, vendas, logs):
     'Compara o status de cada item em logs para decidir qual está faltando.'
     'Adiciona os dados faltantes na lista corrigida de vendas.'
     'Deixa vazio o espaço para o código. Isso será decidido depois.'
@@ -106,8 +158,7 @@ def correcao(status, vendas, logs):
                 vendas.pop(0)
 
             else: 
-                dado_falta = logs[i]
-                hora, estoque_d, estoque_c, valor_soma = dado_falta
+                hora, estoque_d, estoque_c, valor_soma = logs[i]
                 ed = int(estoque_d)
                 ec = int(estoque_c)
                 vs = float(valor_soma)
@@ -199,9 +250,9 @@ def main():
 
     vendas, logs = leitura_arquivos()
 
-    status = comparar_dados(vendas, logs)
+    status = comparar_listas(vendas, logs)
 
-    vendas_corrigidas = correcao(status, vendas, logs)
+    vendas_corrigidas = correçao(status, vendas, logs)
 
     vendas_restauradas = corrigindo_codigo(vendas_corrigidas)
 
