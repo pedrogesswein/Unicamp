@@ -21,87 +21,49 @@ def leitura_arquivos():
 
     return vendas, logs
 
-def comparar_hora(hv, hl):
-    'Recebe as listas de horários e os compara.'
-    'Devolve uma lista indicando quais horários de logs estão presentes em vendas.'
+def analise_dados(hv, tv, pv, hl, tl, pl):
+    'Analisa as combinações de informações em vendas e as compara com as informações em logs.'
+    'Devolve uma lista status quase completa.'
 
-    status_hora =[]
+    analise = []
+    info_vendas = []
+    info_logs = []
+    for v in range(len(hv)):
+        cv = (hv[v],tv[v],pv[v])
+        info_vendas.append(cv)
+
+    for l in range(len(hl)):
+        cl = (hl[l],tl[l],pl[l])
+        info_logs.append(cl)
+
     if len(hv) == 2:
         for h in range(len(hl)):
             if (h == 0) or (h == len(hl) - 1):
-                status_hora.append(True)
+                analise.append(True)
 
             else:
-                status_hora.append(False)
+                analise.append(False)
 
     else:
-        for h in hl:
-            if h in hv:
-                status_hora.append(True)
-            
-            else:
-                status_hora.append(False)
-
-    return status_hora
-                
-def comparar_tipo(tv, tl):
-    'Recebe as listas de tipos e os compara.'
-    'Devolve uma lista indicando os itens de logs cujos tipos estão presentes em vendas.'
-
-    status_tipo = []
-    if len(tv) == 2:
-        for t in range(len(tl)):
-            if (t == 0) or (t == len(tl) - 1):
-                status_tipo.append(True)
+        for i in range(len(hl)):
+            if info_logs[i] in info_vendas:
+                analise.append(True)
 
             else:
-                status_tipo.append(False)
+                analise.append(False)
 
-    else:
-        for t in tl:
-            if t in tv:
-                status_tipo.append(True)
-            
-            else:
-                status_tipo.append(False)
-
-    return status_tipo
-
-def comparar_preço(pv, pl):
-    'Recebe as listas de preços e os compara.'
-    'Devolve uma lista indicando os itens de logs cujos preços estão presentes em vendas.'
-
-    status_preço = []
-    if len(pv) == 2:
-        for p in range(len(pl)):
-            if (p == 0) or (p == len(pl) - 1):
-                status_preço.append(True)
-
-            else:
-                status_preço.append(False)
-
-    else:
-        for p in pl:
-            if p in pv:
-                status_preço.append(True)
-
-            else:
-                status_preço.append(False)
-
-    return status_preço
+    return analise
 
 def comparar_listas(vendas, logs):
     'Recebe as listas criadas na entrada e as compara.'
     'Devolve uma lista booleana indicando a presença de cada item de logs em vendas.'
 
     hora_vendas = []
-    codigo_vendas = []
     tipo_vendas = []
     preço_vendas = []
     for v in range(len(vendas)):
         hv, c, tv, pv = vendas[v]
         hora_vendas.append(hv)
-        codigo_vendas.append(c)
         tipo_vendas.append(tv)
         preço_vendas.append(float(pv))
 
@@ -129,14 +91,8 @@ def comparar_listas(vendas, logs):
             tipo_logs.append(tipo_vendas[0])
             preço_logs.append(preço_vendas[0])
 
-    status_hora = comparar_hora(hora_vendas, hora_logs)
-
-    status_tipo = comparar_tipo(tipo_vendas, tipo_logs)
-
-    status_preço = comparar_preço(preço_vendas, preço_logs)
-
     status = []
-   
+    analise = analise_dados(hora_vendas, tipo_vendas, preço_vendas, hora_logs, tipo_logs, preço_logs)
     for i in range(len(logs)):
         if len(vendas) == len(logs):
             status.append(True)
@@ -146,7 +102,7 @@ def comparar_listas(vendas, logs):
                 status.append(True)
 
             else:
-                if (status_hora[i] == True) and (status_tipo[i] == True) and (status_preço[i] == True):
+                if analise[i] == True:
                     status.append(True)
 
                 else:
