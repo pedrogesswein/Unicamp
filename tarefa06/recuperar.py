@@ -50,7 +50,7 @@ def comparar_tipo(tv, tl):
 
     status_tipo = []
     if len(tv) == 2:
-        for t in range(len(tl) + 1):
+        for t in range(len(tl)):
             if (t == 0) or (t == len(tl) - 1):
                 status_tipo.append(True)
 
@@ -103,7 +103,7 @@ def comparar_listas(vendas, logs):
         hora_vendas.append(hv)
         codigo_vendas.append(c)
         tipo_vendas.append(tv)
-        preço_vendas.append(pv)
+        preço_vendas.append(float(pv))
 
     hora_logs = []
     tipo_logs = []
@@ -111,7 +111,7 @@ def comparar_listas(vendas, logs):
     for l in range(len(logs)):
         hl, ed, ec, vt = logs[l]
         hora_logs.append(hl)
-        
+
         if l > 0:
             hl_a, ed_a, ec_a, vt_a = logs[l - 1]
             
@@ -119,10 +119,15 @@ def comparar_listas(vendas, logs):
                 tl = "dinossauro"
             elif int(ec) < int(ec_a):
                 tl = "carro"
+
             tipo_logs.append(tl)
 
             pl = float(vt) - float(vt_a)
             preço_logs.append(pl)
+
+        else:
+            tipo_logs.append(tipo_vendas[0])
+            preço_logs.append(preço_vendas[0])
 
     status_hora = comparar_hora(hora_vendas, hora_logs)
 
@@ -187,6 +192,7 @@ def correçao(status, vendas, logs):
 
                     dado_corrigido = (hora,codigo,tipo,valor_item)
                     vendas_corrigidas.append(dado_corrigido)
+
     else:
         for venda in vendas:
             vendas_corrigidas.append(venda)
