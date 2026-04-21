@@ -70,11 +70,79 @@ def organizar(horas, vendas_c, vendas_d):
         horas_d.append(t)
 
     for h in range(len(horas)):
-        if vendas_c[h] == 0:
+        if vendas_c[h] != 0:
+            grupo = (horas[h],vendas_c[h])
+            vco.append(grupo)
+
+        if vendas_d[h] != 0:
+            grupo = (horas[h],vendas_d[h])
+            vdo.append(grupo)
+
+    return vco, vdo
+            
+def obter_maximo(lista):
+    maximo = 0
+
+    valores = []
+    for v in range(len(lista)):
+        hora, valor = lista[v]
+        valores.append(float(valor))
+
+    for item in valores:
+        if item > maximo:
+            maximo = item
+
+    return maximo
+
+def ordenar(vco, vdo):
+    final_c = []
+    final_d = []
+
+    valor_c = []
+    lista_c = []
+    for n in range(len(vco)):
+        dado_n = vco[n]
+        v = float(dado_n[1])
+        valor_c.append(v)
+        lista_c.append(vco[n])
+
+    valor_d = []
+    lista_d = []
+    for n in range(len(vdo)):
+        dado_n = vdo[n]
+        v = float(dado_n[1])
+        valor_d.append(v)
+        lista_d.append(vdo[n])
+
+    while lista_c != []:
+        for i in range(len(vco)):
+            if valor_c[i] == obter_maximo(lista_c):
+                final_c.append(vco[i])
+                lista_c.remove(vco[i])
+
+    while lista_d != []:
+        for i in range(len(vdo)):
+            if valor_d[i] == obter_maximo(lista_d):
+                final_d.append(vdo[i])
+                lista_d.remove(vdo[i])
             
 
+    return final_c, final_d
 
+def saida(final_c, final_d):
+    print("Carros: ")
+    if final_c != []:
+        for c in range(len(final_c)):
+            hora, valor = final_c[c]
+            print(f"{hora}h: {valor:.02f}")
 
+    print("")
+
+    print("Dinossauros:")
+    if  final_d != []:
+        for d in range(len(final_d)):
+            hora, valor = final_d[d]
+            print(f"{hora}h: {valor:.02f}")
 
 def main():
     # Ler o arquivo de vendas e devolver uma lista das suas informações. 
@@ -96,8 +164,8 @@ def main():
 
     vco, vdo = organizar(horas, venda_c, venda_d)
 
-    print(horas)
-    print(venda_c)
-    print(venda_d)
+    final_c, final_d = ordenar(vco, vdo)
+
+    saida(final_c, final_d)
 
 main()
