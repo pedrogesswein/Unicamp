@@ -1,4 +1,6 @@
 def ler_arquivo():
+    'Lê o arquivo indicado na entrada e devolve uma lista contendo suas informações.'
+    
     av = str(input())
 
     vendas = []
@@ -11,6 +13,10 @@ def ler_arquivo():
     return vendas
 
 def filtrar_vendas(vendas):
+    'Filtra as horas inteiras dentro do arquivo.'
+    'Conta o número de vendas realizadas naquela hora.'
+    'Cria e devolve duas listas sincronizadas contendo as informações acima.'
+
     horas = []
     n_vendas = []
 
@@ -37,6 +43,9 @@ def filtrar_vendas(vendas):
     return horas, n_vendas
 
 def contar(n_vendas, vendas):
+    'Conta o valor total vendido de um certo tipo em uma determinada hora.'
+    'Devolve uma lista, para cada tipo, contendo esse valor total sincronizado com sua respectiva hora.'
+
     venda_c = []
     venda_d = []
 
@@ -60,6 +69,9 @@ def contar(n_vendas, vendas):
     return venda_c, venda_d
 
 def organizar(horas, vendas_c, vendas_d):
+    'Organiza e reúne em um único pacote a hora de referência e o valor total do tipo vendido.'
+    'Devolve uma lista para cada tipo, contendo os pacotes.'
+
     vco = []
     vdo = []
 
@@ -81,6 +93,9 @@ def organizar(horas, vendas_c, vendas_d):
     return vco, vdo
             
 def obter_maximo(lista):
+    'Encontra o valor máximo dentro de uma lista.'
+    'Devolve esse valor máximo.'
+
     maximo = 0
 
     valores = []
@@ -95,6 +110,10 @@ def obter_maximo(lista):
     return maximo
 
 def ordenar(vco, vdo):
+    'Recebe as listas com os pacotes de informação e as ordena.'
+    'A odem é: maior valor primeiro'
+    'Devolve duas listas idênticas às de referência, mas agora ordenada com a hora de maior venda primeiro, seguindo uma ordem decrescente.'
+
     final_c = []
     final_d = []
 
@@ -130,6 +149,9 @@ def ordenar(vco, vdo):
     return final_c, final_d
 
 def saida(final_c, final_d):
+    'Recebe as listas ordenadas e formula a saída.'
+    'Apresenta os dados conforme o exigido.'
+
     print("Carros: ")
     if final_c != []:
         for c in range(len(final_c)):
