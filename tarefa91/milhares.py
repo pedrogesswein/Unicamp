@@ -50,7 +50,7 @@ def saida(status, numero):
         print(f"{numero} é um milhar-decrescente ")
 
     else:
-        print(f"{numero} não é um milhar decrescente ")
+        print(f"{numero} não é um milhar-decrescente ")
 
 def main ():
     'Recebe um número (n) de números inteiros.'
