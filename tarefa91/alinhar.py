@@ -1,17 +1,52 @@
-def ler_arquivo(arquivo)
-    linha = []
+def ler_arquivo(arquivo):
     sem_espaço = []
     with open(arquivo) as arquivo:
         for line in arquivo:
-            linha.append(line)
-            sem_espaço.append(line.split())
+            sem_espaço = line.split()
 
-    return linha, sem_espaço
+    return sem_espaço
 
-def construção(linha, sem_espaço):
-    n = len(linha)
+def formatar(sem_espaço, largura):
+    contagem = 0
+    linha = []
+    final = []
+    for p in sem_espaço:
+        contagem += len(list(p))
+        
+        space = 0
+        if contagem < largura:
+            linha.append(p)
+            linha.append(" ")
+            contagem += 1
 
+        elif contagem == largura:
+            linha.append(p)
+            
+            for item in linha:
+                print(item, end="")
+            print()
 
+            linha = []
+            final = []
+            contagem = 0
+
+        elif contagem > largura:
+            space = largura - (contagem - len(p))
+            for s in range(space):
+                final.append(" ")
+            for palavra in linha:
+                final.append(palavra)
+            for item in final:
+                print(item, end="")
+            print()
+
+            linha = []
+            final = []
+            contagem = 0
+
+            linha.append(p)
+            linha.append(" ")
+            contagem += len(list(p)) + 1
 
 def main():
     'Recebe um arquivo de texto e a largura da linha desejada.'
@@ -21,10 +56,10 @@ def main():
     'Devolver o texto formatado.'
 
     arquivo = input()
-    largura = input()
+    largura = int(input())
 
-    linha, sem_espaço = ler_arquivo(arquivo)
+    sem_espaço = ler_arquivo(arquivo)
 
-    construção(linha, sem_espaço)
+    formatar(sem_espaço, largura)
 
 main()
