@@ -11,42 +11,47 @@ def formatar(sem_espaço, largura):
     linha = []
     final = []
     for p in sem_espaço:
-        contagem += len(list(p))
-        
-        space = 0
-        if contagem < largura:
+        if contagem == 0:
+            contagem += len(list(p))
             linha.append(p)
-            linha.append(" ")
-            contagem += 1
 
-        elif contagem == largura:
-            linha.append(p)
+        else:
+            contagem += len(list(p))
             
-            for item in linha:
-                print(item, end="")
-            print()
+            space = 0
+            if contagem < largura:
+                linha.append(" ")
+                linha.append(p)
+                contagem += 1
 
-            linha = []
-            final = []
-            contagem = 0
+            elif contagem == largura:
+                linha.append(p)
+                
+                for item in linha:
+                    print(item, end="")
+                print()
 
-        elif contagem > largura:
-            space = largura - (contagem - len(p))
-            for s in range(space):
-                final.append(" ")
-            for palavra in linha:
-                final.append(palavra)
-            for item in final:
-                print(item, end="")
-            print()
+                linha = []
+                final = []
+                contagem = 0
 
-            linha = []
-            final = []
-            contagem = 0
+            elif contagem > largura:
+                space = largura - (contagem - len(p))
+                for s in range(space):
+                    final.append(" ")
+                for palavra in linha:
+                    final.append(palavra)
+                for item in final:
+                    print(item, end="")
+                print()
 
-            linha.append(p)
-            linha.append(" ")
-            contagem += len(list(p)) + 1
+                linha = []
+                final = []
+                contagem = 0
+
+                linha.append(p)
+                linha.append(" ")
+                contagem += len(list(p)) + 1
 
 def main():
     'Recebe um arquivo de texto e a largura da linha desejada.'
