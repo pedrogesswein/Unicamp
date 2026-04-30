@@ -16,15 +16,15 @@ def formatar(sem_espaço, largura):
             linha.append(p)
 
         else:
-            contagem += len(list(p))
+            contagem += (len(list(p)) + 1)
             
             space = 0
             if contagem < largura:
                 linha.append(" ")
                 linha.append(p)
-                contagem += 1
 
             elif contagem == largura:
+                linha.append(" ")
                 linha.append(p)
                 
                 for item in linha:
@@ -36,7 +36,7 @@ def formatar(sem_espaço, largura):
                 contagem = 0
 
             elif contagem > largura:
-                space = largura - (contagem - len(p))
+                space = largura - (contagem - len(p) - 1)
                 for s in range(space):
                     final.append(" ")
                 for palavra in linha:
