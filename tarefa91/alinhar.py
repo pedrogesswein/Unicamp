@@ -50,8 +50,7 @@ def formatar(sem_espaço, largura):
                 contagem = 0
 
                 linha.append(p)
-                linha.append(" ")
-                contagem += len(list(p)) + 1
+                contagem += len(list(p))
 
 def main():
     'Recebe um arquivo de texto e a largura da linha desejada.'
