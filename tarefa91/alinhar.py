@@ -1,8 +1,17 @@
 def ler_arquivo(arquivo):
     sem_espaço = []
+    linha_n = []
     with open(arquivo) as arquivo:
         for line in arquivo:
-            sem_espaço = line.split()
+            linha_n = line.split()
+            
+            if linha_n == []:
+                sem_espaço.append("break")
+            else:
+                for n in linha_n:
+                    sem_espaço.append(n)
+
+            linha_n = []
 
     return sem_espaço
 
@@ -11,32 +20,51 @@ def formatar(sem_espaço, largura):
     linha = []
     final = []
     for p in sem_espaço:
-        if contagem == 0:
-            contagem += len(list(p))
-            linha.append(p)
-
-        else:
-            contagem += (len(list(p)) + 1)
-            
-            space = 0
-            if contagem < largura:
-                linha.append(" ")
+        if p != "break":
+            if contagem == 0:
+                contagem += len(list(p))
                 linha.append(p)
 
-            elif contagem == largura:
-                linha.append(" ")
-                linha.append(p)
+            else:
+                contagem += (len(list(p)) + 1)
                 
-                for item in linha:
-                    print(item, end="")
-                print()
+                space = 0
+                if contagem < largura:
+                    linha.append(" ")
+                    linha.append(p)
 
-                linha = []
-                final = []
-                contagem = 0
+                elif contagem == largura:
+                    linha.append(" ")
+                    linha.append(p)
+                    
+                    for item in linha:
+                        print(item, end="")
+                    print()
 
-            elif contagem > largura:
-                space = largura - (contagem - len(p) - 1)
+                    linha = []
+                    final = []
+                    contagem = 0
+
+                elif contagem > largura:
+                    space = largura - (contagem - len(list(p)) - 1)
+                    for s in range(space):
+                        final.append(" ")
+                    for palavra in linha:
+                        final.append(palavra)
+                    for item in final:
+                        print(item, end="")
+                    print()
+
+                    linha = []
+                    final = []
+                    contagem = 0
+
+                    linha.append(p)
+                    contagem += len(list(p))
+        
+        else:
+            if contagem != 0:
+                space = largura - contagem
                 for s in range(space):
                     final.append(" ")
                 for palavra in linha:
@@ -49,8 +77,16 @@ def formatar(sem_espaço, largura):
                 final = []
                 contagem = 0
 
-                linha.append(p)
-                contagem += len(list(p))
+            print()
+
+    if contagem != 0:
+                space = largura - contagem
+                for s in range(space):
+                    final.append(" ")
+                for palavra in linha:
+                    final.append(palavra)
+                for item in final:
+                    print(item, end="")
 
 def main():
     'Recebe um arquivo de texto e a largura da linha desejada.'
