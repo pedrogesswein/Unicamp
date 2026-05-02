@@ -24,7 +24,6 @@ def formatar_coluna(sem_espaço, largura):
         linha_str = ""
 
         if p != "brk":
-
             if contagem == 0:
                 contagem += len(list(p))
                 linha_lista.append(p)
@@ -65,6 +64,7 @@ def formatar_coluna(sem_espaço, largura):
 
         else:
             if contagem != 0:
+                linha_str = ""
                 ajustada = []
                 space = largura - contagem
 
@@ -74,7 +74,15 @@ def formatar_coluna(sem_espaço, largura):
                     ajustada.append(i)
                 for item in ajustada:
                     linha_str += item
-                
+
+                coluna.append(linha_str)
+            
+            vazio_str = ""
+            for la in range(largura):
+                vazio_str += " "
+
+            coluna.append(vazio_str)
+
     return coluna
 
 def formatar_pagina(coluna, n_caracteres, n_linhas, largura):
@@ -175,7 +183,7 @@ def main():
 
     coluna = formatar_coluna(sem_espaço, largura)
 
-    pagina = formatar_pagina(coluna, n_caracteres, n_linhas, largura)
+    formatar_pagina(coluna, n_caracteres, n_linhas, largura)
 
 
 main()
