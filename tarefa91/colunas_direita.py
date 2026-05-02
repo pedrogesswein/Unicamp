@@ -82,41 +82,86 @@ def formatar_pagina(coluna, n_caracteres, n_linhas, largura):
     n_paginas = t_linhas//(2*(n_linhas))
     espaçamento = n_caracteres - (2*(largura))
 
-    for p in range(n_paginas + 1):
-        if t_linhas <= n_linhas:
-            final = form_colun_ind(coluna, espaçamento, n_linhas, largura)
-            
-            for item in final:
-                print(final, end="")
-                print()
-            final = []
+    coluna1, coluna2 = dividir_colunas(coluna, n_linhas)
 
-        elif n_linhas < t_linhas <= (2*n_linhas):
-            final = form_colun_dup(coluna, espaçamento, n_linhas, largura)
+    final = montar_pagina(coluna1, coluna2, espaçamento, largura)
 
-            
-            
+    for pg in range(n_paginas):
+        if len(final) >= n_linhas:
+            for ln in range(n_linhas):
+                print(final[0])
+                final.pop(0)
 
-def form_colun_ind(coluna, espaçamento, n_linhas, largura):
-    final = []
-    for li in coluna:
-            final.append(li)
-            for e in range(espaçamento):
-                final.append(" ")
-            for la in range(largura):
-                final.append(" ")
-    
-    return final
+        else:
+            for ln in range(len(final)):
+                print(final[ln])
 
-def form_colun_dup(coluna, espaçamento, n_linhas, largura):
-    n = 0
+            for falta in range(n_linhas - len(final)):
+                linha = ""
+                for flt in range(n_caracteres):
+                    linha += " "
+                print(linha)
+
+        print()
+        print("--- // ---")
+        print()
+
+def dividir_colunas(coluna, n_linhas):
+    n_colunas = (len(coluna)//n_linhas) + 1
     coluna1 = []
     coluna2 = []
 
-    while n <= n_linhas: 
-        for li in t_linhas:
+    for cln in range(n_colunas):
+        if cln % 2 == 0:
+            if len(coluna) >= n_linhas:
+                for li in range(n_linhas):
+                    coluna1.append(coluna[0])
+                    coluna.pop(0)
+            
+            else:
+                for li in range(len(coluna)):
+                    coluna1.append(coluna[0])
+                    coluna.pop(0)
 
+        else:
+            if len(coluna) >= n_linhas:
+                for li in range(n_linhas):
+                    coluna2.append(coluna[0])
+                    coluna.pop(0)
+            
+            else:
+                for li in range(len(coluna)):
+                    coluna2.append(coluna[0])
+                    coluna.pop(0)
 
+    return coluna1, coluna2
+
+def montar_pagina(coluna1, coluna2, espaçamento, largura):
+    final = []
+
+    while len(coluna2) != 0:
+        linha = ""
+        linha += coluna1[0]
+        for e in range(espaçamento):
+            linha += " "
+        linha += coluna2[0]
+
+        final.append(linha)
+        coluna1.pop(0)
+        coluna2.pop(0)
+        
+    if len(coluna1) != 0:
+        for i in range(len(coluna1)):
+            linha = ""
+            linha += coluna1[i]
+            for e in range(espaçamento):
+                linha += " "
+            for la in range(largura):
+                linha += " "
+
+            final.append(linha)
+
+    return final
 
 def main():
     arquivo = input()
@@ -132,6 +177,5 @@ def main():
 
     pagina = formatar_pagina(coluna, n_caracteres, n_linhas, largura)
 
-    breakpoint()
 
 main()
