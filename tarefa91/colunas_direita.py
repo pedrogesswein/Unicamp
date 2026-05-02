@@ -1,7 +1,7 @@
 def ler_arquivo(arquivo):
     sem_espaço = []
     linha_n = []
-    with open(arquivo) as arquivo:
+    with open(arquivo, encoding="utf-8") as arquivo:
         for line in arquivo:
             linha_n = line.split()
             
@@ -87,6 +87,19 @@ def formatar_coluna(sem_espaço, largura):
 
             coluna.append(vazio_str)
 
+    if contagem != 0:
+        linha_str = ""
+        ajustada = []
+        space = largura - contagem
+        for s in range(space):
+            ajustada.append(" ")
+        for i in linha_lista:
+            ajustada.append(i)
+        for item in ajustada:
+            linha_str += item
+
+        coluna.append(linha_str)
+        
     return coluna
 
 def formatar_pagina(coluna, n_caracteres, n_linhas, largura):
