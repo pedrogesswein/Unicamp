@@ -49,7 +49,7 @@ def formatar_coluna(sem_espaço, largura):
                 
                 elif contagem > largura:
                     ajustada = []
-                    space = largura - (contagem - (len(list(p)) - 1))
+                    space = largura - (contagem - len(list(p)) - 1)
 
                     for s in range(space):
                         ajustada.append(" ")
@@ -61,6 +61,9 @@ def formatar_coluna(sem_espaço, largura):
                     coluna.append(linha_str)
                     contagem = 0
                     linha_lista = []
+
+                    contagem += len(list(p))
+                    linha_lista.append(p)
 
         else:
             if contagem != 0:
