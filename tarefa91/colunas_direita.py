@@ -90,7 +90,7 @@ def formatar_coluna(sem_espaço, largura):
 
 def formatar_pagina(coluna, n_caracteres, n_linhas, largura):
     t_linhas = len(coluna)
-    n_paginas = t_linhas//(2*(n_linhas))
+    n_paginas = t_linhas//(2*(n_linhas)) + 1
     espaçamento = n_caracteres - (2*(largura))
 
     coluna1, coluna2 = dividir_colunas(coluna, n_linhas)
