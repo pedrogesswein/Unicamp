@@ -67,7 +67,6 @@ def formatar_coluna(sem_espaço, largura):
 
         else:
             if contagem != 0:
-                linha_str = ""
                 ajustada = []
                 space = largura - contagem
 
@@ -79,6 +78,8 @@ def formatar_coluna(sem_espaço, largura):
                     linha_str += item
 
                 coluna.append(linha_str)
+                contagem = 0
+                linha_lista = []
             
             vazio_str = ""
             for la in range(largura):
