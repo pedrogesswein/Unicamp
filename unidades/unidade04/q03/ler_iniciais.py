@@ -11,8 +11,6 @@ def main():
     for n in nomes:
         if n[0] not in iniciais:
             iniciais.append(n[0])
-        else:
-            continue
 
     for i in iniciais:
         print(i, end=" ")
