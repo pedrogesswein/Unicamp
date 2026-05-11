@@ -88,7 +88,7 @@ def criar_arquivo(arq_saida, escala, Imax, matriz_normalizada):
     with open(arq_saida, "w") as arquivo:
         arquivo.write(escala)
         arquivo.write("# " + arq_saida + "\n")
-        arquivo.write(f"{len(matriz_normalizada)} {len(matriz_normalizada[0])}\n")
+        arquivo.write(f"{len(matriz_normalizada[0])} {len(matriz_normalizada)}\n")
         arquivo.write(f"{Imax}\n")
         for i in range(len(matriz_normalizada)):
             linha = ""
