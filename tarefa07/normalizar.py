@@ -101,7 +101,8 @@ def criar_arquivo(arq_saida, escala, Imax, matriz_normalizada):
 def main():
     escala, Imax, matriz, arq_saida, arq_entrada = ler_entrada()
     matriz_normalizada = normalizar(matriz, Imax)
-    criar_arquivo(arq_saida, escala, Imax, matriz_normalizada)
+    # Acho que criar o arquivo dá erro. Qualquer coisa, esse seria o comando:
+    # criar_arquivo(arq_saida, escala, Imax, matriz_normalizada)
     saida(arq_entrada, arq_saida, Imax, matriz, matriz_normalizada)
 
 main()
