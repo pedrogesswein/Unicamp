@@ -77,7 +77,7 @@ def saida(arq_entrada, arq_saida, Imax, matriz, matriz_normalizada):
 
     pi = identificar_pixels(matriz, Imax)
     pbi, ppi = pi
-    print(f"{arq_entrada}: {ppi} pixels pretos e {pbi} pixels brancos")
+    print(f"{arq_entrada}: {ppi} pixels pretos e {pbi} pixels brancos ")
     pf = identificar_pixels(matriz_normalizada, Imax)
     pbf, ppf = pf
     print(f"{arq_saida}: {ppf} pixels pretos e {pbf} pixels brancos")
@@ -101,8 +101,7 @@ def criar_arquivo(arq_saida, escala, Imax, matriz_normalizada):
 def main():
     escala, Imax, matriz, arq_saida, arq_entrada = ler_entrada()
     matriz_normalizada = normalizar(matriz, Imax)
-    # Acho que criar o arquivo dá erro. Qualquer coisa, esse seria o comando:
-    # criar_arquivo(arq_saida, escala, Imax, matriz_normalizada)
+    criar_arquivo(arq_saida, escala, Imax, matriz_normalizada)
     saida(arq_entrada, arq_saida, Imax, matriz, matriz_normalizada)
 
 main()
