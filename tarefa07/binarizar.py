@@ -1,20 +1,21 @@
-import normalizar
-
 def ler_arquivo(arquivo):
     'Recebe um arquivo e devolve sua informações mais importantes.'
     'As outras são inferíveis.'
     
     with open(arquivo) as arquivo:
-        escala = arquivo.readline(0)
-        Imax = int(arquivo.readline(3).strip())
         matriz = []
-        for linha in arquivo:
-            lista = []
-            for coluna in linha.split():
-                if coluna != " " and coluna != "\n":
-                    lista.append(int(coluna))
+        for i, linha in enumerate(arquivo):
+            if i == 0:
+                escala = linha
+            elif i == 3:    
+                Imax = int(linha.strip())
+            elif i > 3:    
+                lista = []
+                for coluna in linha.split():
+                    if coluna != " " and coluna != "\n":
+                        lista.append(int(coluna))
                 matriz.append(lista)
-
+    breakpoint()
     return escala, Imax, matriz
 
 def achar_valores_limite(matriz, Imax):
@@ -32,7 +33,7 @@ def achar_valores_limite(matriz, Imax):
 
     return p_max, p_min
 
-def normalizar(matriz, Imax):
+def normalizar_matriz(matriz, Imax):
     'Recebe uma matriz e analisa se ela já está normalizada.'
     'Se não estiver, normaliza e devolve a matriz normalizada.'
 
@@ -54,37 +55,39 @@ def montar_janela(matriz, i, j, largura):
     'Monta a janela para cada pixel da matriz.'
     'Devolve uma matriz da correspondente a largura dada.'
 
+    j = j + 1
+    i = i + 1
     r = (largura - 1)//2
-    if (i - r > 0) and (i + r < len(matriz)):
+    if (i - r >= 0) and (i + r <= len(matriz)):
         i_inicial = i - r
         i_final = i + r
     elif (i - r < 0) and (i + r > len(matriz)):
         i_inicial = 0
         i_final = len(matriz)
-    elif (i - r < 0) and (i + r < len(matriz)):
+    elif (i - r < 0) and (i + r <= len(matriz)):
         i_inicial = 0
         i_final = i + r
-    elif (i - r > 0) and (i + r > len(matriz)):
+    elif (i - r >= 0) and (i + r > len(matriz)):
         i_inicial = i - r
         i_final = len(matriz)
 
-    if (j - r > 0) and (j + r < len(matriz[i])):
+    if (j - r >= 0) and (j + r <= len(matriz[i - 1])):
         j_inicial = j - r
         j_final = j + r
-    elif (j - r < 0) and (j + r > len(matriz[i])):
+    elif (j - r < 0) and (j + r > len(matriz[i - 1])):
         j_inicial = 0
-        j_final = len(matriz[i])
-    elif (j - r < 0) and (j + r < len(matriz[i])):
+        j_final = len(matriz[i - 1])
+    elif (j - r < 0) and (j + r <= len(matriz[i - 1])):
         j_inicial = 0
         j_final = j + r
-    elif (j - r > 0) and (j + r > len(matriz[i])):
+    elif (j - r >= 0) and (j + r > len(matriz[i - 1])):
         j_inicial = j - r
-        j_final = len(matriz[i])
+        j_final = len(matriz[i - 1])
 
     janela = []
-    for linha in range(i_inicial, i_final + 1):
+    for linha in range(i_inicial, i_final):
         lista = []
-        for coluna in range(j_inicial, j_final + 1):
+        for coluna in range(j_inicial, j_final):
             lista.append(matriz[linha][coluna])
         janela.append(lista)
     
@@ -117,8 +120,24 @@ def montar_matriz(matriz, largura, limiar, fator, Imax):
             tipo = verificar_preto_branco(janela, int(limiar), float(fator), int(largura), Imax)
             linha.append(tipo)
         matriz_pb.append(linha)
-
+    
     return matriz_pb
+
+def criar_arquivo(arq_saida, escala, Imax, matriz_pb):
+    'Recebe os dados necessários para criar o arquivo contendo a imagem normalizada'
+
+    with open(arq_saida, "w") as arquivo:
+        arquivo.write(escala)
+        arquivo.write("# " + arq_saida + "\n")
+        arquivo.write(f"{len(matriz_pb[0])} {len(matriz_pb)}\n")
+        arquivo.write(f"{Imax}\n")
+        for i in range(len(matriz_pb)):
+            linha = ""
+            for j in range(len(matriz_pb[i])):
+                if j != len(matriz_pb[i]) - 1:
+                    linha += str(matriz_pb[i][j]) + " "
+            linha += str(matriz_pb[i][j]) + "\n"
+            arquivo.write(linha)
 
 def identificar_pixels(matriz, Imax):
     'Toma uma matriz imagem e identifica o número de pixels pretos e brancos.'
@@ -136,11 +155,11 @@ def identificar_pixels(matriz, Imax):
 
     return pixels
 
-def saida(arq_entrada, arq_saida, Imax, matriz_normalizada, matriz_pb):
+def saida(arq_entrada, arq_saida, Imax, matriz, matriz_pb):
     'Cria um arquivo com a matriz normalizada.'
     'Devolve o número de pixels brancos e pretos da imagem de entrada e saída.'
 
-    pi = identificar_pixels(matriz_normalizada, Imax)
+    pi = identificar_pixels(matriz, Imax)
     pbi, ppi = pi
     print(f"{arq_entrada}: {ppi} pixels pretos e {pbi} pixels brancos ")
     pf = identificar_pixels(matriz_pb, Imax)
@@ -155,9 +174,9 @@ def main():
     largura, limiar, fator = input().split()
     
     escala, Imax, matriz = ler_arquivo(arq_entrada)
-    matriz_normalizada = normalizar(matriz, Imax)
+    matriz_normalizada = normalizar_matriz(matriz, Imax)
     matriz_pb = montar_matriz(matriz_normalizada, largura, limiar, fator, Imax)
-    normalizar.criar_arquivo(arq_saida, escala, Imax, matriz_pb)
+    criar_arquivo(arq_saida, escala, Imax, matriz_pb)
     saida(arq_entrada, arq_saida, Imax, matriz_normalizada, matriz_pb)
 
 main()
