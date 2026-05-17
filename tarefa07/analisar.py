@@ -117,7 +117,7 @@ def analisar_imagem(matriz, x, y, raio):
     for i in range(len(matriz)):
         for j in range(len(matriz[i])):
             px = j + 0.5
-            py = (len(matriz) - 1 - i) + 0.5
+            py = i + 0.5
             ponto = (px, py)
             distancia = calcular_distancia(centro, ponto)
             tipo = matriz[i][j]
