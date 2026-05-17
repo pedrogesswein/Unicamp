@@ -14,9 +14,6 @@ def ler_arquivo(arq):
     return Imax, matriz
 
 def achar_valores_limite(matriz, Imax):
-    'Acha o valor dos pixels mais e menos luminosos.'
-    'Devolve esses valores.'
-
     p_min = matriz[0][0]
     p_max = matriz[0][0]
     for i in range(len(matriz)):
@@ -29,9 +26,6 @@ def achar_valores_limite(matriz, Imax):
     return p_max, p_min
 
 def normalizar_matriz(matriz, Imax):
-    'Recebe uma matriz e analisa se ela já está normalizada.'
-    'Se não estiver, normaliza e devolve a matriz normalizada.'
-
     p_max, p_min = achar_valores_limite(matriz, Imax)
     if p_min == 0 and p_max == Imax:
         matriz_normalizada = matriz
@@ -47,8 +41,6 @@ def normalizar_matriz(matriz, Imax):
     return matriz_normalizada
 
 def linhas_janela(matriz, i, r):
-    'Confere os índices das linhas englobadas pela janela.'
-
     if i - r < 0:
         i_inicial = 0
     elif i - r >= 0:
@@ -62,8 +54,6 @@ def linhas_janela(matriz, i, r):
     return i_inicial, i_final
 
 def colunas_janela(matriz, i, j, r):
-    'Confere os índices das colunas englobadas pela janela.'
-
     if j - r < 0:
         j_inicial = 0
     elif j - r >= 0:
@@ -77,9 +67,6 @@ def colunas_janela(matriz, i, j, r):
     return j_inicial, j_final
 
 def montar_janela(matriz, i, j, largura):
-    'Monta a janela para cada pixel da matriz.'
-    'Devolve uma matriz correspondente a largura dada.'
-
     r = (largura - 1)//2
     i_i, i_f = linhas_janela(matriz, i, r)
     j_i, j_f = colunas_janela(matriz, i, j, r)
@@ -94,8 +81,6 @@ def montar_janela(matriz, i, j, largura):
     return janela
 
 def verificar_preto_branco(janela, limiar, fator, largura, Imax):
-    'Recebe a janela e verifica se o respectivo pixel deve ser preto ou branco.'
-
     contagem = 0
     for i in range(len(janela)):
         for j in range(len(janela[i])):
@@ -110,8 +95,6 @@ def verificar_preto_branco(janela, limiar, fator, largura, Imax):
     return tipo
 
 def montar_matriz(matriz, largura, limiar, fator, Imax):
-    'Recebe todas as indormações necessárias e monta a matriz preto e branco.'
-
     matriz_pb = []
     for i in range(len(matriz)):
         linha = []
@@ -123,6 +106,33 @@ def montar_matriz(matriz, largura, limiar, fator, Imax):
 
     return matriz_pb
 
+def calcular_distancia(centro, ponto):
+    import math
+    distancia = math.sqrt((centro[0] - ponto[0])**2 + (centro[1] - ponto[1])**2)
+
+    return distancia
+
+def analisar_imagem(matriz, x, y, raio):
+    centro = (x, y)
+    contagem = 0
+    for i in range(len(matriz)):
+        for j in range(len(matriz[i])):
+            ponto = (i, j)
+            distancia = calcular_distancia(centro, ponto)
+            if distancia <= raio:
+                contagem += 1
+
+    return contagem
+
+def saida(n_medio, contagem):
+    n_colonias = contagem//n_medio
+    if 30 <= n_colonias <= 300:
+        print(f"Número de colônias estimado: {n_colonias}")
+        print("Placa adequada para contagem.") 
+    else:
+        print(f"Número de colônias estimado: {n_colonias}")
+        print("Placa inadequada, dilua mais a amostra.") 
+
 def main():
     
     arq_entrada = input()
@@ -131,10 +141,10 @@ def main():
     n_medio = input()
 
     Imax, matriz = ler_arquivo(arq_entrada)
-    breakpoint()
     matriz_normalizada = normalizar_matriz(matriz, Imax)
-    breakpoint()
     matriz_binarizada = montar_matriz(matriz_normalizada, int(largura), int(limiar), float(fator), Imax)
+    contagem_pixels = analisar_imagem(matriz_binarizada, int(x), int(y), int(raio))
     breakpoint()
+    saida(int(n_medio), contagem_pixels)
 
 main()
