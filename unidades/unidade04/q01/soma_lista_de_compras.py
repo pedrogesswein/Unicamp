@@ -11,3 +11,6 @@ def main():
             break
 
     print(soma)
+
+if __name__ == "__main__":
+    main()
