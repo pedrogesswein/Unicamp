@@ -1,9 +1,10 @@
 """
-FIXME: Descreva AQUI sucinta e objetivamente como você irá representar a coleção
-de artigos. Reveja as instruções no enunciado da tarefa. Todos os dados da
-coleção de artigos são passados para as funções por meio de um único parâmetro
-colecao. Se sua coleção precisar guardar tipos distintos de dados, então você
-pode utilizar um objeto do tipo SimpleNamespace, como no exemplo abaixo.
+FIXME: Como cada artigo seria melhor representado utilizando um dicionário, 
+onde cada índice seria uma das informações principais (id, ano, referências, 
+título,...), a coleção será representada como uma lista. Foi decidido assim,
+pois um conjunto não consegue guardar dicionários. Também optou-se por tornar 
+as listas nos artigos em conjuntos, assim a busca por itens específicos se 
+torna mais rápida. 
 """
 
 import json
@@ -12,11 +13,38 @@ from types import SimpleNamespace
 
 def criar_colecao():
     # FIXME: modifique conforme a sua descrição acima
-    colecao = SimpleNamespace()
-    colecao.dado1 = ...
-    colecao.dado2 = ...
-    ...
+    """
+    Demosntração da ideia de organização da coleção:
+        colecao = [
+            {
+                'id' : ...,
+                'titulo' : ...,
+                'autores' : {...},
+                'palavras-chave' : {...},
+                'ano' : ...,
+                'referencias' : {...}
+            },
+            {...},
+            {...},
+            ...
+        ]
+    """
+    colecao = []
     return colecao
+
+
+def criar_arquivo(item):
+    #Eu decidi criar uma função para adicionar os arquivos na colecao. 
+    #Achei melhor transformar as listas em conjuntos para facilitar buscas futuras.
+    arquivo = {
+        "id" : item["id"],
+        "titulo" : item["titulo"],
+        "autores" : set(item["autores"]),
+        "palavras-chave" : set(item["palavras-chave"]),
+        "ano" : item["ano"],
+        "referencias" : set(item["referencias"])
+    }
+    return arquivo
 
 
 def obter_nome_artigo(colecao, id_artigo):
@@ -28,23 +56,56 @@ def carregar_arquivo(colecao, nome_arquivo):
         lista_artigos = json.load(arquivo)
 
     # FIXME: carregue a lista de artigos lidos na sua coleção
-    ...
+    for item in lista_artigos:
+        arquivo = criar_arquivo(item)
+        colecao.append(arquivo) 
 
 
 def obter_numero_artigos(colecao):
-    pass
+    numero_artigos = len(colecao)
+    return numero_artigos
 
 
 def obter_palavras(colecao):
-    pass
+    conjunto = set()
+    for artigo in colecao:
+        for palavra in artigo["palavras-chave"]:
+            if palavra not in conjunto:
+                conjunto.add(palavra)
+    lista = list(conjunto)
+    palavras_distintas = sorted(lista)
+    return palavras_distintas
 
 
 def obter_principais_autores(colecao):
-    pass
+    autors = {}
+    for artigo in colecao:
+        for autor in artigo["autores"]:
+            if autor not in autors:
+                autors[f"{autor}"] = 1
+            elif autor in autors:
+                autors[f"{autor}"] += 1
+    max_publicacoes = 0
+    for escritor in autors:
+        if autors[f"{escritor}"] > max_publicacoes:
+            max_publicacoes = autors[f"{escritor}"]
+    maiores_autores = []
+    for pessoa, quantidade in autors.items():
+        if quantidade == max_publicacoes:
+            maiores_autores.append(pessoa)
+    return max_publicacoes, maiores_autores
 
 
 def obter_referencias_orfas(colecao):
-    pass
+    orfas = []
+    id_artigos = set()
+    for artigo in colecao:
+        id_artigos.add(artigo["id"])
+    for artigo in colecao: 
+        for referencia in artigo["referencias"]:
+            if referencia not in id_artigos:
+                orfas.append(referencia)
+    return orfas
 
 
 def buscar_citacoes(colecao, id_artigo):
