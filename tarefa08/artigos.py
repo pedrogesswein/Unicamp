@@ -109,6 +109,7 @@ def obter_referencias_orfas(colecao):
         for referencia in artigo["referencias"]:
             if referencia not in id_artigos:
                 orfas.append(referencia)
+                id_artigos.add(referencia)
     orfas_ordenadas = sorted(orfas)
     return orfas_ordenadas
 
@@ -140,34 +141,37 @@ def inserir_artigo(colecao, id_artigo, titulo, autores, ano, palavras, referenci
     artigo = {
         "id" : id_artigo,
         "titulo" : titulo,
-        "autores" : set(autores),
-        "palavras-chave" : set(palavras),
+        "autores" : autores,
+        "palavras-chave" : palavras,
         "ano" : ano,
-        "referencias" : set(referencias)
+        "referencias" : referencias
     }
-    colecao.append(artigo)
-
+    if artigo not in colecao:
+        colecao.append(artigo)
+        return True
 
 def remover_artigo(colecao, id_artigo):
     for artigo in colecao:
         if artigo["id"] == id_artigo:
             colecao.remove(artigo)
+            return True
 
 
 def alterar_palavras(colecao, id_artigo, palavras_novas):
     for artigo in colecao:
         if artigo["id"] == id_artigo:
             artigo["palavras-chave"] = set(palavras_novas)
-
+            return True
 
 def alterar_referencias(colecao, id_artigo, referencias_novas):
     for artigo in colecao:
         if artigo["id"] == id_artigo:
             artigo["referencias"] = set(referencias_novas)
-
+            return True
 
 def gravar_arquivo(colecao, nome_arquivo):
     # FIXME: prepare uma lista de arquivos no formato do arquivo JSON
     lista_artigos = colecao
     with open(nome_arquivo, "w") as arquivo:
         json.dump(lista_artigos, arquivo, indent=2, ensure_ascii=False)
+        return True
