@@ -48,7 +48,10 @@ def criar_arquivo(item):
 
 
 def obter_nome_artigo(colecao, id_artigo):
-    pass
+    for artigo in colecao:
+        if artigo["id"] == id_artigo:
+            nome_artigo = artigo["titulo"]
+    return nome_artigo
 
 
 def carregar_arquivo(colecao, nome_arquivo):
@@ -111,7 +114,11 @@ def obter_referencias_orfas(colecao):
 
 
 def buscar_citacoes(colecao, id_artigo):
-    pass
+    lista_artigos = []
+    for artigo in colecao:
+        if id_artigo in artigo["referencias"]:
+            lista_artigos.append(artigo["id"])
+    return lista_artigos
 
 
 def buscar_palavras(colecao, consulta):
