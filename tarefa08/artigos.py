@@ -93,7 +93,8 @@ def obter_principais_autores(colecao):
     for pessoa, quantidade in autors.items():
         if quantidade == max_publicacoes:
             maiores_autores.append(pessoa)
-    return max_publicacoes, maiores_autores
+    autores_ordenada = sorted(maiores_autores)
+    return max_publicacoes, autores_ordenada
 
 
 def obter_referencias_orfas(colecao):
