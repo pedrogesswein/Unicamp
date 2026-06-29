@@ -141,14 +141,16 @@ def inserir_artigo(colecao, id_artigo, titulo, autores, ano, palavras, referenci
     artigo = {
         "id" : id_artigo,
         "titulo" : titulo,
-        "autores" : autores,
-        "palavras-chave" : palavras,
+        "autores" : set(autores),
+        "palavras-chave" : set(palavras),
         "ano" : ano,
-        "referencias" : referencias
+        "referencias" : set(referencias)
     }
-    if artigo not in colecao:
-        colecao.append(artigo)
-        return True
+    for item in colecao:
+        if item["id"] == id_artigo:
+            return False
+    colecao.append(artigo)
+    return True
 
 def remover_artigo(colecao, id_artigo):
     for artigo in colecao:
@@ -169,9 +171,24 @@ def alterar_referencias(colecao, id_artigo, referencias_novas):
             artigo["referencias"] = set(referencias_novas)
             return True
 
+
+def formato_JSON(colecao):
+    lista_artigos = []
+    for artigo in colecao:
+        novo_artigo = {
+            "id" : int(artigo["id"]),
+            "titulo" : str(artigo["titulo"]),
+            "autores" : list(artigo["autores"]),
+            "palavras-chave" : list(artigo["palavras-chave"]),
+            "ano" : int(artigo["ano"]),
+            "referencias" : list(artigo["referencias"])
+        }
+        lista_artigos.append(novo_artigo)
+    return lista_artigos
+
 def gravar_arquivo(colecao, nome_arquivo):
     # FIXME: prepare uma lista de arquivos no formato do arquivo JSON
-    lista_artigos = colecao
+    lista_artigos = formato_JSON(colecao)
     with open(nome_arquivo, "w") as arquivo:
         json.dump(lista_artigos, arquivo, indent=2, ensure_ascii=False)
         return True
