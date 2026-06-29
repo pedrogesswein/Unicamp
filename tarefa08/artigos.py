@@ -174,21 +174,27 @@ def alterar_referencias(colecao, id_artigo, referencias_novas):
 
 def formato_JSON(colecao):
     lista_artigos = []
+    codigos = []
     for artigo in colecao:
-        novo_artigo = {
-            "id" : int(artigo["id"]),
-            "titulo" : str(artigo["titulo"]),
-            "autores" : list(artigo["autores"]),
-            "palavras-chave" : list(artigo["palavras-chave"]),
-            "ano" : int(artigo["ano"]),
-            "referencias" : list(artigo["referencias"])
-        }
-        lista_artigos.append(novo_artigo)
+        codigos.append(artigo["id"])
+    for codigo in sorted(codigos):
+        for artigo in colecao:
+            if artigo["id"] == codigo:
+                novo_artigo = {
+                    "id" : int(artigo["id"]),
+                    "titulo" : str(artigo["titulo"]),
+                    "autores" : sorted(list(artigo["autores"])),
+                    "palavras-chave" : sorted(list(artigo["palavras-chave"])),
+                    "ano" : int(artigo["ano"]),
+                    "referencias" : sorted(list(artigo["referencias"]))
+                }
+                lista_artigos.append(novo_artigo)
     return lista_artigos
 
 def gravar_arquivo(colecao, nome_arquivo):
     # FIXME: prepare uma lista de arquivos no formato do arquivo JSON
     lista_artigos = formato_JSON(colecao)
+    breakpoint()
     with open(nome_arquivo, "w") as arquivo:
         json.dump(lista_artigos, arquivo, indent=2, ensure_ascii=False)
         return True
