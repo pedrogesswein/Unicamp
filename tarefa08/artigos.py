@@ -105,7 +105,8 @@ def obter_referencias_orfas(colecao):
         for referencia in artigo["referencias"]:
             if referencia not in id_artigos:
                 orfas.append(referencia)
-    return orfas
+    orfas_ordenadas = sorted(orfas)
+    return orfas_ordenadas
 
 
 def buscar_citacoes(colecao, id_artigo):
