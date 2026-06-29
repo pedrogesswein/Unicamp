@@ -33,10 +33,10 @@ def criar_colecao():
     return colecao
 
 
-def criar_arquivo(item):
+def criar_artigo(item):
     #Eu decidi criar uma função para adicionar os arquivos na colecao. 
     #Achei melhor transformar as listas em conjuntos para facilitar buscas futuras.
-    arquivo = {
+    artigo = {
         "id" : item["id"],
         "titulo" : item["titulo"],
         "autores" : set(item["autores"]),
@@ -44,7 +44,7 @@ def criar_arquivo(item):
         "ano" : item["ano"],
         "referencias" : set(item["referencias"])
     }
-    return arquivo
+    return artigo
 
 
 def obter_nome_artigo(colecao, id_artigo):
@@ -60,8 +60,8 @@ def carregar_arquivo(colecao, nome_arquivo):
 
     # FIXME: carregue a lista de artigos lidos na sua coleção
     for item in lista_artigos:
-        arquivo = criar_arquivo(item)
-        colecao.append(arquivo) 
+        artigo = criar_artigo(item)
+        colecao.append(artigo) 
 
 
 def obter_numero_artigos(colecao):
@@ -137,25 +137,37 @@ def buscar_palavras(colecao, consulta):
     return lista_artigos
 
 def inserir_artigo(colecao, id_artigo, titulo, autores, ano, palavras, referencias):
-    pass
+    artigo = {
+        "id" : id_artigo,
+        "titulo" : titulo,
+        "autores" : set(autores),
+        "palavras-chave" : set(palavras),
+        "ano" : ano,
+        "referencias" : set(referencias)
+    }
+    colecao.append(artigo)
 
 
 def remover_artigo(colecao, id_artigo):
-    pass
+    for artigo in colecao:
+        if artigo["id"] == id_artigo:
+            colecao.remove(artigo)
 
 
 def alterar_palavras(colecao, id_artigo, palavras_novas):
-    pass
+    for artigo in colecao:
+        if artigo["id"] == id_artigo:
+            artigo["palavras-chave"] = set(palavras_novas)
 
 
 def alterar_referencias(colecao, id_artigo, referencias_novas):
-    pass
+    for artigo in colecao:
+        if artigo["id"] == id_artigo:
+            artigo["referencias"] = set(referencias_novas)
 
 
 def gravar_arquivo(colecao, nome_arquivo):
     # FIXME: prepare uma lista de arquivos no formato do arquivo JSON
-    lista_artigos = ...
-    ...
-
+    lista_artigos = colecao
     with open(nome_arquivo, "w") as arquivo:
         json.dump(lista_artigos, arquivo, indent=2, ensure_ascii=False)
