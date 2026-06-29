@@ -132,7 +132,8 @@ def buscar_palavras(colecao, consulta):
                     pertence = False
                     break      
             if pertence:
-                lista_artigos.append(artigo["id"])
+                if artigo["id"] not in lista_artigos:
+                    lista_artigos.append(artigo["id"])
     return lista_artigos
 
 def inserir_artigo(colecao, id_artigo, titulo, autores, ano, palavras, referencias):
