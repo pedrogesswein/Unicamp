@@ -55,7 +55,7 @@ def obter_nome_artigo(colecao, id_artigo):
 
 
 def carregar_arquivo(colecao, nome_arquivo):
-    with open(nome_arquivo) as arquivo:
+    with open(nome_arquivo, encoding="utf-8") as arquivo:
         lista_artigos = json.load(arquivo)
 
     # FIXME: carregue a lista de artigos lidos na sua coleção
@@ -122,8 +122,18 @@ def buscar_citacoes(colecao, id_artigo):
 
 
 def buscar_palavras(colecao, consulta):
-    pass
-
+    lista_artigos = []
+    for palavras in consulta:
+        for artigo in colecao:
+            for chave in palavras:
+                if chave in artigo["palavras-chave"]:
+                    pertence = True
+                else:
+                    pertence = False
+                    break      
+            if pertence:
+                lista_artigos.append(artigo["id"])
+    return lista_artigos
 
 def inserir_artigo(colecao, id_artigo, titulo, autores, ano, palavras, referencias):
     pass
