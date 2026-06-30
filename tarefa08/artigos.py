@@ -194,7 +194,6 @@ def formato_JSON(colecao):
 def gravar_arquivo(colecao, nome_arquivo):
     # FIXME: prepare uma lista de arquivos no formato do arquivo JSON
     lista_artigos = formato_JSON(colecao)
-    breakpoint()
     with open(nome_arquivo, "w") as arquivo:
         json.dump(lista_artigos, arquivo, indent=2, ensure_ascii=False)
         return True
