@@ -39,7 +39,7 @@ def criar_artigo(item):
     artigo = {
         "id" : item["id"],
         "titulo" : item["titulo"],
-        "autores" : set(item["autores"]),
+        "autores" : item["autores"],
         "palavras-chave" : set(item["palavras-chave"]),
         "ano" : item["ano"],
         "referencias" : set(item["referencias"])
@@ -83,7 +83,7 @@ def obter_palavras(colecao):
 def obter_principais_autores(colecao):
     autors = {}
     for artigo in colecao:
-        for autor in artigo["autores"]:
+        for autor in set(artigo["autores"]):
             if autor not in autors:
                 autors[f"{autor}"] = 1
             elif autor in autors:
@@ -137,11 +137,12 @@ def buscar_palavras(colecao, consulta):
                     lista_artigos.append(artigo["id"])
     return lista_artigos
 
+
 def inserir_artigo(colecao, id_artigo, titulo, autores, ano, palavras, referencias):
     artigo = {
         "id" : id_artigo,
         "titulo" : titulo,
-        "autores" : set(autores),
+        "autores" : list(autores),
         "palavras-chave" : set(palavras),
         "ano" : ano,
         "referencias" : set(referencias)
@@ -151,6 +152,7 @@ def inserir_artigo(colecao, id_artigo, titulo, autores, ano, palavras, referenci
             return False
     colecao.append(artigo)
     return True
+
 
 def remover_artigo(colecao, id_artigo):
     for artigo in colecao:
@@ -164,6 +166,7 @@ def alterar_palavras(colecao, id_artigo, palavras_novas):
         if artigo["id"] == id_artigo:
             artigo["palavras-chave"] = set(palavras_novas)
             return True
+
 
 def alterar_referencias(colecao, id_artigo, referencias_novas):
     for artigo in colecao:
