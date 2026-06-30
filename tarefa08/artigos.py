@@ -85,10 +85,10 @@ def obter_principais_autores(colecao):
         for autor in set(artigo["autores"]):
             if autor not in set(autors):
                 autors[f"{autor}"] = 1
-            elif autor in autors:
+            elif autor in set(autors):
                 autors[f"{autor}"] += 1
     max_publicacoes = 0
-    for escritor in autors:
+    for escritor in set(autors):
         if autors[f"{escritor}"] > max_publicacoes:
             max_publicacoes = autors[f"{escritor}"]
     maiores_autores = []
