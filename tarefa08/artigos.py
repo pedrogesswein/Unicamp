@@ -19,7 +19,7 @@ def criar_colecao():
             {
                 'id' : ...,
                 'titulo' : ...,
-                'autores' : {...},
+                'autores' : [...],
                 'palavras-chave' : {...},
                 'ano' : ...,
                 'referencias' : {...}
@@ -72,11 +72,10 @@ def obter_numero_artigos(colecao):
 def obter_palavras(colecao):
     conjunto = set()
     for artigo in colecao:
-        for palavra in artigo["palavras-chave"]:
+        for palavra in set(artigo["palavras-chave"]):
             if palavra not in conjunto:
                 conjunto.add(palavra)
-    lista = list(conjunto)
-    palavras_distintas = sorted(lista)
+    palavras_distintas = sorted(list(conjunto))
     return palavras_distintas
 
 
@@ -84,7 +83,7 @@ def obter_principais_autores(colecao):
     autors = {}
     for artigo in colecao:
         for autor in set(artigo["autores"]):
-            if autor not in autors:
+            if autor not in set(autors):
                 autors[f"{autor}"] = 1
             elif autor in autors:
                 autors[f"{autor}"] += 1
