@@ -116,7 +116,7 @@ def obter_referencias_orfas(colecao):
 def buscar_citacoes(colecao, id_artigo):
     lista_artigos = []
     for artigo in colecao:
-        if id_artigo in set(artigo["referencias"]):
+        if id_artigo in artigo["referencias"]:
             lista_artigos.append(artigo["id"])
     return lista_artigos
 
@@ -192,6 +192,7 @@ def formato_JSON(colecao):
                 }
                 lista_artigos.append(novo_artigo)
     return lista_artigos
+
 
 def gravar_arquivo(colecao, nome_arquivo):
     # FIXME: prepare uma lista de arquivos no formato do arquivo JSON
