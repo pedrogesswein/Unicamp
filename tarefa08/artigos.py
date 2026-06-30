@@ -72,7 +72,7 @@ def obter_numero_artigos(colecao):
 def obter_palavras(colecao):
     conjunto = set()
     for artigo in colecao:
-        for palavra in set(artigo["palavras-chave"]):
+        for palavra in artigo["palavras-chave"]:
             if palavra not in conjunto:
                 conjunto.add(palavra)
     palavras_distintas = sorted(list(conjunto))
@@ -83,12 +83,12 @@ def obter_principais_autores(colecao):
     autors = {}
     for artigo in colecao:
         for autor in set(artigo["autores"]):
-            if autor not in set(autors):
+            if autor not in autors:
                 autors[f"{autor}"] = 1
-            elif autor in set(autors):
+            elif autor in autors:
                 autors[f"{autor}"] += 1
     max_publicacoes = 0
-    for escritor in set(autors):
+    for escritor in autors:
         if autors[f"{escritor}"] > max_publicacoes:
             max_publicacoes = autors[f"{escritor}"]
     maiores_autores = []
