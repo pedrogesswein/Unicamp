@@ -183,7 +183,7 @@ def formato_JSON(colecao):
                 novo_artigo = {
                     "id" : int(artigo["id"]),
                     "titulo" : str(artigo["titulo"]),
-                    "autores" : sorted(list(artigo["autores"])),
+                    "autores" : list(artigo["autores"]),
                     "palavras-chave" : sorted(list(artigo["palavras-chave"])),
                     "ano" : int(artigo["ano"]),
                     "referencias" : sorted(list(artigo["referencias"]))
