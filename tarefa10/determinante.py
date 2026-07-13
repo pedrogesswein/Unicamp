@@ -25,7 +25,7 @@ def main():
         lista = input().split()
         linha = []
         for num in lista:
-            linha.append(int(num))
+            linha.append(float(num))
         matriz.append(linha)
 
     print(determinante(matriz, n))
