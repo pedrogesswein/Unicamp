@@ -1,4 +1,6 @@
 def determinante(matriz, n):
+    if n == 1:
+        return matriz[0][0]
     if n == 2:
         return matriz[0][0]*matriz[1][1] - matriz[0][1]*matriz[1][0]
     else:
@@ -28,6 +30,6 @@ def main():
             linha.append(float(num))
         matriz.append(linha)
 
-    print(determinante(matriz, n))
+    print(f"{determinante(matriz, n):.2f}")
 
 main()
