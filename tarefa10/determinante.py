@@ -4,7 +4,7 @@ def determinante(matriz, n):
     else:
         det = 0
         for j in range(n):
-            det += ((-1)**(1+(j+1)))*determinante(cofator(j, matriz), n-1)
+            det += matriz[0][j]*((-1)**(1+(j+1)))*determinante(cofator(j, matriz), n-1)
         return det
 
 def cofator(j_removido, matriz):
