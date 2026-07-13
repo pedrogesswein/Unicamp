@@ -46,6 +46,6 @@ def main():
 
     n_colonias = percorrer_matriz(matriz)
 
-    print(f"A imagem tem {n_colonias} colônias")
+    print(f"A imagem tem {n_colonias} colônias.")
 
 main()
