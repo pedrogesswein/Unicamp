@@ -43,6 +43,7 @@ def main():
     
     ordenar(lista, 0, len(lista)-1)
 
-    print(lista)
+    for num in lista:
+        print(num ,end=" ")
 
 main()
