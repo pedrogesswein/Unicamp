@@ -106,8 +106,12 @@ if n_de_dados > 0:
             for p in range(n_player):
                 if escalado == jogadores_distintos[p]:
                   media_de_gols = (pontuacao_jogador[p])/(participacao_total[p])
-        
             medias.append(media_de_gols)
-            gols_esperados = sum(medias)
+    #gols_esperados = sum(medias)
+    '''
+    Correção do uso indevido da função sum().
+    '''
+    for m in medias:
+        gols_esperados += m
 
     print(f"Número de gols esperados: {gols_esperados}")
