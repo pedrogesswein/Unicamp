@@ -123,7 +123,7 @@ def obter_referencias_orfas(colecao):
     lista = []
     for referencia in colecao["dic_referencias"]:
         if int(referencia) not in codigos:
-            lista.append(referencia)
+            lista.append(int(referencia))
     return sorted(lista)
 
 
