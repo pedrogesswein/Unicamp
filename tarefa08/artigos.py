@@ -1,10 +1,14 @@
 """
-FIXME: Como cada artigo seria melhor representado utilizando um dicionário, 
-onde cada índice seria uma das informações principais (id, ano, referências, 
-título,...), a coleção será representada como uma lista. Foi decidido assim,
-pois um conjunto não consegue guardar dicionários. Também optou-se por tornar 
-as listas nos artigos em conjuntos, assim a busca por itens específicos se 
-torna mais rápida. 
+FIXME: A formação principal da "coleção" importada para o main() do gerenciador.py
+é composta por quatro itens/índices: 'colecao', 'dic_autores', 'dic_palavras' e 
+'dic_referencias'. 'colecao' é uma lista de artigos, onde cada artigo é representado 
+utilizando um dicionário, de maneira que cada índice/chave seria uma das informações principais (id, ano, 
+referências, título,...). Foi decidido assim, pois um conjunto não consegue guardar dicionários. 
+Também optou-se por tornar as listas nos artigos em conjuntos, assim a busca por itens específicos 
+se torna mais rápida. Além disso, os 'dic_....' são dicionários com as principais informações de
+busca: autores, palavras-chave e referências. Suas chaves são, respectivamente: o nome de um autor,
+uma palavra chave e um id. Os valores dessas chaves são listas contendo os id's dos artigos: que tal
+autor escreveu, que tal palavra chave pertence e que outro artigo faz referência.
 """
 
 import json
