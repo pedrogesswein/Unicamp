@@ -56,23 +56,24 @@ def criar_artigo(item):
     return artigo
 
 
-def implementar(colecao, p, artigo):
+def implementar(colecao, artigo):
+    i = int(artigo["id"])
     colecao["colecao"].append(artigo)
     for a in artigo["autores"]:
         if a not in colecao["dic_autores"]:
-            colecao["dic_autores"][f"{a}"] = {p}
+            colecao["dic_autores"][f"{a}"] = {i}
         else:
-            colecao["dic_autores"][f"{a}"].add(p)
+            colecao["dic_autores"][f"{a}"].add(i)
     for r in artigo["referencias"]:
         if str(r) not in colecao["dic_referencias"]:
-            colecao["dic_referencias"][f"{r}"] = {p}
+            colecao["dic_referencias"][f"{r}"] = {i}
         else:
-            colecao["dic_referencias"][f"{r}"].add(p)
+            colecao["dic_referencias"][f"{r}"].add(i)
     for w in artigo["palavras-chave"]:
         if w not in colecao["dic_palavras"]:
-            colecao["dic_palavras"][f"{w}"] = {p}
+            colecao["dic_palavras"][f"{w}"] = {i}
         else:
-            colecao["dic_palavras"][f"{w}"].add(p)
+            colecao["dic_palavras"][f"{w}"].add(i)
 
 
 def obter_nome_artigo(colecao, id_artigo):
@@ -87,9 +88,9 @@ def carregar_arquivo(colecao, nome_arquivo):
         lista_artigos = json.load(arquivo)
 
     # FIXME: carregue a lista de artigos lidos na sua coleção
-    for p, item in enumerate(lista_artigos):
+    for item in lista_artigos:
         artigo = criar_artigo(item)
-        implementar(colecao, p, artigo)
+        implementar(colecao, artigo)
 
 
 def obter_numero_artigos(colecao):
@@ -131,7 +132,7 @@ def buscar_citacoes(colecao, id_artigo):
     lista = []
     if str(id_artigo) in colecao["dic_referencias"]:
         for i in colecao["dic_referencias"][f"{id_artigo}"]:
-            lista.append(colecao["colecao"][i]["id"])
+            lista.append(i)
     return sorted(lista)
 
 
@@ -143,8 +144,8 @@ def buscar_palavras(colecao, consulta):
             pertence += colecao["dic_palavras"][f"{chave}"]
         for i in pertence:
             if pertence.count(i) == len(palavras):
-                if colecao["colecao"][i]["id"] not in lista:
-                    lista.append(colecao["colecao"][i]["id"])
+                if i not in lista:
+                    lista.append(i)
     return lista
 
 
@@ -160,80 +161,66 @@ def inserir_artigo(colecao, id_artigo, titulo, autores, ano, palavras, referenci
     for item in colecao["colecao"]:
         if item["id"] == id_artigo:
             return False
-    implementar(colecao, len(colecao["colecao"]), artigo)
+    implementar(colecao, artigo)
     return True
 
 
-def remover_itens(colecao, p, artigo):
+def remover_itens(colecao, artigo):
     colecao["colecao"].remove(artigo)
     
+    i = int(artigo["id"])
     for a in artigo["autores"]:
-        colecao["dic_autores"][f"{a}"].remove(p)
+        colecao["dic_autores"][f"{a}"].remove(i)
         if not colecao["dic_autores"][f"{a}"]:
             del colecao["dic_autores"][f"{a}"]
     for r in artigo["referencias"]:
-        colecao["dic_referencias"][f"{r}"].remove(p)
+        colecao["dic_referencias"][f"{r}"].remove(i)
         if not colecao["dic_referencias"][f"{r}"]:
             del colecao["dic_referencias"][f"{r}"]
     for w in artigo["palavras-chave"]:
-        colecao["dic_palavras"][f"{w}"].remove(p)
+        colecao["dic_palavras"][f"{w}"].remove(i)
         if not colecao["dic_palavras"][f"{w}"]:
             del colecao["dic_palavras"][f"{w}"]
 
-    n = len(colecao["colecao"])
-    for i in range(p+1, n+1):
-        for a in colecao["dic_autores"]:
-            if i in colecao["dic_autores"][f"{a}"]:
-                colecao["dic_autores"][f"{a}"].remove(i)
-                colecao["dic_autores"][f"{a}"].add(i-1)
-        for r in colecao["dic_referencias"]:
-            if i in colecao["dic_referencias"][f"{r}"]:
-                colecao["dic_referencias"][f"{r}"].remove(i)
-                colecao["dic_referencias"][f"{r}"].add(i-1) 
-        for w in colecao["dic_palavras"]:
-            if i in colecao["dic_palavras"][f"{w}"]:
-                colecao["dic_palavras"][f"{w}"].remove(i)
-                colecao["dic_palavras"][f"{w}"].add(i-1)
-
 
 def remover_artigo(colecao, id_artigo):
-    for p, artigo in enumerate(colecao["colecao"]):
+    for artigo in colecao["colecao"]:
         if artigo["id"] == id_artigo:
-            remover_itens(colecao, p, artigo)
+            remover_itens(colecao, artigo)
             return True
 
 
 def alterar_palavras(colecao, id_artigo, palavras_novas):
-    for p, artigo in enumerate(colecao["colecao"]):
+    for artigo in colecao["colecao"]:
         if artigo["id"] == id_artigo:
             removidas = artigo["palavras-chave"] - set(palavras_novas)
             artigo["palavras-chave"] = set(palavras_novas)
             for palavra in palavras_novas:
                 if palavra not in colecao["dic_palavras"]:
-                    colecao["dic_palavras"][f"{palavra}"] = {p}
+                    colecao["dic_palavras"][f"{palavra}"] = {id_artigo}
                 else:
-                    if p not in colecao["dic_palavras"][f"{palavra}"]:
-                        colecao["dic_palavras"][f"{palavra}"].add(p)
+                    if id_artigo not in colecao["dic_palavras"][f"{palavra}"]:
+                        colecao["dic_palavras"][f"{palavra}"].add(id_artigo)
            
             for palavra in removidas:
-                colecao["dic_palavras"][f"{palavra}"].remove(p)
+                colecao["dic_palavras"][f"{palavra}"].remove(id_artigo)
             return True
 
 
 def alterar_referencias(colecao, id_artigo, referencias_novas):
-    for p, artigo in enumerate(colecao["colecao"]):
+    for artigo in colecao["colecao"]:
         if artigo["id"] == id_artigo:
             removidas = artigo["referencias"] - set(referencias_novas)
             artigo["referencias"] = set(referencias_novas)     
             for referencia in referencias_novas:
                 if str(referencia) not in colecao["dic_referencias"]:
-                    colecao["dic_referencias"][f"{referencia}"] = {p}
+                    colecao["dic_referencias"][f"{referencia}"] = {id_artigo}
                 else:
-                    if p not in colecao["dic_referencias"][f"{referencia}"]:
-                        colecao["dic_referencias"][f"{referencia}"].add(p)
+                    if id_artigo not in colecao["dic_referencias"][f"{referencia}"]:
+                        colecao["dic_referencias"][f"{referencia}"].add(id_artigo)
             
             for referencia in removidas:
-                colecao["dic_referencias"][f"{referencia}"].remove(p) 
+                colecao["dic_referencias"][f"{referencia}"].remove(id_artigo) 
             return True
 
 
