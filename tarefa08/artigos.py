@@ -160,7 +160,7 @@ def inserir_artigo(colecao, id_artigo, titulo, autores, ano, palavras, referenci
     for item in colecao["colecao"]:
         if item["id"] == id_artigo:
             return False
-    implementar(colecao, len(colecao["colecao"])-1, artigo)
+    implementar(colecao, len(colecao["colecao"]), artigo)
     return True
 
 
