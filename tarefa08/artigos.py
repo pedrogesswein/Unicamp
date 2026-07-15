@@ -8,7 +8,6 @@ torna mais rápida.
 """
 
 import json
-from types import SimpleNamespace
 
 
 def criar_colecao():
@@ -47,6 +46,31 @@ def criar_artigo(item):
     return artigo
 
 
+def criar_dicionarios_auxiliares(): #Parte da correção proposta
+    dic_autores = {}
+    dic_referencias = {}
+    dic_palavras = {}
+    return dic_autores, dic_referencias, dic_palavras
+
+
+def implementar_auxiliares(p, item, dic_autores, dic_referencias, dic_palavras): #Parte da correção proposta
+    for a in item["autores"]:
+        if a not in dic_autores:
+            dic_autores[f"{a}"] = [p]
+        else:
+            dic_autores[f"{a}"].append(p)  
+    for r in item["referencias"]:
+        if str(r) not in dic_referencias:
+            dic_referencias[f"{r}"] = [p]
+        else:
+            dic_referencias[f"{r}"].append(p)
+    for w in item["palavras-chave"]:
+        if w not in dic_palavras:
+            dic_palavras[f"{w}"] = [p]
+        else:
+            dic_palavras[f"{w}"].append(p)
+
+
 def obter_nome_artigo(colecao, id_artigo):
     for artigo in colecao:
         if artigo["id"] == id_artigo:
@@ -54,14 +78,15 @@ def obter_nome_artigo(colecao, id_artigo):
     return nome_artigo
 
 
-def carregar_arquivo(colecao, nome_arquivo):
+def carregar_arquivo(colecao, nome_arquivo, dic_autores, dic_referencias, dic_palavras):
     with open(nome_arquivo, encoding="utf-8") as arquivo:
         lista_artigos = json.load(arquivo)
 
     # FIXME: carregue a lista de artigos lidos na sua coleção
-    for item in lista_artigos:
+    for p, item in enumerate(lista_artigos):
         artigo = criar_artigo(item)
-        colecao.append(artigo) 
+        implementar_auxiliares(p, item, dic_autores, dic_referencias, dic_palavras) #Parte da correção proposta
+        colecao.append(artigo)
 
 
 def obter_numero_artigos(colecao):
@@ -69,75 +94,58 @@ def obter_numero_artigos(colecao):
     return numero_artigos
 
 
-def obter_palavras(colecao):
-    conjunto = set()
+def obter_palavras(dic_palavras):
+    lista = []
+    for palavra in dic_palavras:
+        lista.append(palavra)
+    return sorted(lista)
+
+
+def obter_principais_autores(dic_autores):
+    lista = []
+    n = 0
+    for autor, publicacoes in dic_autores.items():
+        if len(publicacoes) > n:
+            n = len(publicacoes)
+    for autor, publicacoes in dic_autores.items():
+        if len(publicacoes) == n:
+            lista.append(autor)
+    return n, sorted(lista)
+
+
+def obter_referencias_orfas(colecao, dic_referencias):
+    codigos = set()
     for artigo in colecao:
-        for palavra in artigo["palavras-chave"]:
-            if palavra not in conjunto:
-                conjunto.add(palavra)
-    palavras_distintas = sorted(list(conjunto))
-    return palavras_distintas
+        codigos.add(artigo["id"])
+    lista = []
+    for referencia in dic_referencias:
+        if int(referencia) not in codigos:
+            lista.append(referencia)
+    return sorted(lista)
 
 
-def obter_principais_autores(colecao):
-    autors = {}
-    for artigo in colecao:
-        for autor in set(artigo["autores"]):
-            if autor not in autors:
-                autors[f"{autor}"] = 1
-            elif autor in autors:
-                autors[f"{autor}"] += 1
-    max_publicacoes = 0
-    for escritor in autors:
-        if autors[f"{escritor}"] > max_publicacoes:
-            max_publicacoes = autors[f"{escritor}"]
-    maiores_autores = []
-    for pessoa, quantidade in autors.items():
-        if quantidade == max_publicacoes:
-            maiores_autores.append(pessoa)
-    autores_ordenada = sorted(maiores_autores)
-    return max_publicacoes, autores_ordenada
+def buscar_citacoes(colecao, dic_referencias, id_artigo):
+    lista = []
+    for i in dic_referencias[f"{id_artigo}"]:
+        lista.append(colecao[i]["id"])
+    breakpoint()
+    return lista
 
 
-def obter_referencias_orfas(colecao):
-    orfas = []
-    id_artigos = set()
-    for artigo in colecao:
-        id_artigos.add(artigo["id"])
-    for artigo in colecao: 
-        for referencia in artigo["referencias"]:
-            if referencia not in id_artigos:
-                orfas.append(referencia)
-                id_artigos.add(referencia)
-    orfas_ordenadas = sorted(orfas)
-    return orfas_ordenadas
-
-
-def buscar_citacoes(colecao, id_artigo):
-    lista_artigos = []
-    for artigo in colecao:
-        if id_artigo in artigo["referencias"]:
-            lista_artigos.append(artigo["id"])
-    return lista_artigos
-
-
-def buscar_palavras(colecao, consulta):
-    lista_artigos = []
+def buscar_palavras(colecao, dic_palavras, consulta):
+    lista = []
     for palavras in consulta:
-        for artigo in colecao:
-            for chave in palavras:
-                if chave in artigo["palavras-chave"]:
-                    pertence = True
-                else:
-                    pertence = False
-                    break      
-            if pertence:
-                if artigo["id"] not in lista_artigos:
-                    lista_artigos.append(artigo["id"])
-    return lista_artigos
+        pertence = []
+        for chave in palavras:
+            pertence += dic_palavras[f"{chave}"]
+        for i in pertence:
+            if pertence.count(i) == len(palavras):
+                if colecao[i]["id"] not in lista:
+                    lista.append(colecao[i]["id"])
+    return lista
 
 
-def inserir_artigo(colecao, id_artigo, titulo, autores, ano, palavras, referencias):
+def inserir_artigo(colecao, id_artigo, titulo, autores, ano, palavras, referencias, dic_autores, dic_referencias, dic_palavras):
     artigo = {
         "id" : id_artigo,
         "titulo" : titulo,
@@ -150,27 +158,71 @@ def inserir_artigo(colecao, id_artigo, titulo, autores, ano, palavras, referenci
         if item["id"] == id_artigo:
             return False
     colecao.append(artigo)
+    implementar_auxiliares(len(colecao)-1, artigo, dic_autores, dic_referencias, dic_palavras)
     return True
 
 
-def remover_artigo(colecao, id_artigo):
-    for artigo in colecao:
+def remover_itens_dos_dicionarios(p, n, artigo, dic_autores, dic_referencias, dic_palavras): #Parte da correção proposta
+    for a in artigo["autores"]:
+        dic_autores[f"{a}"].remove(p)
+    for r in artigo["referencias"]:
+        dic_referencias[f"{r}"].remove(p)   
+    for w in artigo["palavras-chave"]:
+        dic_palavras[f"{w}"].remove(p)
+
+    for i in range(p+1, n+1):
+        for a in dic_autores:
+            if i in dic_autores[f"{a}"]:
+                dic_autores[f"{a}"].remove(i)
+                dic_autores[f"{a}"].append(i-1)
+        for r in dic_referencias:
+            if i in dic_referencias[f"{r}"]:
+                dic_referencias[f"{r}"].remove(i)
+                dic_referencias[f"{r}"].append(i-1) 
+        for w in dic_palavras:
+            if i in dic_palavras[f"{w}"]:
+                dic_palavras[f"{w}"].remove(i)
+                dic_palavras[f"{w}"].append(i-1)
+
+
+def remover_artigo(colecao, id_artigo, dic_autores, dic_referencias, dic_palavras):
+    for p, artigo in enumerate(colecao):
         if artigo["id"] == id_artigo:
             colecao.remove(artigo)
+            remover_itens_dos_dicionarios(p, len(colecao), artigo, dic_autores, dic_referencias, dic_palavras)
             return True
 
 
-def alterar_palavras(colecao, id_artigo, palavras_novas):
-    for artigo in colecao:
+def alterar_palavras(colecao, id_artigo, palavras_novas, dic_palavras):
+    for p, artigo in enumerate(colecao):
         if artigo["id"] == id_artigo:
+            removidas = artigo["palavras-chave"] - set(palavras_novas)
             artigo["palavras-chave"] = set(palavras_novas)
+            for palavra in palavras_novas:
+                if palavra not in dic_palavras:
+                    dic_palavras[f"{palavra}"] = [p]
+                else:
+                    if p not in dic_palavras[f"{palavra}"]:
+                        dic_palavras[f"{palavra}"].append(p)
+           
+            for palavra in list(removidas):
+                dic_palavras[f"{palavra}"].remove(p)
             return True
 
 
-def alterar_referencias(colecao, id_artigo, referencias_novas):
-    for artigo in colecao:
+def alterar_referencias(colecao, id_artigo, referencias_novas, dic_referencias):
+    for p, artigo in enumerate(colecao):
         if artigo["id"] == id_artigo:
-            artigo["referencias"] = set(referencias_novas)
+            removidas = artigo["referencias"] - set(referencias_novas)
+            artigo["referencias"] = set(referencias_novas)     
+            for referencia in referencias_novas:
+                if str(referencia) not in dic_referencias:
+                    dic_referencias[f"{referencia}"] = [p]
+                else:
+                    if p not in dic_referencias[f"{referencia}"]:
+                        dic_referencias[f"{referencia}"].append(p)
+            for referencia in removidas:
+                dic_referencias[f"{referencia}"].remove(p) 
             return True
 
 

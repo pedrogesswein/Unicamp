@@ -29,10 +29,10 @@ def mostrar_lista_artigos(colecao, titulo, ids_artigo):
     mostrar_lista(titulo, linhas)
 
 
-def processar_carregar_arquivo(colecao, parametros):
+def processar_carregar_arquivo(colecao, parametros, dic_artigos, dic_referencias, dic_palavras):
     nome_arquivo = parametros
     try:
-        artigos.carregar_arquivo(colecao, nome_arquivo)
+        artigos.carregar_arquivo(colecao, nome_arquivo, dic_artigos, dic_referencias, dic_palavras)
         ok = True
     except IOError:
         ok = False
@@ -42,11 +42,11 @@ def processar_carregar_arquivo(colecao, parametros):
         print(f"Não foi possível carregar {nome_arquivo}")
 
 
-def processar_descrever_colecao(colecao, parametros):
+def processar_descrever_colecao(colecao, parametros, dic_autores, dic_referencias, dic_palavras):
     numero_artigos = artigos.obter_numero_artigos(colecao)
-    palavras = artigos.obter_palavras(colecao)
-    numero, principal_autores = artigos.obter_principais_autores(colecao)
-    referencias_orfas = artigos.obter_referencias_orfas(colecao)
+    palavras = artigos.obter_palavras(dic_palavras)
+    numero, principal_autores = artigos.obter_principais_autores(dic_autores)
+    referencias_orfas = artigos.obter_referencias_orfas(colecao, dic_referencias)
 
     print(f"A coleção contém {numero_artigos} artigos")
     print()
@@ -57,24 +57,24 @@ def processar_descrever_colecao(colecao, parametros):
     mostrar_lista("Referências órfãs", referencias_orfas)
 
 
-def processar_buscar_citacoes(colecao, parametros):
+def processar_buscar_citacoes(colecao, parametros, dic_autores, dic_referencias, dic_palavras):
     ids_str = parametros.split()
     for id_str in ids_str:
         id_artigo = int(id_str)
-        lista_artigos = artigos.buscar_citacoes(colecao, id_artigo)
+        lista_artigos = artigos.buscar_citacoes(colecao, dic_referencias, id_artigo)
         mostrar_lista_artigos(colecao, f"Citações de {id_artigo}", lista_artigos)
 
 
-def processar_buscar_palavras(colecao, parametros):
+def processar_buscar_palavras(colecao, parametros, dic_autores, dic_referencias, dic_palavras):
     consulta = []
     for parte in dividir_texto(parametros, "|"):
         palavras = [p.strip() for p in dividir_texto(parte, "+")]
         consulta.append(palavras)
-    lista_artigos = artigos.buscar_palavras(colecao, consulta)
+    lista_artigos = artigos.buscar_palavras(colecao, dic_palavras, consulta)
     mostrar_lista_artigos(colecao, f"Busca por {parametros}", lista_artigos)
 
 
-def processar_inserir_artigo(colecao, parametros):
+def processar_inserir_artigo(colecao, parametros, dic_autores, dic_referencias, dic_palavras):
     partes = dividir_texto(parametros, ";")
     assert len(partes) == 6, "formato inválido"
     id_artigo = int(partes[0])
@@ -83,47 +83,47 @@ def processar_inserir_artigo(colecao, parametros):
     ano = int(partes[3])
     palavras = dividir_texto(partes[4], ",")
     referencias = [int(ref_str) for ref_str in dividir_texto(partes[5], ",") if ref_str != ""]
-    ok = artigos.inserir_artigo(colecao, id_artigo, titulo, autores, ano, palavras, referencias)
+    ok = artigos.inserir_artigo(colecao, id_artigo, titulo, autores, ano, palavras, referencias, dic_autores, dic_referencias, dic_palavras)
     if ok:
         print(f"Artigo {id_artigo} inserido")
     else:
         print(f"Artigo {id_artigo} já existe")
 
 
-def processar_remover_artigo(colecao, parametros):
+def processar_remover_artigo(colecao, parametros, dic_autores, dic_referencias, dic_palavras):
     id_artigo = int(parametros)
-    ok = artigos.remover_artigo(colecao, id_artigo)
+    ok = artigos.remover_artigo(colecao, id_artigo, dic_autores, dic_referencias, dic_palavras)
     if ok:
         print(f"Artigo {id_artigo} removido")
     else:
         print(f"Artigo {id_artigo} não existe")
 
 
-def processar_alterar_palavras(colecao, parametros):
+def processar_alterar_palavras(colecao, parametros, dic_autores, dic_referencias, dic_palavras):
     partes = dividir_texto(parametros, ";")
     assert len(partes) == 2, "formato inválido"
     id_artigo = int(partes[0])
     palavras = dividir_texto(partes[1], ",")
-    ok = artigos.alterar_palavras(colecao, id_artigo, palavras)
+    ok = artigos.alterar_palavras(colecao, id_artigo, palavras, dic_palavras)
     if ok:
         print(f"Palavras-chave do artigo {id_artigo} alteradas")
     else:
         print(f"Artigo {id_artigo} não existe")
 
 
-def processar_alterar_referencias(colecao, parametros):
+def processar_alterar_referencias(colecao, parametros, dic_autores, dic_referencias, dic_palavras):
     partes = dividir_texto(parametros, ";")
     assert len(partes) == 2, "formato inválido"
     id_artigo = int(partes[0])
     referencias = [int(ref_str) for ref_str in dividir_texto(partes[1], ",") if ref_str != ""]
-    ok = artigos.alterar_referencias(colecao, id_artigo, referencias)
+    ok = artigos.alterar_referencias(colecao, id_artigo, referencias, dic_referencias)
     if ok:
         print(f"Referências do artigo {id_artigo} alteradas")
     else:
         print(f"Artigo {id_artigo} não existe")
 
 
-def processar_gravar_arquivo(colecao, parametros):
+def processar_gravar_arquivo(colecao, parametros, dic_autores, dic_referencias, dic_palavras):
     nome_arquivo = parametros
     try:
         artigos.gravar_arquivo(colecao, nome_arquivo)
@@ -138,6 +138,7 @@ def processar_gravar_arquivo(colecao, parametros):
 
 def main():
     colecao = artigos.criar_colecao()
+    dic_autores, dic_referencias, dic_palavras = artigos.criar_dicionarios_auxiliares() #Parte da correção proposta
 
     mapa_operacoes = {
         "CARREGAR-ARQUIVO": processar_carregar_arquivo,
@@ -160,7 +161,7 @@ def main():
         parametros = parametros.strip()
         if operacao in mapa_operacoes:
             processar_operacao = mapa_operacoes[operacao]
-            processar_operacao(colecao, parametros)
+            processar_operacao(colecao, parametros, dic_autores, dic_referencias, dic_palavras)
             print()
         else:
             print(f"Operação {operacao} não reconhecida")
