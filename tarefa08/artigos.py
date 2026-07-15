@@ -60,19 +60,19 @@ def implementar(colecao, p, artigo):
     colecao["colecao"].append(artigo)
     for a in artigo["autores"]:
         if a not in colecao["dic_autores"]:
-            colecao["dic_autores"][f"{a}"] = [p]
+            colecao["dic_autores"][f"{a}"] = {p}
         else:
-            colecao["dic_autores"][f"{a}"].append(p)
+            colecao["dic_autores"][f"{a}"].add(p)
     for r in artigo["referencias"]:
         if str(r) not in colecao["dic_referencias"]:
-            colecao["dic_referencias"][f"{r}"] = [p]
+            colecao["dic_referencias"][f"{r}"] = {p}
         else:
-            colecao["dic_referencias"][f"{r}"].append(p)
+            colecao["dic_referencias"][f"{r}"].add(p)
     for w in artigo["palavras-chave"]:
         if w not in colecao["dic_palavras"]:
-            colecao["dic_palavras"][f"{w}"] = [p]
+            colecao["dic_palavras"][f"{w}"] = {p}
         else:
-            colecao["dic_palavras"][f"{w}"].append(p)
+            colecao["dic_palavras"][f"{w}"].add(p)
 
 
 def obter_nome_artigo(colecao, id_artigo):
@@ -185,15 +185,15 @@ def remover_itens(colecao, p, artigo):
         for a in colecao["dic_autores"]:
             if i in colecao["dic_autores"][f"{a}"]:
                 colecao["dic_autores"][f"{a}"].remove(i)
-                colecao["dic_autores"][f"{a}"].append(i-1)
+                colecao["dic_autores"][f"{a}"].add(i-1)
         for r in colecao["dic_referencias"]:
             if i in colecao["dic_referencias"][f"{r}"]:
                 colecao["dic_referencias"][f"{r}"].remove(i)
-                colecao["dic_referencias"][f"{r}"].append(i-1) 
+                colecao["dic_referencias"][f"{r}"].add(i-1) 
         for w in colecao["dic_palavras"]:
             if i in colecao["dic_palavras"][f"{w}"]:
                 colecao["dic_palavras"][f"{w}"].remove(i)
-                colecao["dic_palavras"][f"{w}"].append(i-1)
+                colecao["dic_palavras"][f"{w}"].add(i-1)
 
 
 def remover_artigo(colecao, id_artigo):
@@ -210,10 +210,10 @@ def alterar_palavras(colecao, id_artigo, palavras_novas):
             artigo["palavras-chave"] = set(palavras_novas)
             for palavra in palavras_novas:
                 if palavra not in colecao["dic_palavras"]:
-                    colecao["dic_palavras"][f"{palavra}"] = [p]
+                    colecao["dic_palavras"][f"{palavra}"] = {p}
                 else:
                     if p not in colecao["dic_palavras"][f"{palavra}"]:
-                        colecao["dic_palavras"][f"{palavra}"].append(p)
+                        colecao["dic_palavras"][f"{palavra}"].add(p)
            
             for palavra in removidas:
                 colecao["dic_palavras"][f"{palavra}"].remove(p)
@@ -227,10 +227,10 @@ def alterar_referencias(colecao, id_artigo, referencias_novas):
             artigo["referencias"] = set(referencias_novas)     
             for referencia in referencias_novas:
                 if str(referencia) not in colecao["dic_referencias"]:
-                    colecao["dic_referencias"][f"{referencia}"] = [p]
+                    colecao["dic_referencias"][f"{referencia}"] = {p}
                 else:
                     if p not in colecao["dic_referencias"][f"{referencia}"]:
-                        colecao["dic_referencias"][f"{referencia}"].append(p)
+                        colecao["dic_referencias"][f"{referencia}"].add(p)
             
             for referencia in removidas:
                 colecao["dic_referencias"][f"{referencia}"].remove(p) 
