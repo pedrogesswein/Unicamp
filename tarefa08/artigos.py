@@ -169,10 +169,16 @@ def remover_itens(colecao, p, artigo):
     
     for a in artigo["autores"]:
         colecao["dic_autores"][f"{a}"].remove(p)
+        if not colecao["dic_autores"][f"{a}"]:
+            del colecao["dic_autores"][f"{a}"]
     for r in artigo["referencias"]:
-        colecao["dic_referencias"][f"{r}"].remove(p)   
+        colecao["dic_referencias"][f"{r}"].remove(p)
+        if not colecao["dic_referencias"][f"{r}"]:
+            del colecao["dic_referencias"][f"{r}"]
     for w in artigo["palavras-chave"]:
         colecao["dic_palavras"][f"{w}"].remove(p)
+        if not colecao["dic_palavras"][f"{w}"]:
+            del colecao["dic_palavras"][f"{w}"]
 
     n = len(colecao["colecao"])
     for i in range(p+1, n+1):
