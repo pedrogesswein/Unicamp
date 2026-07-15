@@ -161,7 +161,7 @@ def main():
         parametros = parametros.strip()
         if operacao in mapa_operacoes:
             processar_operacao = mapa_operacoes[operacao]
-            processar_operacao(colecao, parametros, dic_autores, dic_referencias, dic_palavras)
+            processar_operacao(colecao, parametros, dic_autores, dic_referencias, dic_palavras) #Mudei essa entrada
             print()
         else:
             print(f"Operação {operacao} não reconhecida")
