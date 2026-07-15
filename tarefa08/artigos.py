@@ -64,7 +64,7 @@ def implementar(colecao, p, artigo):
         else:
             colecao["dic_autores"][f"{a}"].append(p)
     for r in artigo["referencias"]:
-        if r not in colecao["dic_referencias"]:
+        if str(r) not in colecao["dic_referencias"]:
             colecao["dic_referencias"][f"{r}"] = [p]
         else:
             colecao["dic_referencias"][f"{r}"].append(p)
@@ -132,7 +132,7 @@ def buscar_citacoes(colecao, id_artigo):
     if str(id_artigo) in colecao["dic_referencias"]:
         for i in colecao["dic_referencias"][f"{id_artigo}"]:
             lista.append(colecao["colecao"][i]["id"])
-    return lista
+    return sorted(lista)
 
 
 def buscar_palavras(colecao, consulta):
