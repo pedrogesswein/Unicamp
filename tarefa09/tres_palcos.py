@@ -10,11 +10,15 @@ def primeira_busca(tempo):
                     indices.append(i)
                     passado += t
                 elif t - passado > divisao_minima:
-                    indices.append(i-1)
-                    passado += tempo[i-1]
-                    if t - passado == divisao_minima:
+                    if i == 0:
                         indices.append(i)
-                        passado += t
+                    else:    
+                        indices.append(i-1)
+                        passado += tempo[i-1]
+                        if t - passado == divisao_minima:
+                            indices.append(i)
+                            passado += t
+
             else:
                 indices.append(len(tempo)-1)
                 break
