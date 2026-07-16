@@ -3,20 +3,25 @@ def primeira_busca(tempo):
     divisao_minima = T_max//3
     indices = []
     passado = 0
-    for i, t in enumerate(tempo):
-        if len(indices) < 2:
-            if t - passado == divisao_minima:
-                indices.append(i)
-                passado += t
-            elif t - passado > divisao_minima:
-                indices.append(i-1)
-                passado += tempo[i-1]
+    if len(tempo) > 3:
+        for i, t in enumerate(tempo):
+            if len(indices) < 2:
                 if t - passado == divisao_minima:
                     indices.append(i)
                     passado += t
-        else:
-            indices.append(len(tempo)-1)
-            break
+                elif t - passado > divisao_minima:
+                    indices.append(i-1)
+                    passado += tempo[i-1]
+                    if t - passado == divisao_minima:
+                        indices.append(i)
+                        passado += t
+            else:
+                indices.append(len(tempo)-1)
+                break
+    else:
+        indices = [0, 1, 2]
+
+    #breakpoint()
     return indices 
 
 
@@ -35,50 +40,52 @@ def achar_divisoes(tempo):
     divisoes = []
     divisoes.append(indices)
     
-    # Aumentando um item no Palco 1
-    n1 = tempo[indices[0]+1]
-    n2 = tempo[indices[1]] - n1
-    maior = max(n1, n2, n3)
-    menor = min(n1, n2, n3)
-    if dif > maior - menor:
-        dif = maior - menor
-        indices[0] += 1
-        divisoes = []
-        divisoes.append(indices)
-    elif dif == maior - menor:
-        indices[0] += 1
-        divisoes.append(indices)
-    
-    # Aumentando um item no Palco 2 (tirando do Palco 3)
-    n2 = tempo[indices[1]+1] - n1
-    n3 = tempo[indices[2]] - n2 - n1
-    maior = max(n1, n2, n3)
-    menor = min(n1, n2, n3)
-    if dif > maior - menor:
-        dif = maior - menor
-        indices[1] += 1
-        divisoes = []
-        divisoes.append(indices)
-    elif dif == maior - menor:
-        indices[1] += 1
-        divisoes.append(indices)
+    if len(tempo) > 3:
+        # Aumentando um item no Palco 1
+        n1 = tempo[indices[0]+1]
+        n2 = tempo[indices[1]] - n1
+        maior = max(n1, n2, n3)
+        menor = min(n1, n2, n3)
+        if dif > maior - menor:
+            dif = maior - menor
+            indices[0] += 1
+            divisoes = []
+            divisoes.append(indices)
+        elif dif == maior - menor:
+            indices[0] += 1
+            divisoes.append(indices)
+        
+        # Aumentando um item no Palco 2 (tirando do Palco 3)
+        n2 = tempo[indices[1]+1] - n1
+        n3 = tempo[indices[2]] - n2 - n1
+        maior = max(n1, n2, n3)
+        menor = min(n1, n2, n3)
+        if dif > maior - menor:
+            dif = maior - menor
+            indices[1] += 1
+            divisoes = []
+            divisoes.append(indices)
+        elif dif == maior - menor:
+            indices[1] += 1
+            divisoes.append(indices)
 
-    # Aumentando um item no Palco 1 e no Palco 2
-    n1 = tempo[indices[0]+1]
-    n2 = tempo[indices[1]+1] - n1
-    n3 = tempo[indices[2]] - n2 - n1
-    maior = max(n1, n2, n3)
-    menor = min(n1, n2, n3)
-    if dif > maior - menor:
-        dif = maior - menor
-        indices[0] += 1
-        indices[1] += 1
-        divisoes = []
-        divisoes.append(indices)
-    elif dif == maior - menor:
-        indices[0] += 1
-        indices[1] += 1
-        divisoes.append(indices)
+        if len(tempo) > 4:
+            # Aumentando um item no Palco 1 e no Palco 2
+            n1 = tempo[indices[0]+1]
+            n2 = tempo[indices[1]+1] - n1
+            n3 = tempo[indices[2]] - n2 - n1
+            maior = max(n1, n2, n3)
+            menor = min(n1, n2, n3)
+            if dif > maior - menor:
+                dif = maior - menor
+                indices[0] += 1
+                indices[1] += 1
+                divisoes = []
+                divisoes.append(indices)
+            elif dif == maior - menor:
+                indices[0] += 1
+                indices[1] += 1
+                divisoes.append(indices)
 
     #breakpoint()
     return divisoes
