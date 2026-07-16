@@ -12,13 +12,14 @@ def primeira_busca(tempo):
                 elif t - passado > divisao_minima:
                     if i == 0:
                         indices.append(i)
-                    else:    
-                        indices.append(i-1)
-                        passado += tempo[i-1]
-                        if t - passado == divisao_minima:
+                        passado += t
+                    else:
+                        if i-1 not in indices:
+                            indices.append(i-1)
+                            passado += tempo[i-1] 
+                        else:
                             indices.append(i)
-                            passado += t
-
+                            passado += t         
             else:
                 indices.append(len(tempo)-1)
                 break
@@ -99,7 +100,7 @@ def achar_divisoes(tempo):
     return divisoes
 
 
-def saida(bandas, tempo, divisoes):
+def achar_melhor_organizacao(divisoes, tempo):
     maior = 0
     if len(divisoes) > 1:
         i_Palco01 = 0
@@ -114,29 +115,39 @@ def saida(bandas, tempo, divisoes):
                 if quantidade[1] > i_Palco02:
                     i_Palco02 = quantidade[1]
                     maior = ordem
+    
+    a = divisoes[maior][0]
+    b = divisoes[maior][1]
+    c = divisoes[maior][2]
+    maximo = max(tempo[a], tempo[b]-tempo[a], tempo[c]-tempo[b])
+    if maximo == tempo[a]:
+        while (c-b > 1) and (tempo[b]-tempo[a] < tempo[a]):
+            b += 1
+    return [a, b, c]    
 
+def saida(bandas, tempo, melhor):
     palco01 = ''
-    for nome in range(0, divisoes[maior][0]+1):
-        if nome ==  divisoes[maior][0]:
+    for nome in range(0, melhor[0]+1):
+        if nome ==  melhor[0]:
             palco01 += bandas[nome]
         else:
             palco01 += bandas[nome] + ', ' 
     palco02 = ''
-    for nome in range(divisoes[maior][0]+1, divisoes[maior][1]+1):
-        if nome ==  divisoes[maior][1]:
+    for nome in range(melhor[0]+1, melhor[1]+1):
+        if nome ==  melhor[1]:
             palco02 += bandas[nome]
         else:
             palco02 += bandas[nome] + ', '
     palco03 = ''
-    for nome in range(divisoes[maior][1]+1, divisoes[maior][2]+1):
-        if nome ==  divisoes[maior][2]:
+    for nome in range(melhor[1]+1, melhor[2]+1):
+        if nome ==  melhor[2]:
             palco03 += bandas[nome]
         else:
             palco03 += bandas[nome] + ', '
     
-    n1 = tempo[divisoes[maior][0]]
-    n2 = tempo[divisoes[maior][1]] - n1
-    n3 = tempo[divisoes[maior][2]] - n2 - n1
+    n1 = tempo[melhor[0]]
+    n2 = tempo[melhor[1]] - n1
+    n3 = tempo[melhor[2]] - n2 - n1
     maior = max(n1, n2, n3)
     
     print(f"Palco 1: {palco01} ({n1} minutos)")
@@ -159,6 +170,8 @@ def main():
 
     divisoes = achar_divisoes(tempo)
 
-    saida(bandas, tempo, divisoes)
+    melhor = achar_melhor_organizacao(divisoes, tempo)
+
+    saida(bandas, tempo, melhor)
 
 main()
