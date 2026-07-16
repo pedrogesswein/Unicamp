@@ -25,8 +25,6 @@ def primeira_busca(tempo):
                 break
     else:
         indices = [0, 1, 2]
-
-    #breakpoint()
     return indices 
 
 
@@ -36,7 +34,6 @@ def achar_divisoes(tempo):
     N1 = tempo[indices[0]]
     N2 = tempo[indices[1]] - N1
     N3 = tempo[indices[2]] - N2 - N1
-    
     maior = max(N1, N2, N3)
 
     # Testando casos com diferentes divisões:
@@ -47,7 +44,6 @@ def achar_divisoes(tempo):
     b = indices[1]
     c = indices[2]
     
-    #breakpoint()
     if len(tempo) > 3:
         # Aumentando um item no Palco 1
         n1 = tempo[a+1]
@@ -60,8 +56,6 @@ def achar_divisoes(tempo):
         elif maior == m:
             divisoes.append([a+1, b, c])
 
-        
-        #breakpoint()
         # Aumentando um item no Palco 2 (tirando do Palco 3)
         n2 = tempo[b+1] - N1
         n3 = tempo[c] - n2 - N1
@@ -73,7 +67,6 @@ def achar_divisoes(tempo):
         elif maior == m:
             divisoes.append([a, b+1, c])
 
-        #breakpoint()
         if len(tempo) > 4:
             # Aumentando um item no Palco 1 e no Palco 2
             n1 = tempo[a+1]
@@ -86,8 +79,6 @@ def achar_divisoes(tempo):
                 divisoes.append([a+1, b+1, c])
             elif maior == m:
                 divisoes.append([a+1, b+1, c])
-
-    #breakpoint()
     return divisoes
 
 
@@ -115,9 +106,8 @@ def achar_melhor_organizacao(divisoes, tempo):
         if tempo[b+1]-tempo[a] < maximo:  
             while (c-b > 1) and (tempo[b]-tempo[a] < tempo[a]):
                 b += 1
-    
-    #breakpoint()
     return [a, b, c]    
+
 
 def saida(bandas, tempo, melhor):
     palco01 = ''
