@@ -38,8 +38,6 @@ def achar_divisoes(tempo):
     N3 = tempo[indices[2]] - N2 - N1
     
     maior = max(N1, N2, N3)
-    menor = min(N1, N2, N3)
-    dif = maior - menor
 
     # Testando casos com diferentes divisões:
     divisoes = []
@@ -54,13 +52,12 @@ def achar_divisoes(tempo):
         # Aumentando um item no Palco 1
         n1 = tempo[a+1]
         n2 = tempo[b] - n1
-        maior = max(n1, n2, N3)
-        menor = min(n1, n2, N3)
-        if dif > maior - menor:
-            dif = maior - menor
+        m = max(n1, n2, N3)
+        if maior > m:
+            maior = m
             divisoes = []
             divisoes.append([a+1, b, c])
-        elif dif == maior - menor:
+        elif maior == m:
             divisoes.append([a+1, b, c])
 
         
@@ -68,13 +65,12 @@ def achar_divisoes(tempo):
         # Aumentando um item no Palco 2 (tirando do Palco 3)
         n2 = tempo[b+1] - N1
         n3 = tempo[c] - n2 - N1
-        maior = max(N1, n2, n3)
-        menor = min(N1, n2, n3)
-        if dif > maior - menor:
-            dif = maior - menor
+        m = max(N1, n2, n3)
+        if maior > m:
+            maior = m
             divisoes = []
             divisoes.append([a, b+1, c])
-        elif dif == maior - menor:
+        elif maior == m:
             divisoes.append([a, b+1, c])
 
         #breakpoint()
@@ -83,13 +79,12 @@ def achar_divisoes(tempo):
             n1 = tempo[a+1]
             n2 = tempo[b+1] - n1
             n3 = tempo[c] - n2 - n1
-            maior = max(n1, n2, n3)
-            menor = min(n1, n2, n3)
-            if dif > maior - menor:
-                dif = maior - menor
+            m = max(n1, n2, n3)
+            if maior > m:
+                maior = m
                 divisoes = []
                 divisoes.append([a+1, b+1, c])
-            elif dif == maior - menor:
+            elif maior == m:
                 divisoes.append([a+1, b+1, c])
 
     #breakpoint()
