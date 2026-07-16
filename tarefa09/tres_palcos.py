@@ -40,6 +40,7 @@ def achar_divisoes(tempo):
     divisoes = []
     divisoes.append(indices)
     
+    #breakpoint()
     if len(tempo) > 3:
         # Aumentando um item no Palco 1
         n1 = tempo[indices[0]+1]
@@ -55,7 +56,9 @@ def achar_divisoes(tempo):
             indices[0] += 1
             divisoes.append(indices)
         
+        #breakpoint()
         # Aumentando um item no Palco 2 (tirando do Palco 3)
+        n1 = tempo[indices[0]]
         n2 = tempo[indices[1]+1] - n1
         n3 = tempo[indices[2]] - n2 - n1
         maior = max(n1, n2, n3)
@@ -69,6 +72,7 @@ def achar_divisoes(tempo):
             indices[1] += 1
             divisoes.append(indices)
 
+        #breakpoint()
         if len(tempo) > 4:
             # Aumentando um item no Palco 1 e no Palco 2
             n1 = tempo[indices[0]+1]
