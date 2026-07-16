@@ -33,68 +33,64 @@ def primeira_busca(tempo):
 def achar_divisoes(tempo):
     indices = primeira_busca(tempo)
     
-    n1 = tempo[indices[0]]
-    n2 = tempo[indices[1]] - n1
-    n3 = tempo[indices[2]] - n2 - n1
+    N1 = tempo[indices[0]]
+    N2 = tempo[indices[1]] - N1
+    N3 = tempo[indices[2]] - N2 - N1
     
-    maior = max(n1, n2, n3)
-    menor = min(n1, n2, n3)
+    maior = max(N1, N2, N3)
+    menor = min(N1, N2, N3)
     dif = maior - menor
 
     # Testando casos com diferentes divisões:
     divisoes = []
     divisoes.append(indices)
+
+    a = indices[0]
+    b = indices[1]
+    c = indices[2]
     
     #breakpoint()
     if len(tempo) > 3:
         # Aumentando um item no Palco 1
-        n1 = tempo[indices[0]+1]
-        n2 = tempo[indices[1]] - n1
-        maior = max(n1, n2, n3)
-        menor = min(n1, n2, n3)
+        n1 = tempo[a+1]
+        n2 = tempo[b] - n1
+        maior = max(n1, n2, N3)
+        menor = min(n1, n2, N3)
         if dif > maior - menor:
             dif = maior - menor
-            indices[0] += 1
             divisoes = []
-            divisoes.append(indices)
+            divisoes.append([a+1, b, c])
         elif dif == maior - menor:
-            indices[0] += 1
-            divisoes.append(indices)
+            divisoes.append([a+1, b, c])
+
         
         #breakpoint()
         # Aumentando um item no Palco 2 (tirando do Palco 3)
-        n1 = tempo[indices[0]]
-        n2 = tempo[indices[1]+1] - n1
-        n3 = tempo[indices[2]] - n2 - n1
-        maior = max(n1, n2, n3)
-        menor = min(n1, n2, n3)
+        n2 = tempo[b+1] - N1
+        n3 = tempo[c] - n2 - N1
+        maior = max(N1, n2, n3)
+        menor = min(N1, n2, n3)
         if dif > maior - menor:
             dif = maior - menor
-            indices[1] += 1
             divisoes = []
-            divisoes.append(indices)
+            divisoes.append([a, b+1, c])
         elif dif == maior - menor:
-            indices[1] += 1
-            divisoes.append(indices)
+            divisoes.append([a, b+1, c])
 
         #breakpoint()
         if len(tempo) > 4:
             # Aumentando um item no Palco 1 e no Palco 2
-            n1 = tempo[indices[0]+1]
-            n2 = tempo[indices[1]+1] - n1
-            n3 = tempo[indices[2]] - n2 - n1
+            n1 = tempo[a+1]
+            n2 = tempo[b+1] - n1
+            n3 = tempo[c] - n2 - n1
             maior = max(n1, n2, n3)
             menor = min(n1, n2, n3)
             if dif > maior - menor:
                 dif = maior - menor
-                indices[0] += 1
-                indices[1] += 1
                 divisoes = []
-                divisoes.append(indices)
+                divisoes.append([a+1, b+1, c])
             elif dif == maior - menor:
-                indices[0] += 1
-                indices[1] += 1
-                divisoes.append(indices)
+                divisoes.append([a+1, b+1, c])
 
     #breakpoint()
     return divisoes
@@ -121,8 +117,11 @@ def achar_melhor_organizacao(divisoes, tempo):
     c = divisoes[maior][2]
     maximo = max(tempo[a], tempo[b]-tempo[a], tempo[c]-tempo[b])
     if maximo == tempo[a]:
-        while (c-b > 1) and (tempo[b]-tempo[a] < tempo[a]):
-            b += 1
+        if tempo[b+1] < maximo:  
+            while (c-b > 1) and (tempo[b]-tempo[a] < tempo[a]):
+                b += 1
+    
+    #breakpoint()
     return [a, b, c]    
 
 def saida(bandas, tempo, melhor):
