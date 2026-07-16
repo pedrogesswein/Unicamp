@@ -102,19 +102,22 @@ def saida(bandas, tempo, divisoes):
 
     palco01 = ''
     for nome in range(0, divisoes[maior][0]+1):
-        palco01 += bandas[nome] + ', ' 
         if nome ==  divisoes[maior][0]:
             palco01 += bandas[nome]
+        else:
+            palco01 += bandas[nome] + ', ' 
     palco02 = ''
     for nome in range(divisoes[maior][0]+1, divisoes[maior][1]+1):
-        palco02 += bandas[nome] + ', '
         if nome ==  divisoes[maior][1]:
             palco02 += bandas[nome]
+        else:
+            palco02 += bandas[nome] + ', '
     palco03 = ''
     for nome in range(divisoes[maior][1]+1, divisoes[maior][2]+1):
-        palco03 += bandas[nome] + ', '
         if nome ==  divisoes[maior][2]:
             palco03 += bandas[nome]
+        else:
+            palco03 += bandas[nome] + ', '
     
     n1 = tempo[divisoes[maior][0]]
     n2 = tempo[divisoes[maior][1]] - n1
