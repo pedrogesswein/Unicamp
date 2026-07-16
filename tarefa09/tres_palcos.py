@@ -117,7 +117,7 @@ def achar_melhor_organizacao(divisoes, tempo):
     c = divisoes[maior][2]
     maximo = max(tempo[a], tempo[b]-tempo[a], tempo[c]-tempo[b])
     if maximo == tempo[a]:
-        if tempo[b+1] < maximo:  
+        if tempo[b+1]-tempo[a] < maximo:  
             while (c-b > 1) and (tempo[b]-tempo[a] < tempo[a]):
                 b += 1
     
