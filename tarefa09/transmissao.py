@@ -44,7 +44,6 @@ def achar_menores_grupos(lista_estilos, posicoes, x):
             indices.append(posicoes[i])
             sequencia.remove(tipo)
             sequencia.append(tipo)
-    #breakpoint()
     return grupos
 
 
@@ -61,14 +60,12 @@ def comparar_grupos(grupos, y):
             menores.append(ordem)
         elif tamanho == t:
             menores.append(ordem)
-    
     m = y
     for ordem in menores:
         minimo = min(ordem)
         if minimo < m:
             m = minimo
             final = ordem
-    #breakpoint()
     return final, tamanho+1
 
 
