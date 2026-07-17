@@ -73,7 +73,10 @@ def comparar_grupos(grupos, y):
 
 
 def saida(bandas, estilos, final, t):
-    print(f"Menor trecho tem {t} shows:")
+    if t == 1:
+        print(f"Menor trecho tem {t} show:")
+    else:
+        print(f"Menor trecho tem {t} shows:")
 
     for i in range(final[0], final[-1]+1):
         print(f"- {bandas[i]} ({estilos[i]})")
