@@ -26,7 +26,7 @@ def achar_menores_grupos(lista_estilos, posicoes, x):
             if tipo == sequencia[0]:
                 indices.pop(0)
                 if len(sequencia) == x:
-                    indices.append[i]
+                    indices.append(posicoes[i])
                     sequencia.remove(tipo)
                     sequencia.append(tipo)
                     divisao = []
@@ -69,7 +69,7 @@ def comparar_grupos(grupos, y):
             m = minimo
             final = ordem
     #breakpoint()
-    return final, t+1
+    return final, tamanho+1
 
 
 def saida(bandas, estilos, final, t):
