@@ -44,14 +44,14 @@ def main():
     x, y, raio = input().split()
     n_medio = input()
 
-    escala, n, m, Imax, matriz = normalizar.ler_arquivo(arq_entrada)
+    escala, n, m, Imax, matriz = normalizar.ler_entrada(arq_entrada)
 
     matriz_normalizada = normalizar.normalizar(matriz, Imax)
 
     matriz_binarizada = binarizar.montar_matriz(matriz_normalizada, largura, limiar, fator, Imax)
 
     contagem_pixels = analisar_imagem(matriz_binarizada, int(x), int(y), int(raio))
-    
+
     saida(int(n_medio), contagem_pixels)
 
 main()
