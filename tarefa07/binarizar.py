@@ -99,5 +99,6 @@ def main():
     
     normalizar.saida(arq_entrada, arq_saida, Imax, matriz, matriz_pb)
 
+
 if __name__ == "__main__":
     main()
