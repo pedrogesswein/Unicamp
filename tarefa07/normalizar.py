@@ -113,4 +113,5 @@ def main():
 
     saida(arquivo_entrada, arquivo_saida, Imax, matriz, matriz_normalizada)
 
-main()
+if __name__ == "__main__":
+    main()
