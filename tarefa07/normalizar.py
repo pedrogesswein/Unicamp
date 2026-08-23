@@ -1,10 +1,7 @@
-def ler_entrada():
+def ler_entrada(arquivo_entrada):
     'Ler os nomes dados na entrada.'
     'Retirar os dados do arquivo inicial.'
     'Devolver os parâmetros e a matriz inicial.'
-
-    arquivo_entrada = input()
-    arquivo_saida = input()
     
     with open(arquivo_entrada) as arquivo:
         escala = arquivo.readline()
@@ -20,7 +17,8 @@ def ler_entrada():
                     lista.append(int(coluna))
             matriz.append(lista)
 
-    return escala, Imax, matriz, arquivo_saida, arquivo_entrada
+    return escala, n, m, Imax, matriz
+
 
 def identificar_pixels(matriz, Imax):
     'Toma uma matriz imagem e identifica o número de pixels pretos e brancos.'
@@ -38,6 +36,7 @@ def identificar_pixels(matriz, Imax):
 
     return pixels
 
+
 def achar_valores_limite(matriz, Imax):
     'Acha o valor dos pixels main e menos luminosos.'
     'Devolve esses valores.'
@@ -52,6 +51,7 @@ def achar_valores_limite(matriz, Imax):
                 p_min = matriz [i][j]
 
     return p_max, p_min
+
 
 def normalizar(matriz, Imax):
     'Recebe uma matriz e analisa se ela já está normalizada.'
@@ -71,6 +71,7 @@ def normalizar(matriz, Imax):
 
     return matriz_normalizada
 
+
 def saida(arq_entrada, arq_saida, Imax, matriz, matriz_normalizada):
     'Cria um arquivo com a matriz normalizada.'
     'Devolve o número de pixels brancos e pretos da imagem de entrada e saída.'
@@ -81,6 +82,7 @@ def saida(arq_entrada, arq_saida, Imax, matriz, matriz_normalizada):
     pf = identificar_pixels(matriz_normalizada, Imax)
     pbf, ppf = pf
     print(f"{arq_saida}: {ppf} pixels pretos e {pbf} pixels brancos")
+
 
 def criar_arquivo(arq_saida, escala, Imax, matriz_normalizada):
     'Recebe os dados necessários para criar o arquivo contendo a imagem normalizada'
@@ -98,10 +100,19 @@ def criar_arquivo(arq_saida, escala, Imax, matriz_normalizada):
             linha += str(matriz_normalizada[i][j]) + "\n"
             arquivo.write(linha)
 
-def main():
-    escala, Imax, matriz, arq_saida, arq_entrada = ler_entrada()
-    matriz_normalizada = normalizar(matriz, Imax)
-    criar_arquivo(arq_saida, escala, Imax, matriz_normalizada)
-    saida(arq_entrada, arq_saida, Imax, matriz, matriz_normalizada)
 
-main()
+def main():
+    arquivo_entrada = input()
+    arquivo_saida = input()
+
+    escala, n, m, Imax, matriz = ler_entrada(arquivo_entrada)
+    
+    matriz_normalizada = normalizar(matriz, Imax)
+    
+    criar_arquivo(arquivo_saida, escala, Imax, matriz_normalizada)
+
+    saida(arquivo_entrada, arquivo_saida, Imax, matriz, matriz_normalizada)
+
+
+if __name__ == "__main__":
+    main()
