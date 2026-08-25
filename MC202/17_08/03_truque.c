@@ -39,7 +39,7 @@ void cria_lista_truque_n(int tamanho, int raiz_n, int lista_raiz[], int lista[])
 }
 
 
-void operacao_soma(int raiz_n, int lista[], int lista_raiz[], int indice_inicial, int indice_final) {
+int operacao_soma(int raiz_n, int lista[], int lista_raiz[], int indice_inicial, int indice_final) {
 
     int soma = 0;
 
@@ -69,7 +69,7 @@ void operacao_soma(int raiz_n, int lista[], int lista_raiz[], int indice_inicial
             soma += lista[indice_inicial];
         }
     }
-    printf("%d\n", soma);
+    return soma;
 }
 
 
@@ -106,16 +106,21 @@ int main(void) {
     int i;
     int j;
 
+    //Lista de somas
+    int lista_somas[10];
+    int quantidade_somas = 0;
+
     //Inicia um loop para receber as entradas de operação
     while (scanf(" %c %d %d", &operacao, &i, &j) == 3) {
         
         //Decide qual operação será realizada
         if (operacao == 's') {
 
-            //Realiza a operação de soma e imprime o resultado
+            //Realiza a operação de soma e salva o resultado
             // i = indice_inicial
             // j = indice_final
-            operacao_soma(raiz_n, lista, lista_raiz, i, j);
+            lista_somas[quantidade_somas] = operacao_soma(raiz_n, lista, lista_raiz, i, j);
+            quantidade_somas++;
         }
         else if (operacao == 'a') {
 
@@ -124,6 +129,11 @@ int main(void) {
             // j = valor a ser trocado
             operacao_alterar(raiz_n, lista, lista_raiz, i, j);
         }
+    }
+
+    //Imprime as somas calculadas
+    for (int i = 0; i < quantidade_somas; i++) {
+        printf("%d\n", lista_somas[i]);
     }
     return 0;
 }
