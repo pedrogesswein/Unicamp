@@ -6,7 +6,7 @@ void cria_lista(int tamanho, int lista[]) {
     
     //Recebe os valores e os adiciona na lista
     for (int i = 0; i < tamanho; i++) {
-        scanf("%d", lista[i]);
+        scanf("%d", &lista[i]);
     }
 }
 
@@ -43,67 +43,47 @@ void operacao_soma(int raiz_n, int lista[], int lista_raiz[], int indice_inicial
 
     int soma = 0;
 
-    //Verifica se existem somas que podem ser retiradas do vetor lista_raiz
-    if (indice_final - indice_inicial < raiz_n - 1) {
-        for (indice_inicial; indice_inicial <= indice_final; indice_inicial++) {
+    //Percorrer todos o itens entre os índices indicados
+    for (indice_inicial; indice_inicial <= indice_final; indice_inicial++) {
+
+        //Verificar se o indice_inicial é começo de um setor de raiz_n
+        if (indice_inicial % raiz_n == 0) {
+
+            //Verificar se é possível somar um setor inteiro
+            if (indice_inicial + (raiz_n - 1) <= indice_final) {
+
+                //Atualizar o indice de contagem e utilizar a lista_raiz
+                soma += lista_raiz[indice_inicial / raiz_n];
+                indice_inicial += raiz_n - 1;
+            }
+            
+            //Do contrário, soma individual até indice_final
+            else {
+                soma += lista[indice_inicial];
+            }
+        }
+        
+        //Do contrário, somar aquele item ao total
+        //As próximas iterações decidirão o status da soma
+        else {
             soma += lista[indice_inicial];
         }
     }
-    else {
-        
-        //Identificando onde estão os índices
-        int setor_inicial = indice_inicial / raiz_n;
-        int setor_final = indice_final / raiz_n;
-        
-        //Caso onde ambos os índices coincidem com as divisões da raiz_n
-        if (indice_inicial % raiz_n == 0) {
-            if (indice_final % raiz_n == 0) {
-                for (setor_inicial; setor_inicial <= setor_final; setor_inicial++) {
-                    soma += lista_raiz[setor_inicial];
-                }
-            }
-            
-            //Caso em que somente o indice_inicial coincide
-            else {
-                for (setor_inicial; setor_inicial < setor_final; setor_inicial++) {
-                    soma += lista_raiz[setor_inicial];
-                }
-                int i_inicial = setor_final * raiz_n;
-                for (i_inicial; i_inicial <= indice_final; i_inicial++) {
-                    soma += lista[i_inicial];
-                }
-            }
-        }
-        
-        //Caso em que somente o indice_final coincide
-        else if (indice_final % raiz_n == 0) {
-            int flag = (setor_inicial + 1) * raiz_n;
-            for (indice_inicial; indice_inicial < flag; indice_inicial++) {
-                soma += lista[indice_inicial];
-            }
-            int divisao_inicial = setor_inicial + 1;
-            for (divisao_inicial; divisao_inicial + 1 < setor_final; divisao_inicial++) {
-                soma += lista_raiz[divisao_inicial];
-            }
-        }
-        
-        //Caso em que nenhum coincide
-        else {
-            int i_inicial = setor_inicial * raiz_n;
-            int i_final = setor_final * raiz_n;
-            int divisao_inicial = setor_inicial + 1;
-            for (divisao_inicial; divisao_inicial < setor_final; divisao_inicial++) {
-                soma += lista_raiz[divisao_inicial];
-            }
-            for (i_inicial; i_inicial <= )
-        }    
-    }
+    printf("%d\n", soma);
 }
 
 
-void operacao_alterar(int lista[], int lista_raiz[], int indice, int valor) {
+void operacao_alterar(int raiz_n, int lista[], int lista_raiz[], int indice, int valor) {
 
+    int valor_antigo = lista[indice];
+
+    //Atualiza o valor na lista
+    lista[indice] = valor;
+
+    //Atualiza a soma na lista_raiz
+    lista_raiz[indice / raiz_n] += valor - valor_antigo;
 }
+
 
 int main(void) {
     
@@ -116,8 +96,9 @@ int main(void) {
     cria_lista(tamanho, lista);
 
     //Cria uma lista seguindo a divisão raiz(n)
-    int raiz_n = sqr(tamanho) + 1;
-    int lista_raiz;
+    int raiz_n = sqrt(tamanho) + 1;
+    int tamanho_raiz = tamanho / raiz_n;
+    int lista_raiz[tamanho_raiz];
     cria_lista_truque_n(tamanho, raiz_n, lista_raiz, lista);
     
     //Variáveis declaradas para receber os três parâmetros
@@ -126,7 +107,7 @@ int main(void) {
     int j;
 
     //Inicia um loop para receber as entradas de operação
-    while (scanf("%c %d %d", &operacao, &i, &j) == 3) {
+    while (scanf(" %c %d %d", &operacao, &i, &j) == 3) {
         
         //Decide qual operação será realizada
         if (operacao == 's') {
@@ -141,9 +122,8 @@ int main(void) {
             //Realiza a operação de alteração
             // i = indice - posição na lista
             // j = valor a ser trocado
-            operacao_alterar(lista, lista_raiz, i, j);
+            operacao_alterar(raiz_n, lista, lista_raiz, i, j);
         }
     }
-
     return 0;
 }
