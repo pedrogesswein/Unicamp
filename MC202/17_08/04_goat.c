@@ -35,20 +35,20 @@ void cria_lista(char lista[], int soma, int tamanho) {
                     soma += numero;
                     numero = 0;
                 }
-                else {
-                    if ((33 <= caractere && caractere <= 47) || 
-                        (58 <= caractere && caractere <= 64) ||
-                        (91 <= caractere && caractere <= 96) ||
-                        (123 <= caractere && caractere <= 126)){ //Se for um símbolo: não salva
-                            letra_anterior = caractere;
-                            continue;
-                    }
-                    else { //Se for uma letra: salva na lista
-                        lista[i] = caractere;
+
+                //O if anterior não se relaciona com esses
+                if ((33 <= caractere && caractere <= 47) || 
+                    (58 <= caractere && caractere <= 64) ||
+                    (91 <= caractere && caractere <= 96) ||
+                    (123 <= caractere && caractere <= 126)){ //Se for um símbolo: não salva
                         letra_anterior = caractere;
-                        i++;
-                    }
-                }   
+                        continue;
+                }
+                else { //Se for uma letra: salva na lista
+                    lista[i] = caractere;
+                    letra_anterior = caractere;
+                    i++;
+                } 
             }
         }
 
@@ -82,9 +82,8 @@ void cria_lista(char lista[], int soma, int tamanho) {
     }
     //Caso a entrada chegue ao fim
     //Realiza a última tradução e não precisa atualizar os parâmetros
-    lista[i] = caractere;
-    soma += numero; //Garantindo que não há uma soma em aberto
-    indice_ref = traducao(lista, indice_ref, soma, tamanho);
+    soma += numero; //Garantindo que não há uma soma em aberto    
+    traducao(lista, indice_ref, soma, tamanho);
 }
 
 
@@ -104,8 +103,8 @@ void comeca_saida(int soma) {
 
 char regra_consoante(char letra_inicial, int tamanho_palavra) {
 
-    //Se for 'Z': essa função não deve ser chamada
-    if (letra_inicial != 'Z') {
+    //Se for '!': essa função não deve ser chamada
+    if (letra_inicial != '!') {
         
         //Se a letra_inicial for uma vogal: imprime normalmente
         if ((letra_inicial == 65) || (letra_inicial == 97) || // 'A' ou 'a'
@@ -114,7 +113,7 @@ char regra_consoante(char letra_inicial, int tamanho_palavra) {
             (letra_inicial == 79) || (letra_inicial == 111) || // 'O' ou 'o'
             (letra_inicial == 85) || (letra_inicial == 117)) { // 'U' ou 'u'
                 printf("%c", letra_inicial);
-                letra_inicial = 'Z'; //Marco para pular essa função no fim da palavra
+                letra_inicial = '!'; //Marco para pular essa função no fim da palavra
             }
         
         //Caso contrário, é uma consoante
@@ -151,7 +150,7 @@ int traducao(char lista[], int indice_ref, int soma, int tamanho) {
 
     //Realiza a tradução da frase
     int tamanho_palavra = 0;        //Inicialização do contador do tamanho das palavras
-    char letra_inicial = 'Z';       //Inicialização da variável letra_inicial
+    char letra_inicial = '!';       //Inicialização da variável letra_inicial
     int zero_ref = indice_ref;      //Inicialização da variavel referente ao índice 0
 
     //Percorre os caracteres da lista e os diferencia dependendo do seu tipo e posição
@@ -170,15 +169,27 @@ int traducao(char lista[], int indice_ref, int soma, int tamanho) {
         }
         else {
             if ((indice_ref - zero_ref) == 0) { //Se for o primeiro item da frase
-                letra_inicial = item;
-                letra_inicial = regra_consoante(letra_inicial, tamanho_palavra);
-                tamanho_palavra++;
+                
+                //Caso não seja um espaço
+                if (item != 32) {
+                    printf(" ");
+                    letra_inicial = item;
+                    letra_inicial = regra_consoante(letra_inicial, tamanho_palavra);
+                    tamanho_palavra++;
+                }
+                else { //Caso seja, atualiza o zero_ref
+                    zero_ref ++;
+                }
             }
             else {
                 if (item == 32) { //Se for um espaço, termina de formatar a última palavra
-                    adicionar_palavra_na_saida(letra_inicial, tamanho_palavra);
-                    tamanho_palavra = 0;
-                    printf("%c", item);
+                    
+                    //Caso não seja um espaço "perdido" (sem palavra)
+                    if (tamanho_palavra != 0) {
+                        adicionar_palavra_na_saida(letra_inicial, tamanho_palavra);
+                        tamanho_palavra = 0;
+                        printf("%c", item);
+                    } 
                 }
                 else if (tamanho_palavra == 0) { //Caso seja a primeira letra da palavra
                     letra_inicial = item;
