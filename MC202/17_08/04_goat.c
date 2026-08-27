@@ -2,49 +2,89 @@
 #include <string.h>
 
 
-int cria_lista(char lista[], int soma) {
+//Declarando a função traducao no ínicio do programa devido à ordem de execução e chamada
+int traducao(char lista[], int indice_ref, int soma, int tamanho);
+
+
+void cria_lista(char lista[], int soma, int tamanho) {
     
-    //Lê as palavras na linha de entrada enquanto houverem entradas válidas
+    //Recebe toda a entrada como uma única linha dividida por '\n'
     int i = 0;
     char caractere;
     char letra_anterior = 'A';
     int numero = 0;
+    int indice_ref = 0; //Índice de referência para a próxima impressão
     while (scanf("%c", &caractere) == 1) {
         
-        //Verifica o tipo do caractere
-        if (48 <= caractere && caractere <= 57) { //Se for um número: verifica se é parte de uma número maior
-            if (48 <= letra_anterior && letra_anterior <= 57) { //Se houver um número logo antes, adiciona ao existente 
-                numero *= 10;
-                numero += (caractere - '0');
-                letra_anterior = caractere;
+        //Caso o fim da linha ou da entrada não tenham sido atingidos: Continuar leitura
+        if ((caractere != '\n') && (caractere != '\0')) {
+            //Verifica o tipo do caractere
+            if (48 <= caractere && caractere <= 57) { //Se for um número: verifica se é parte de uma número maior
+                if (48 <= letra_anterior && letra_anterior <= 57) { //Se houver um número logo antes, adiciona ao existente 
+                    numero *= 10;
+                    numero += (caractere - '0');
+                    letra_anterior = caractere;
+                }
+                else { //Caso contrário, inicia um novo
+                    numero += (caractere - '0');
+                    letra_anterior = caractere;
+                }
             }
-            else { //Caso contrário, inicia um novo
-                numero += (caractere - '0');
-                letra_anterior = caractere;
+            else { //Se for uma letra ou símbolo
+                if (numero != 0) { //Caso haja um número, somar ao total
+                    soma += numero;
+                    numero = 0;
+                }
+                else {
+                    if ((33 <= caractere && caractere <= 47) || 
+                        (58 <= caractere && caractere <= 64) ||
+                        (91 <= caractere && caractere <= 96) ||
+                        (123 <= caractere && caractere <= 126)){ //Se for um símbolo: não salva
+                            letra_anterior = caractere;
+                            continue;
+                    }
+                    else { //Se for uma letra: salva na lista
+                        lista[i] = caractere;
+                        letra_anterior = caractere;
+                        i++;
+                    }
+                }   
             }
         }
-        else { //Se for uma letra ou símbolo
-            if (numero != 0) { //Caso haja um número, somar ao total
-                soma += numero;
-                numero = 0;
-            }
-            else {
-                if ((33 <= caractere && caractere <= 47) || 
-                    (58 <= caractere && caractere <= 64) ||
-                    (91 <= caractere && caractere <= 96) ||
-                    (123 <= caractere && caractere <= 126)){ //Se for um símbolo: não salva
-                        letra_anterior = caractere;
-                        continue;
-                }
-                else { //Se for uma letra: salva na lista
-                    lista[i] = caractere;
-                    letra_anterior = caractere;
-                    i++;
-                }
-            }   
+
+        //Caso o fim da linha apareça: Devolve o que foi lido e inicia uma 'nova linha'
+        /*===============================================================================
+        Nessa condição temos:
+            - Uma lista com i caracteres;
+            - Uma letra_anterior diferente de 'A'
+            - Uma soma diferente ou igual a zero
+            - Um número possívelmente em construção (ainda não somado);
+
+        Oque precisa ser feito:
+            - Realizar a operação de tradução da linha lida (de um indice_inicial à um indice_final);
+            - Imprimir essa tradução na formatação correta;
+            - Resetar os parâmetros de leitura para continuar percorrendo a entrada;
+        =================================================================================*/
+        else if (caractere == '\n') {
+            //O programa simples espera um '\0' ao fim da linha
+            lista[i] = '\0';        //O índice i foi atualizado pelo último item lido
+            i++;                    //Preparando para a continuação da leitura
+            soma += numero;         //Garantir a questão da soma
+            letra_anterior = 'A';   //Resetar a letra_anterior para o próximo ciclo
+
+            //Realizar a operação de tradução para a linha gerada
+            //Sem interromper a iteração de leitura!
+            indice_ref = traducao(lista, indice_ref, soma, tamanho); //Realiza e imprime a tradução, e atualiza o índice
+            soma = 0;
+            numero = 0;
+            printf("\n");
         }
     }
-    return soma;
+    //Caso a entrada chegue ao fim
+    //Realiza a última tradução e não precisa atualizar os parâmetros
+    lista[i] = caractere;
+    soma += numero; //Garantindo que não há uma soma em aberto
+    indice_ref = traducao(lista, indice_ref, soma, tamanho);
 }
 
 
@@ -104,24 +144,21 @@ void adicionar_palavra_na_saida(char letra_inicial, int tamanho_palavra) {
 }
 
 
-int main(void) {
+int traducao(char lista[], int indice_ref, int soma, int tamanho) {
 
-    int tamanho = 200000; //Define o tamanho máximo da entrada
-    char lista[tamanho];
-    int soma = 0;
-    soma = cria_lista(lista, soma); //Recebe a entrada e salva numa lista
-    comeca_saida(soma); //Imprime o começo padrão da saída
+    //Inícia a saída para aquela linha
+    comeca_saida(soma);
 
-    //Inicialização do contador do tamanho das palavras 
-    //Inicialização da variável letra_inicial
-    int tamanho_palavra = 0;
-    char letra_inicial;
+    //Realiza a tradução da frase
+    int tamanho_palavra = 0;        //Inicialização do contador do tamanho das palavras
+    char letra_inicial = 'Z';       //Inicialização da variável letra_inicial
+    int zero_ref = indice_ref;      //Inicialização da variavel referente ao índice 0
 
     //Percorre os caracteres da lista e os diferencia dependendo do seu tipo e posição
-    for (int j = 0; j < tamanho; j++) {
+    for (; indice_ref < tamanho; indice_ref++) { //A leitura da lista se inicia no indice_ref
         
         //Acessa a lista e toma um caractere
-        char item = lista[j];
+        char item = lista[indice_ref];
         if (item == '\0') { //Se for \0, termina a execução
             if (tamanho_palavra == 0) {
                 break;
@@ -132,7 +169,7 @@ int main(void) {
             }
         }
         else {
-            if (j == 0) { //Se for o primeiro item da frase
+            if ((indice_ref - zero_ref) == 0) { //Se for o primeiro item da frase
                 letra_inicial = item;
                 letra_inicial = regra_consoante(letra_inicial, tamanho_palavra);
                 tamanho_palavra++;
@@ -155,5 +192,28 @@ int main(void) {
             }
         }
     }
+    indice_ref++; //A próxima iteração da função tradução deve comçar uma posição depois
+    return indice_ref;
+}
+
+
+int main(void) {
+
+    int tamanho = 200000; //Define o tamanho máximo da entrada
+    char lista[tamanho];
+    int soma = 0;
+    
+    /*=====================================================================
+    A função main serve somente para inicializar a lista e chamar a função de
+    leitura.
+    
+    A função cria_lista recebe os caracteres da entrada, realizando a operação 
+    de tradução toda vez que finaliza de ler uma linha.
+    
+    Toda a operação de tradução está sendo chamada dentro da função cria_lista
+    pela função traducao.
+    =======================================================================*/
+    
+    cria_lista(lista, soma, tamanho); //Recebe a entrada e salva numa lista
     return 0;
 }
