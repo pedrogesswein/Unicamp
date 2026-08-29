@@ -11,7 +11,7 @@ void cria_lista(char lista[], int soma, int tamanho) {
     //Recebe toda a entrada como uma única linha dividida por '\n'
     int i = 0;
     char caractere;
-    char letra_anterior = 'A';
+    char letra_anterior = '\n';
     int numero = 0;
     int indice_ref = 0; //Índice de referência para a próxima impressão
     while (scanf("%c", &caractere) == 1) {
@@ -70,7 +70,7 @@ void cria_lista(char lista[], int soma, int tamanho) {
             lista[i] = '\0';        //O índice i foi atualizado pelo último item lido
             i++;                    //Preparando para a continuação da leitura
             soma += numero;         //Garantir a questão da soma
-            letra_anterior = 'A';   //Resetar a letra_anterior para o próximo ciclo
+            letra_anterior = '\n';   //Resetar a letra_anterior para o próximo ciclo
 
             //Realizar a operação de tradução para a linha gerada
             //Sem interromper a iteração de leitura!
@@ -80,10 +80,14 @@ void cria_lista(char lista[], int soma, int tamanho) {
             printf("\n");
         }
     }
-    //Caso a entrada chegue ao fim
+    //Caso a entrada chegue ao fim e não tenha sido processada por '\n'
     //Realiza a última tradução e não precisa atualizar os parâmetros
-    soma += numero; //Garantindo que não há uma soma em aberto    
-    traducao(lista, indice_ref, soma, tamanho);
+    if (letra_anterior != '\n') {
+        lista[i] = '\0';
+        soma += numero; //Garantindo que não há uma soma em aberto    
+        traducao(lista, indice_ref, soma, tamanho);
+        printf("\n");
+    }
 }
 
 
@@ -152,6 +156,7 @@ int traducao(char lista[], int indice_ref, int soma, int tamanho) {
     int tamanho_palavra = 0;        //Inicialização do contador do tamanho das palavras
     char letra_inicial = '!';       //Inicialização da variável letra_inicial
     int zero_ref = indice_ref;      //Inicialização da variavel referente ao índice 0
+    char item_anterior = '?';       //Inicialização da variável de controle de espaços finais
 
     //Percorre os caracteres da lista e os diferencia dependendo do seu tipo e posição
     for (; indice_ref < tamanho; indice_ref++) { //A leitura da lista se inicia no indice_ref
@@ -176,9 +181,10 @@ int traducao(char lista[], int indice_ref, int soma, int tamanho) {
                     letra_inicial = item;
                     letra_inicial = regra_consoante(letra_inicial, tamanho_palavra);
                     tamanho_palavra++;
+                    item_anterior = item;
                 }
                 else { //Caso seja, atualiza o zero_ref
-                    zero_ref ++;
+                    zero_ref++;
                 }
             }
             else {
@@ -188,17 +194,29 @@ int traducao(char lista[], int indice_ref, int soma, int tamanho) {
                     if (tamanho_palavra != 0) {
                         adicionar_palavra_na_saida(letra_inicial, tamanho_palavra);
                         tamanho_palavra = 0;
-                        printf("%c", item);
+                
+                        //O espaço ainda não é impresso, pois ele pode ser o último item
+                        item_anterior = item;
                     } 
                 }
                 else if (tamanho_palavra == 0) { //Caso seja a primeira letra da palavra
+                    
+                    //Caso haja um espaço antes
+                    if (item_anterior == 32) {
+                        printf(" ");
+                    }
+
+                    //Verifica o tipo da primeira letra para decidir a impressão
                     letra_inicial = item;
                     letra_inicial = regra_consoante(letra_inicial, tamanho_palavra);
                     tamanho_palavra++;
+                    item_anterior = item;
+                    
                 }
                 else { //Caso seja uma letra intermediária
-                    tamanho_palavra++;
                     printf("%c", item);
+                    item_anterior = item;
+                    tamanho_palavra++;
                 }
             }
         }
