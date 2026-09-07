@@ -1,66 +1,93 @@
 #include <stdio.h>
+#include <string.h>
 
 
 struct contatos { //Cria o conjunto de dados anexados à um contato
     char nome[50];              //Nome do contato str
     char endereco[100];         //Endereço do contato str
     long long int telefone;     //Telefone (somente números)
-    int data[3];               //Formato: dd/mm/aa
+    char data[9];               //Formato: 'dd/mm/aa\0'
 };
 
 
 void insercao (struct contatos lista_contatos[], int leitura) {
     scanf(" %[^\n]", lista_contatos[leitura].nome);
     scanf(" %[^\n]", lista_contatos[leitura].endereco);
-    scanf("%lld", lista_contatos[leitura].telefone);
-    scanf("%d/%d/%d",   &lista_contatos[leitura].data[0], 
-                        &lista_contatos[leitura].data[1], 
-                        &lista_contatos[leitura].data[2]);
+    scanf("%lld", &lista_contatos[leitura].telefone);
+    scanf("%s",   lista_contatos[leitura].data);
+
+    printf("Contato para %s inserido.\n", lista_contatos[leitura].nome);
+    printf("\n");
 }
 
 
 int remocao (struct contatos lista_contatos[], int leitura) {
+    
     int removidos = 0;              //Conta quantos contatos foram removidos
     char contato_removido[50];      //Salva o nome que será removido
-    int status = 0;                 //Identifica se há uma comparação em andamento
     scanf(" %[^\n]", contato_removido);
+
+    //Utiliza a biblioteca string.h para comparar o nome/palavra inteiro
     for (int i = 0; i < leitura; i++) {
-        char nome = lista_contatos[i].nome;
-        for (int c = 0; c < 50; c++) {
+        if (strcmp(contato_removido, lista_contatos[i].nome) == 0) {
+            removidos++;
             
-            //Caso chegue ao final do nome no contato
-            if (nome[c] == '\0') {
-                break;
+            //Percorre os itens depois do removido e os jogam uma posição pra trás
+            for (int p = i; p < leitura - 1; p++) {
+                lista_contatos[p] = lista_contatos[p + 1];
             }
-
-            //Caso haja um nome sendo comparado
-            else if (status) {
-                if (nome[c] == contato_removido[s])
-            }
-
-            //Caso não haja um nome sendo comparado
-            else {
-
-                //Caso apareça uma semelhança, muda o status
-                if (nome[c] == contato_removido[0]) {
-                    status = 1;
-                    int s = 1;
-                }
-            }
+            //****Mesmo com o os itens em p e p+1 sendo iguais, a saída da impressão é controlada pela leitura
         }
+    }
+    printf("Contatos de %s removidos: %d.\n", contato_removido, removidos);
+    printf("\n");
+    return leitura - removidos;
+}
+
+
+void busca (struct contatos lista_contatos[], int leitura) {
+
+    printf("Resultado da busca:\n");
+    char busca[50];
+    scanf(" %[^\n]", busca);
+    int status = 1;
+
+    //Percorre a lista_contatos e identifica cada caso em que a busca aparece na ordem
+    for (int i = 0; i < leitura; i++) {
+        if (strstr(lista_contatos[i].nome, busca) != NULL) {
+            printf("(%d) %s\t%s\t%lld\t%s\n", 
+                i+1,
+                lista_contatos[i].nome,
+                lista_contatos[i].endereco,
+                lista_contatos[i].telefone,
+                lista_contatos[i].data);
+            printf("\n");
+            status = 0;
+        }
+    }
+    if (status) {
+        printf("Nenhum contato.\n");
+        printf("\n");
     }
 }
 
 
-void busca (char lista_contatos[]) {}
-
-
-void impressao (char lista_contatos[]) {}
+void impressao (struct contatos lista_contatos[], int leitura) {
+    printf("Listagem:\n");
+    for (int i = 0; i < leitura; i++) {
+        printf("(%d) %s\t%s\t%lld\t%s\n", 
+                i+1,
+                lista_contatos[i].nome,
+                lista_contatos[i].endereco,
+                lista_contatos[i].telefone,
+                lista_contatos[i].data);
+            printf("\n");
+    }
+}
 
 
 int main(void) {
 
-    
     struct contatos lista_contatos[1000]; //Inicializando a lista com os contatos
     int leitura = 0;          //Inicializando a contadora de posição na lista
 
@@ -86,16 +113,16 @@ int main(void) {
         
         //Executa a operação de busca
         else if (operacao == 'b') {
-            busca(lista_contatos);
+            busca(lista_contatos, leitura);
         }
         
         //Executa a operação de impressão
         else if (operacao == 'p') {
-            impressao(lista_contatos);
+            impressao(lista_contatos, leitura);
         }
 
         //Finaliza o programa
-        else if (operacao = 'f') {
+        else if (operacao == 'f') {
             break;
         }
     }
