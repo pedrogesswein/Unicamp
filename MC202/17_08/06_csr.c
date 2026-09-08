@@ -59,13 +59,31 @@ void cria_vetores_CSR(struct tupla *VC, int k, int *A, int *C, int *R) {
     for (int i = 0; i < k; i++) {
         A[i] = VC[i].x;     //Salva o valor da variável
         C[i] = VC[i].j;     // Salva o indice da coluna
-        numero_elementos++; //Aumenta a contagem de elementos na linha
         
-        if (VC[i].i != ultima_linha) {
-            ultima_linha++;
-            R[ultima_linha] = numero_elementos - 1;
-            numero_elementos = 1;
+        if (VC[i].i == ultima_linha) {
+            numero_elementos++;
         }
+        else if (VC[i].i == ultima_linha + 1) {
+            R[ultima_linha + 1] = numero_elementos;
+            numero_elementos = 1;
+            ultima_linha++;
+        }
+        else {
+            while (ultima_linha != VC[i].i - 1) {
+                ultima_linha++;
+                if (ultima_linha == VC[i].i - 1) {
+                    R[ultima_linha + 1] = numero_elementos;
+                    numero_elementos = 1;
+                }
+                else {
+                   R[ultima_linha] = numero_elementos;
+                    numero_elementos = 0; 
+                }
+            }
+        } 
+    }
+    if (numero_elementos != 0) {
+        R[ultima_linha + 1] = numero_elementos;
     }
 
     int posicao = 0;
@@ -76,7 +94,7 @@ void cria_vetores_CSR(struct tupla *VC, int k, int *A, int *C, int *R) {
 }
 
 
-void verificar_valor(struct tupla *VC, int *A, int *C, int *R) {
+void verificar_valor(int *A, int *C, int *R) {
 
     //Recebe as coordenadas desejadas
     int i = 0;
@@ -84,22 +102,24 @@ void verificar_valor(struct tupla *VC, int *A, int *C, int *R) {
     while ((i != -1) && (j != -1)) {
         scanf("%d %d", &i, &j); 
 
-        //Verificação utilizando *R
-        int numero_de_elementos = R[i + 1] - R[i];
-        if (numero_de_elementos == 0) {
-            printf("(%d, %d) = 0\n", i, j);
-        }
-
-        //Verificando equivalência no *C
-        int status = 0;
-        for (int k = R[i]; k < R[i + 1]; k++) {
-            if (C[k] == j) {
-                printf("(%d, %d) = %d\n", i, j, A[k]);
-                status = 1;
+        if ((i != -1) && (j != -1)) {
+            //Verificação utilizando *R
+            int numero_de_elementos = R[i + 1] - R[i];
+            if (numero_de_elementos == 0) {
+                printf("(%d,%d) = 0\n", i, j);
             }
-        }
-        if (status == 0) {
-            printf("(%d, %d) = 0\n", i, j);
+
+            //Verificando equivalência no *C
+            int status = 0;
+            for (int k = R[i]; k < R[i + 1]; k++) {
+                if (C[k] == j) {
+                    printf("(%d,%d) = %d\n", i, j, A[k]);
+                    status = 1;
+                }
+            }
+            if (status == 0) {
+                printf("(%d,%d) = 0\n", i, j);
+            }
         }
     }
 }
@@ -137,11 +157,11 @@ int main(void) {
     //Cria os vetores A, C e R a partir de VC
     int *A = malloc(k * sizeof(int));
     int *C = malloc(k * sizeof(int));
-    int *R = malloc((VC[k - 1].i + 1) * sizeof(int)); //Obtido pelo fato de VC estar ordenado
+    int *R = malloc((VC[k - 1].i + 2) * sizeof(int)); //Obtido pelo fato de VC estar ordenado
     cria_vetores_CSR(VC, k, A, C, R);
 
     //Recebe as coordenadas i,j e verifica qual é o valor daquela célula
-    verificar_valor(VC, A, C, R);
+    verificar_valor(A, C, R);
 
     //Liberando a memória dos vetores
     free(VC);
