@@ -3,18 +3,18 @@
 
 
 struct contatos { //Cria o conjunto de dados anexados à um contato
-    char nome[50];              //Nome do contato str
-    char endereco[100];         //Endereço do contato str
-    long long int telefone;     //Telefone (somente números)
-    char data[9];               //Formato: 'dd/mm/aa\0'
+    char nome[51];              //Nome do contato str
+    char endereco[101];         //Endereço do contato str
+    char telefone[16];          //Telefone (somente números) => Pode começar em 0!!
+    char data[10];               //Formato: 'dd/mm/aa\0'
 };
 
 
 void insercao (struct contatos lista_contatos[], int leitura) {
     scanf(" %[^\n]", lista_contatos[leitura].nome);
     scanf(" %[^\n]", lista_contatos[leitura].endereco);
-    scanf("%lld", &lista_contatos[leitura].telefone);
-    scanf("%s",   lista_contatos[leitura].data);
+    scanf(" %s", lista_contatos[leitura].telefone);
+    scanf(" %s", lista_contatos[leitura].data);
 
     printf("Contato para %s inserido.\n", lista_contatos[leitura].nome);
     printf("\n");
@@ -55,13 +55,13 @@ void busca (struct contatos lista_contatos[], int leitura) {
     //Percorre a lista_contatos e identifica cada caso em que a busca aparece na ordem
     for (int i = 0; i < leitura; i++) {
         if (strstr(lista_contatos[i].nome, busca) != NULL) {
-            printf("(%d) %s\t%s\t%lld\t%s\n", 
+            printf("(%d) %s\t%s\t%s\t%s\n", 
                 i+1,
                 lista_contatos[i].nome,
                 lista_contatos[i].endereco,
                 lista_contatos[i].telefone,
                 lista_contatos[i].data);
-            printf("\n");
+                printf("\n");
             status = 0;
         }
     }
@@ -75,14 +75,15 @@ void busca (struct contatos lista_contatos[], int leitura) {
 void impressao (struct contatos lista_contatos[], int leitura) {
     printf("Listagem:\n");
     for (int i = 0; i < leitura; i++) {
-        printf("(%d) %s\t%s\t%lld\t%s\n", 
+        printf("(%d) %s\t%s\t%s\t%s\n", 
                 i+1,
                 lista_contatos[i].nome,
                 lista_contatos[i].endereco,
                 lista_contatos[i].telefone,
                 lista_contatos[i].data);
-            printf("\n");
+            //printf("\n");
     }
+    printf("\n");
 }
 
 
@@ -98,7 +99,7 @@ int main(void) {
         cada caso, no meio da leitura.
     ==============================================================*/
     char operacao;
-    while (scanf("%c", &operacao)) {
+    while (scanf(" %c", &operacao)) {
         
         //Exeuta a operação de inserção
         if (operacao == 'i') {
