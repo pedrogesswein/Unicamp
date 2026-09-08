@@ -50,6 +50,12 @@ int comparacao(const void *a, const void *b) {
 void cria_vetores_CSR(struct tupla *VC, int k, int *A, int *C, int *R) {
 
     R[0] = 0; //Definição padrão
+    int maior_linha = VC[k - 1].i;
+
+    //Zerando *R
+    for (int z = 0; z <= maior_linha; z++) {
+        R[z] = 0;
+    }
 
     //Variáveis para controlar a mudança de linha
     int ultima_linha = 0;
@@ -59,37 +65,12 @@ void cria_vetores_CSR(struct tupla *VC, int k, int *A, int *C, int *R) {
     for (int i = 0; i < k; i++) {
         A[i] = VC[i].x;     //Salva o valor da variável
         C[i] = VC[i].j;     // Salva o indice da coluna
-        
-        if (VC[i].i == ultima_linha) {
-            numero_elementos++;
-        }
-        else if (VC[i].i == ultima_linha + 1) {
-            R[ultima_linha + 1] = numero_elementos;
-            numero_elementos = 1;
-            ultima_linha++;
-        }
-        else {
-            while (ultima_linha != VC[i].i - 1) {
-                ultima_linha++;
-                if (ultima_linha == VC[i].i - 1) {
-                    R[ultima_linha + 1] = numero_elementos;
-                    numero_elementos = 1;
-                }
-                else {
-                   R[ultima_linha] = numero_elementos;
-                    numero_elementos = 0; 
-                }
-            }
-        } 
-    }
-    if (numero_elementos != 0) {
-        R[ultima_linha + 1] = numero_elementos;
+        R[VC[i].i + 1]++;
     }
 
-    int posicao = 0;
-    while (posicao < ultima_linha + 1) {
-        R[posicao + 1] += R[posicao];
-        posicao++;
+    //Soma culmulativa
+    for (int p = 0; p <= maior_linha; p++) {
+        R[p + 1] += R[p];
     }
 }
 
@@ -103,22 +84,24 @@ void verificar_valor(int *A, int *C, int *R) {
         scanf("%d %d", &i, &j); 
 
         if ((i != -1) && (j != -1)) {
+            
             //Verificação utilizando *R
             int numero_de_elementos = R[i + 1] - R[i];
             if (numero_de_elementos == 0) {
                 printf("(%d,%d) = 0\n", i, j);
             }
-
-            //Verificando equivalência no *C
-            int status = 0;
-            for (int k = R[i]; k < R[i + 1]; k++) {
-                if (C[k] == j) {
-                    printf("(%d,%d) = %d\n", i, j, A[k]);
-                    status = 1;
+            else {
+                //Verificando equivalência no *C
+                int status = 0;
+                for (int k = R[i]; k < R[i + 1]; k++) {
+                    if (C[k] == j) {
+                        printf("(%d,%d) = %d\n", i, j, A[k]);
+                        status = 1;
+                    }
                 }
-            }
-            if (status == 0) {
-                printf("(%d,%d) = 0\n", i, j);
+                if (status == 0) {
+                    printf("(%d,%d) = 0\n", i, j);
+                }
             }
         }
     }
