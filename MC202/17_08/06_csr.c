@@ -49,23 +49,18 @@ int comparacao(const void *a, const void *b) {
 
 void cria_vetores_CSR(struct tupla *VC, int k, int *A, int *C, int *R) {
 
-    R[0] = 0; //Definição padrão
     int maior_linha = VC[k - 1].i;
 
     //Zerando *R
-    for (int z = 0; z <= maior_linha; z++) {
+    for (int z = 0; z <= maior_linha + 1; z++) {
         R[z] = 0;
     }
-
-    //Variáveis para controlar a mudança de linha
-    int ultima_linha = 0;
-    int numero_elementos = 0;
 
     //Preenchendo os valores de *A, *C e *R
     for (int i = 0; i < k; i++) {
         A[i] = VC[i].x;     //Salva o valor da variável
-        C[i] = VC[i].j;     // Salva o indice da coluna
-        R[VC[i].i + 1]++;
+        C[i] = VC[i].j;     //Salva o indice da coluna
+        R[VC[i].i + 1]++;   //Contabiliza a quantidade de termos naquela linha (+1)
     }
 
     //Soma culmulativa
@@ -75,7 +70,7 @@ void cria_vetores_CSR(struct tupla *VC, int k, int *A, int *C, int *R) {
 }
 
 
-void verificar_valor(int *A, int *C, int *R) {
+void verificar_valor(struct tupla *VC, int k, int *A, int *C, int *R) {
 
     //Recebe as coordenadas desejadas
     int i = 0;
@@ -84,24 +79,30 @@ void verificar_valor(int *A, int *C, int *R) {
         scanf("%d %d", &i, &j); 
 
         if ((i != -1) && (j != -1)) {
-            
-            //Verificação utilizando *R
-            int numero_de_elementos = R[i + 1] - R[i];
-            if (numero_de_elementos == 0) {
-                printf("(%d,%d) = 0\n", i, j);
-            }
-            else {
-                //Verificando equivalência no *C
-                int status = 0;
-                for (int k = R[i]; k < R[i + 1]; k++) {
-                    if (C[k] == j) {
-                        printf("(%d,%d) = %d\n", i, j, A[k]);
-                        status = 1;
-                    }
-                }
-                if (status == 0) {
+
+            //Verificando a célula existe no conjunto de dados
+            if (i <= VC[k - 1].i) {
+                //Verificação utilizando *R
+                int numero_de_elementos = R[i + 1] - R[i];
+                if (numero_de_elementos == 0) {
                     printf("(%d,%d) = 0\n", i, j);
                 }
+                else {
+                    //Verificando equivalência no *C
+                    int status = 0;
+                    for (int k = R[i]; k < R[i + 1]; k++) {
+                        if (C[k] == j) {
+                            printf("(%d,%d) = %d\n", i, j, A[k]);
+                            status = 1;
+                        }
+                    }
+                    if (status == 0) {
+                        printf("(%d,%d) = 0\n", i, j);
+                    }
+                }
+            }
+            else {
+                printf("(%d,%d) = 0\n", i, j);
             }
         }
     }
@@ -141,10 +142,17 @@ int main(void) {
     int *A = malloc(k * sizeof(int));
     int *C = malloc(k * sizeof(int));
     int *R = malloc((VC[k - 1].i + 2) * sizeof(int)); //Obtido pelo fato de VC estar ordenado
+    
+    //Verifica se não houve erro na hora de alocar a memória nos vetores
+    if ((A == NULL) | (C == NULL) | (R == NULL)) { 
+        printf("Erro na alocação de memória");
+        return 1;
+    }
+    
     cria_vetores_CSR(VC, k, A, C, R);
 
     //Recebe as coordenadas i,j e verifica qual é o valor daquela célula
-    verificar_valor(A, C, R);
+    verificar_valor(VC, k, A, C, R);
 
     //Liberando a memória dos vetores
     free(VC);
