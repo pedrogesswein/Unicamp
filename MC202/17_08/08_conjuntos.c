@@ -42,10 +42,6 @@ void cria_conjunto_vazio(conjunto* lista, int nome) {
 
     lista[nome].Nome = nome;
     lista[nome].sentinela = S;
-
-    //Libera os nós auxiliares da memória
-    free(atual);
-    free(auxiliar);
 }
 
 
@@ -104,10 +100,6 @@ void inserir_elementos(conjunto* lista) {
             free(novo);
         }
     }        
-
-    //Liberando a memória dos nós auxiliares
-    free(auxiliar);
-    free(anterior);
 }
 
 
@@ -151,10 +143,6 @@ void remover_elementos(conjunto* lista) {
         }
         //Caso contrário, continuar a pesquisa/remoção do próximo elemento
     }
-
-    //Liberando a memória dos nós auxiliares
-    free(auxiliar);
-    free(anterior);
 }
 
 
@@ -230,11 +218,6 @@ void uniao_dos_conjuntos(conjunto* lista) {
         //Passando para o próximo valor do conjunto B
         add = add -> prox;
     }
-
-    //Liberando os nós auxiliares utilizados
-    free(add);
-    free(auxiliar);
-    free(anterior);
 }
 
 
@@ -272,7 +255,7 @@ void intersecao_dos_conjuntos(conjunto* lista) {
             no_B = no_B -> prox;
         }
 
-        if (anterior -> Valor == no_A -> Valor) {
+        if (no_B -> Valor == no_A -> Valor) {
             no* novo = malloc(sizeof(no));
             if (novo == NULL) {
                 printf("Erro de alocação de memória\n");
@@ -285,12 +268,6 @@ void intersecao_dos_conjuntos(conjunto* lista) {
         //Passando para o próximo valor de A
         no_A = no_A -> prox;
     }
-
-    //Liberando a memórias dos nós auxiliares
-    free(no_A);
-    free(no_B);
-    free(anterior);
-    free(reff);
 }
 
 
@@ -328,8 +305,8 @@ void diferenca_dos_conjuntos(conjunto* lista) {
             no_B = no_B -> prox;
         }
 
-        //Caso tenha chegado ao fim (NULL) ou se ele parou por ser maior de diferente de A
-        if ((no_B == NULL) || (anterior != no_A)) {
+        //Caso tenha chegado ao fim (NULL) ou se ele parou por ser maior e diferente de A
+        if ((no_B == NULL) || (no_B != no_A)) {
             no* novo = malloc(sizeof(no));
             if (novo == NULL) {
                 printf("Erro de alocação de memória\n");
@@ -342,12 +319,6 @@ void diferenca_dos_conjuntos(conjunto* lista) {
         //Passando para o próximo elemento de A
         no_A = no_A -> prox;
     }
-
-    //Liberando os nós auxiliares da memória
-    free(no_A);
-    free(no_B);
-    free(anterior);
-    free(reff);
 }
 
 
@@ -371,7 +342,7 @@ void pesquisa_elemento(conjunto* lista) {
     }
 
     //Caso x esteja em i
-    if ((anterior -> Valor == x) && (anterior != lista[nome].sentinela)) {
+    if ((elemento -> Valor == x) && (anterior != lista[nome].sentinela)) {
         printf("%d esta em C%d", x, nome);
     }
 
@@ -379,10 +350,6 @@ void pesquisa_elemento(conjunto* lista) {
     else {
         printf("%d nao esta em C%d", x, nome);
     }
-
-    //Liberando os nós auxiliares da memória
-    free(anterior);
-    free(elemento);
 }
 
 
@@ -416,6 +383,32 @@ void imprimir_elementos(conjunto* lista) {
         reff = reff -> prox;
     }
     printf("}\n");  //Termina com a segunda metade das chaves
+}
+
+
+void libera_a_memoria(conjunto* lista) {
+
+    /*===================================================================================================
+    Como toda a memória alocada deve ser liberada, a lógica é a seguinte: percorrer o vetor de 128 
+    conjuntos, liberando a memória de cada nó do conjunto. A limpeza para quando o *prox for NULL. No fim
+    libera a memória reservada para a lista de conjuntos.
+    =====================================================================================================*/
+
+    //Percorrendo cada elemento/conjunto da lista
+    for (int i = 0; i < 128; i++) {
+
+        //Iniciando um loop que vai limpar todos os nós até o NULL
+        no* cheio = lista[i].sentinela;
+        no* auxiliar;
+        while (cheio != NULL) {
+            auxiliar = cheio -> prox;
+            free(cheio);
+            cheio = auxiliar;
+        }
+    }
+
+    //Limpa o espaço na memória reservado para a lista de conjuntos
+    free(lista);
 }
 
 
@@ -490,9 +483,7 @@ int main(void) {
         scanf(" %c", &operacao);
     }
     
-    //Libera a memória antes de terminar o programa
-    //
-    //
-    
+    //Liberando a memória dos nós e dos conjuntos
+    libera_a_memoria(lista);
     return 0;
 }
