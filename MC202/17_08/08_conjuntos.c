@@ -214,8 +214,8 @@ void uniao_dos_conjuntos(conjunto* lista) {
         //Caso não seja NULL
         else {
             
-            //Caso o valor add seja menor que o valor seguinte no conjunto_novo
-            if (add -> Valor < auxiliar -> Valor) {
+            //Caso o valor add seja menor e distinto que o valor seguinte no conjunto_novo
+            if ((add -> Valor < auxiliar -> Valor) && (add -> Valor != anterior -> Valor)) {
                 no* novo = malloc(sizeof(no));
                 if (novo == NULL) {
                     printf("Erro de alocação de memória\n");
@@ -277,6 +277,7 @@ void intersecao_dos_conjuntos(conjunto* lista) {
                 novo -> Valor = no_A -> Valor;  //Passando o valor da interseção para o novo nó
                 reff -> prox = novo;            //Ligando o valor novo ao conjunto_novo
                 novo -> prox = NULL;            //Declarando que ele é o último
+                reff = novo;                    //Atualizando a reff
             }
             //Os casos em que o loop parou pelo NULL ou pelo > são ignorados
         }
@@ -331,13 +332,14 @@ void diferenca_dos_conjuntos(conjunto* lista) {
             novo -> Valor = no_A -> Valor;  //Passando o valor de A para o novo nó
             reff -> prox = novo;            //Ligando o novo nó ao novo conjunto
             novo -> prox = NULL;            //Declarando que o próximo é o NULL
+            reff = novo;                    //Atualizando a reff
         }
 
         //Caso não seja NULL
         else{
             
             //Se ele parou por ser maior e diferente de A
-            if (no_B != no_A) {
+            if (no_B -> Valor != no_A -> Valor) {
                 goto marco; //Vai para a parte de adição de nó
             }
             //O caso de ser igual é o que configura uma não adição ao novo conjunto
@@ -490,6 +492,7 @@ int main(void) {
 
         else if (operacao == 'i') { //Operação de inserção de elementos
             inserir_elementos(lista);
+
         }
 
         else if (operacao == 'r') { //Operação de remoção de elementos
