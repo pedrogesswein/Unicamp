@@ -89,15 +89,19 @@ void inserir_elementos(conjunto* lista) {
             novo -> prox = NULL;
         }
 
-        //Se parou porque o valor ficou maior que o novo Valor
-        else if (auxiliar -> Valor > novo -> Valor) {
-            anterior -> prox = novo;
-            novo -> prox = auxiliar;
-        }
+        //Casos em que não é NULL
+        else {
+            
+            //Se parou porque o valor ficou maior que o novo Valor
+            if (auxiliar -> Valor > novo -> Valor) {
+                anterior -> prox = novo;
+                novo -> prox = auxiliar;
+            }
 
-        //Se parou porque o valor é igual ao novo Valor, a memória deve ser liberada
-        else if (auxiliar -> Valor == novo -> Valor) {
-            free(novo);
+            //Se parou porque o valor é igual ao novo Valor, a memória deve ser liberada
+            else if (auxiliar -> Valor == novo -> Valor) {
+                free(novo);
+            }
         }
     }        
 }
@@ -136,12 +140,16 @@ void remover_elementos(conjunto* lista) {
             auxiliar = auxiliar -> prox;
         }
         
-        //Se existir um valor igual no conjunto, liberar o nó e fechar a corrente de apontadores
-        if (auxiliar -> Valor == valor_removido) {
-            anterior -> prox = auxiliar -> prox;
-            free(auxiliar);
+        //Caso não seja NULL (evitar um Segmentation Fault)
+        if (auxiliar != NULL) {
+            
+            //Se existir um valor igual no conjunto, liberar o nó e fechar a corrente de apontadores
+            if (auxiliar -> Valor == valor_removido) {
+                anterior -> prox = auxiliar -> prox;
+                free(auxiliar);
+            }
+            //Caso contrário, continuar a pesquisa/remoção do próximo elemento
         }
-        //Caso contrário, continuar a pesquisa/remoção do próximo elemento
     }
 }
 
@@ -193,7 +201,7 @@ void uniao_dos_conjuntos(conjunto* lista) {
         }
 
         //Caso o NULL tenha sido alcançado, então o valor add é grande e não está no conjunto
-        if (auxiliar = NULL) {
+        if (auxiliar == NULL) {
             no* novo = malloc(sizeof(no));
             if (novo == NULL) {
                 printf("Erro de alocação de memória\n");
@@ -203,18 +211,22 @@ void uniao_dos_conjuntos(conjunto* lista) {
             novo -> prox = NULL;            //Declarando que o novo nó é o último
         }
 
-        //Caso o valor add seja menor que o valor seguinte no conjunto_novo
-        if (add -> Valor < auxiliar -> Valor) {
-            no* novo = malloc(sizeof(no));
-            if (novo == NULL) {
-                printf("Erro de alocação de memória\n");
+        //Caso não seja NULL
+        else {
+            
+            //Caso o valor add seja menor que o valor seguinte no conjunto_novo
+            if (add -> Valor < auxiliar -> Valor) {
+                no* novo = malloc(sizeof(no));
+                if (novo == NULL) {
+                    printf("Erro de alocação de memória\n");
+                }
+                novo -> Valor = add -> Valor;   //Passando o valor de add para o novo nó
+                anterior -> prox = novo;        //Ligando o novo nó ao conjunto_novo
+                novo -> prox = auxiliar;        //
             }
-            novo -> Valor = add -> Valor;   //Passando o valor de add para o novo nó
-            anterior -> prox = novo;        //Ligando o novo nó ao conjunto_novo
-            novo -> prox = auxiliar;        //
+            //Caso o valor add já esteja no conjunto_novo, nada acontece (passa pro próximo)
         }
 
-        //Caso o valor add já esteja no conjunto_novo, nada acontece (passa pro próximo)
         //Passando para o próximo valor do conjunto B
         add = add -> prox;
     }
@@ -255,16 +267,20 @@ void intersecao_dos_conjuntos(conjunto* lista) {
             no_B = no_B -> prox;
         }
 
-        if (no_B -> Valor == no_A -> Valor) {
-            no* novo = malloc(sizeof(no));
-            if (novo == NULL) {
-                printf("Erro de alocação de memória\n");
+        //Verificando se não vou procura um valor em NULL
+        if (no_B != NULL) {
+            if (no_B -> Valor == no_A -> Valor) {
+                no* novo = malloc(sizeof(no));
+                if (novo == NULL) {
+                    printf("Erro de alocação de memória\n");
+                }
+                novo -> Valor = no_A -> Valor;  //Passando o valor da interseção para o novo nó
+                reff -> prox = novo;            //Ligando o valor novo ao conjunto_novo
+                novo -> prox = NULL;            //Declarando que ele é o último
             }
-            novo -> Valor = no_A -> Valor;  //Passando o valor da interseção para o novo nó
-            reff -> prox = novo;            //Ligando o valor novo ao conjunto_novo
-            novo -> prox = NULL;            //Declarando que ele é o último
+            //Os casos em que o loop parou pelo NULL ou pelo > são ignorados
         }
-        //Os casos em que o loop parou pelo NULL ou pelo > são ignorados
+        
         //Passando para o próximo valor de A
         no_A = no_A -> prox;
     }
@@ -305,8 +321,9 @@ void diferenca_dos_conjuntos(conjunto* lista) {
             no_B = no_B -> prox;
         }
 
-        //Caso tenha chegado ao fim (NULL) ou se ele parou por ser maior e diferente de A
-        if ((no_B == NULL) || (no_B != no_A)) {
+        //Caso tenha chegado ao fim (NULL)
+        if (no_B == NULL) {
+            marco:  //Marco para o salto do goto (evitar o erro NULL)
             no* novo = malloc(sizeof(no));
             if (novo == NULL) {
                 printf("Erro de alocação de memória\n");
@@ -315,7 +332,17 @@ void diferenca_dos_conjuntos(conjunto* lista) {
             reff -> prox = novo;            //Ligando o novo nó ao novo conjunto
             novo -> prox = NULL;            //Declarando que o próximo é o NULL
         }
-        //O caso de ser igual é o que configura uma não adição ao novo conjunto
+
+        //Caso não seja NULL
+        else{
+            
+            //Se ele parou por ser maior e diferente de A
+            if (no_B != no_A) {
+                goto marco; //Vai para a parte de adição de nó
+            }
+            //O caso de ser igual é o que configura uma não adição ao novo conjunto
+        }
+
         //Passando para o próximo elemento de A
         no_A = no_A -> prox;
     }
@@ -341,14 +368,23 @@ void pesquisa_elemento(conjunto* lista) {
         elemento = elemento -> prox;
     }
 
-    //Caso x esteja em i
-    if ((elemento -> Valor == x) && (anterior != lista[nome].sentinela)) {
-        printf("%d esta em C%d", x, nome);
+    //Caso não tenha chegado no fim do conjunto esteja em i 
+    if (elemento != NULL) {
+        
+        //Se x está no conjunto
+        if (elemento -> Valor == x) {
+            printf("%d esta em C%d\n", x, nome);
+        }
+
+        //Caso contrário
+        else {
+            printf("%d nao esta em C%d\n", x, nome);
+        }
     }
 
-    //Caso contrário
+    //Se chegar no fim
     else {
-        printf("%d nao esta em C%d", x, nome);
+        printf("%d nao esta em C%d\n", x, nome);
     }
 }
 
@@ -436,6 +472,7 @@ int main(void) {
     }
     for (int i = 0; i < 128; i++) {
         lista[i].Nome = 128;
+        lista[i].sentinela = NULL;
     }
 
     char operacao;  //Identificador da operação
