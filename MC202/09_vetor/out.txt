@@ -1,4 +1,0 @@
-deque ():empty
-empty
-empty
-deque ():

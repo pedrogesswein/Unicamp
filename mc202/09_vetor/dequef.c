@@ -2,6 +2,7 @@
 #include <errno.h>
 #include <stdio.h>
 #include <string.h>
+#include <math.h>
 
 #include "dequef.h"
 
@@ -13,38 +14,25 @@
    m --> Decrease to D.mincap
 */
 int refactor(dequef* D, char operation) {
-   if (operation == 'i') {
-      float* auxiliar = realloc(D.data, (D.cap * D.factor) * sizeof(float));
-      if (auxiliar == NULL) {
-         return 0;
-      }
-      else {
-         D.data = auxiliar;
-         D.cap = D.cap * D.factor;
-         return 1;
-      }
+   long escala;
+   if (operation == 'i') {escala = D -> cap * D -> factor;}
+   else if (operation == 'd') {escala = D -> cap / D -> factor;}
+   else if (operation == 'm') {escala = D -> mincap;}
+   else{return 0;}
+   
+   float* auxiliar = malloc(escala * sizeof(float));
+   if (auxiliar == NULL) {
+      return 0;
    }
-   else if (operation == 'd') {
-      float* auxiliar = realloc(D.data, (D.cap / D.factor) * sizeof(float));
-      if (auxiliar == NULL) {
-         return 0;
+   else {
+      for (int i = 0; i < D -> size; i ++) {
+         auxiliar[i] = D -> data[(D -> first + i) % D -> cap];
       }
-      else {
-         D.data = auxiliar;
-         D.cap = D.cap / D.factor;
-         return 1;
-      }
-   }
-   else if (operation = 'm') {
-      float* auxiliar = realloc(D.data, D.mincap * sizeof(float));
-      if (auxiliar == NULL) {
-         return 0;
-      }
-      else {
-         D.data = auxiliar;
-         D.cap = D.mincap;
-         return 1;
-      }
+      free(D -> data);
+      D -> data = auxiliar;
+      D -> cap = escala;
+      D -> first = 0;
+      return 1;
    }
 }
 
@@ -59,13 +47,13 @@ int refactor(dequef* D, char operation) {
    On failure it returns NULL.
 **/
 dequef* df_alloc(long capacity, double factor) {
-   dquef* D = NULL;
-   D.data = malloc(capacity * sizeof(float));
-   D.first = 0;
-   D.size = 0;
-   D.cap = capacity;
-   D.mincap = capacity;
-   D.factor = factor;
+   dequef* D = malloc(sizeof(dequef));
+   D -> data = malloc(capacity * sizeof(float));
+   D -> first = 0;
+   D -> size = 0;
+   D -> cap = capacity;
+   D -> mincap = capacity;
+   D -> factor = factor;
    return D;
 }
 
@@ -75,8 +63,8 @@ dequef* df_alloc(long capacity, double factor) {
   It is known that the dequef != NULL
 **/
 void df_free(dequef* D) {
-   free(D.data);
-   D = NULL;
+   free(D -> data);
+   free(D);
 }
 
 
@@ -84,7 +72,7 @@ void df_free(dequef* D) {
    The size of the deque.
 **/
 long df_size(dequef* D) {
-   return D.size;
+   return D -> size;
 }
 
 
@@ -98,23 +86,18 @@ long df_size(dequef* D) {
    If attempting to resize the array fails then it returns 0 and D remains unchanged.
 **/
 int df_push(dequef* D, float x) {
-   if (D.size < D.cap) {
-      if (D.size == 0) {
-         D.data[D.first] = x;
-      }
-      else {
-         D.data[(D.first + 1) % D.cap] = x;
-      }
+   if (D -> size == 0) {
+      D -> data[D -> first] = x;
+      D -> size ++;
+      return 1;
    }
-   else if (D.size == D.cap) {
+   else if (D -> size == D -> cap) {
       if (refactor(D, 'i') == 0) {
          return 0;
       }
-      else {
-         D.data[(D.first + 1) % D.cap] = x;
-      }
    }
-   D.size ++;
+   D -> data[(D -> first + D -> size) % D -> cap] = x;
+   D -> size ++;
    return 1;
 }
 
@@ -131,12 +114,13 @@ int df_push(dequef* D, float x) {
    What happens if D is empty before the call? --> Nothing
 **/
 float df_pop(dequef* D) {
-   if (D.size == (D.cap / (D.factor ** 2))) {
-      if ((D.cap / D.factor) < D.mincap) {refactor(D, 'm');}
+   float x = D -> data[(D -> first + D -> size - 1) % D -> cap];
+   D -> size --;
+   if (D -> size == (D -> cap / pow(D -> factor, 2))) {
+      if ((D -> cap / D -> factor) < D -> mincap) {refactor(D, 'm');}
       else {refactor(D, 'd');}
    }
-   D.size --;
-   return D.data[(D.first + D.size + 1)];
+   return x;
 }
 
 
@@ -150,8 +134,21 @@ float df_pop(dequef* D) {
    If attempting to resize the array fails then it returns 0 and D remains unchanged.
 **/
 int df_inject(dequef* D, float x) {
+   if (D -> size == 0) {
+      D -> data[D -> first] = x;
+      D -> size ++;
+      return 1;
+   }
+   else if (D -> size == D -> cap) {
+      if (refactor(D, 'i') == 0) {
+         return 0;
+      }
+   }
+   D -> first = (D -> first + D -> cap - 1) % D -> cap;
+   D -> data[D -> first] = x;
+   D -> size ++;
+   return 1;
 }
-
 
 
 /**
@@ -164,35 +161,47 @@ int df_inject(dequef* D, float x) {
    If it is not possible to resize, then the array size remains unchanged.
 
    It returns the float removed from D.
-   What happens if D is empty before the call?
+   What happens if D is empty before the call? --> Nothing
 **/
 float df_eject(dequef* D) {
+   float x = D -> data[D -> first];
+   D -> first = (D -> first + 1) % D -> cap;
+   D -> size --;
+   if (D -> size == D -> cap / pow(D -> factor, 2)) {
+      if (D -> cap / D -> factor < D -> mincap) {refactor(D, 'm');}
+      else {refactor(D, 'd');}
+   }
+   return x;
 }
-
-
-
-/**
-   Return D[i].
-
-   If i is not in [0,|D|-1]] what happens then?
-**/
-float df_get(dequef* D, long i) {
-}
-
 
 
 /**
    Set D[i] to x.
 
-   If i is not in [0,|D|-1]] what happens then?
+   If i is not in [0,|D|-1]] what happens then? --> Nothing
 **/
 void df_set(dequef* D, long i, float x) {
+   D -> data[(D -> first + i) % D -> cap] = x;
 }
 
+
+/**
+   Return D[i].
+
+   If i is not in [0,|D|-1]] what happens then? --> Nothing
+**/
+float df_get(dequef* D, long i) {
+   return D -> data[(D -> first + D -> cap + i) % D -> cap];
+}
 
 
 /**
    Print the elements of D in a single line.
 **/
 void df_print(dequef* D) {
+   printf("deque (%ld):", D -> size);
+   for (int i = 0; i < D -> size; i++) {
+      printf(" %.1f", D -> data[(D -> first + D -> cap + i) % D -> cap]);
+   }
+   printf(" \n");
 }
