@@ -18,7 +18,7 @@ void libera_arvore(no* arvore) {
     if (arvore == NULL) {
         return;
     }
-    if (arvore->folha == 0) {
+    if (!arvore->folha) {
         for (int i = 0; i <= arvore->n; i++) {
             libera_arvore(arvore->filhos[i]);
         }
@@ -38,6 +38,16 @@ int achar_posicao(int* lista,int n, int x) {
     return i;
 }
 
+int altura(no* arvore) {
+    if (arvore == NULL) {
+        return 0;
+    }
+    if (arvore->folha) {
+        return 1;
+    }
+    return 1 + altura(arvore->filhos[0]);
+}
+
 no* cria_arvore(int t) {
     no* raiz = malloc(sizeof(no));
     raiz->chaves = malloc((2*t - 1) * sizeof(int));
@@ -54,20 +64,20 @@ no* cria_arvore(int t) {
 
 no* divide_no(no* arvore, int t) {
     no* novo = cria_arvore(t);
-    arvore->n = t - 1;
 
     for (int i = t; i < 2*t - 1; i++) {
         novo->chaves[i - t] = arvore->chaves[i];
         novo->locais[i - t] = arvore->locais[i];
         novo->n++;
     }
-    if (arvore->folha == 0) {
+    if (!arvore->folha) {
         novo->folha = arvore->folha;
         for (int i = t; i < 2*t; i++) {
             novo->filhos[i - t] = arvore->filhos[i];
             arvore->filhos[i] = NULL;
         }
     }
+    arvore->n = t - 1;
     return novo;
 }
 
@@ -101,14 +111,12 @@ int divide_filho(no* arvore, int i, int t) {
     int chave_meio = arvore->filhos[i]->chaves[t - 1];
     posicao local_meio = arvore->filhos[i]->locais[t - 1];
 
-    int s = achar_posicao(arvore->chaves, arvore->n, chave_meio);
-    adicionar(arvore, s, chave_meio, local_meio.ini, local_meio.fim);
-    for (int k = arvore->n + 1; k > i; k--) {
-        arvore->filhos[k] = arvore->filhos[k - 1];
-    }
-
     no* novo = divide_no(arvore->filhos[i], t);
+    for (int k = arvore->n; k > i; k--) {
+        arvore->filhos[k + 1] = arvore->filhos[k];
+    }   
     arvore->filhos[i + 1] = novo;
+    adicionar(arvore, i, chave_meio, local_meio.ini, local_meio.fim);
     return chave_meio;
 }
 
@@ -125,8 +133,8 @@ no* inserir(no* arvore, int t, int x, long ini, long fim) {
     }
     
     int i = achar_posicao(arvore->chaves, arvore->n, x);
-    if (arvore->chaves[i - 1] == x) {
-        return arvore;
+    if (i < arvore->n && arvore->chaves[i] == x) {
+        return arvore;  
     }
 
     if (arvore->folha) {
@@ -139,14 +147,58 @@ no* inserir(no* arvore, int t, int x, long ini, long fim) {
         if (chave == x) {
             return arvore;
         }
-        else if (chave < x) {
-            return inserir(arvore->filhos[i], t, x, ini, fim);
-        }
-        else if (chave > x) {
-            return inserir(arvore->filhos[i + 1], t, x, ini, fim);
+        else if (x > chave) {
+            i++;
         }
     }
-    return inserir(arvore->filhos[i], t, x, ini, fim);
+    arvore->filhos[i] = inserir(arvore->filhos[i], t, x, ini, fim);
+    return arvore;
+}
+
+posicao* buscar(no* arvore, int x) {
+    if (arvore == NULL) {
+        return NULL;
+    }
+    if (arvore->n == 0) {
+        return NULL;
+    }
+
+    int i = 0;
+    while (i < arvore->n && arvore->chaves[i] < x) {
+        i++;
+    }
+    if (i < arvore->n && arvore->chaves[i] == x) {
+        return &arvore->locais[i];
+    }
+    if (arvore->folha) {
+        return NULL;
+    }
+    return buscar(arvore->filhos[i], x);
+}
+
+void imprimir_por_niveis(no* arvore, int h_atual, int h_alvo) {
+    if (arvore == NULL) {
+        return;
+    }
+
+    if (h_atual == h_alvo) {
+        printf("[");
+        for (int i = 0; i < arvore->n; i++) {
+            printf("%d", arvore->chaves[i]);
+            if (i < arvore->n - 1) {
+                printf(",");
+            }
+        }
+        printf("] ");
+        return;
+    }
+
+    if (!arvore->folha) {
+        for (int i = 0; i <= arvore->n; i++) {
+            imprimir_por_niveis(arvore->filhos[i], h_atual + 1, h_alvo);
+        }
+    }
+    return;
 }
 
 void imprimir_em_ordem(no* arvore) {
@@ -154,7 +206,7 @@ void imprimir_em_ordem(no* arvore) {
         return;
     }
 
-    if (arvore->folha == 0) {
+    if (!arvore->folha) {
         for (int i = 0; i <= arvore->n; i++) {
             imprimir_em_ordem(arvore->filhos[i]);
             if (i < arvore->n) {
@@ -191,8 +243,38 @@ int main(void) {
             scanf("%d %ld %ld", &x, &ini, &fim);
             arvore = inserir(arvore, grau, x, ini, fim);
         }
+        if (operacao == 'b') {
+            int x;
+            scanf("%d", &x);
+            posicao* local = buscar(arvore, x);
+            if (local == NULL) {
+                printf("%d nao esta na arvore\n", x);
+            }
+            else {
+                printf("%d: %ld %ld\n", x, local->ini, local->fim);
+            }
+        }
+        if (operacao == 'p') {
+            if (arvore == NULL || arvore->n == 0) {
+                printf("A arvore esta vazia.\n");
+            }
+            else {
+                int h = altura(arvore);
+                for (int i = 0; i < h; i ++) {
+                    printf("nivel %d: ", i);
+                    imprimir_por_niveis(arvore, 0, i);
+                    printf("\n");
+                }
+            }
+        }
         if (operacao == 'l') {
-            imprimir_em_ordem(arvore);
+            if (arvore == NULL || arvore->n == 0) {
+                printf("A arvore esta vazia.\n");
+            }
+            else {
+                imprimir_em_ordem(arvore);
+                printf("\n");
+            }
         }
         if (operacao == 'f') {
             status = 0;
