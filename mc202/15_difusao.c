@@ -144,7 +144,7 @@ int main(void) {
     int K;
     int D;
     scanf("%d %d %d %d", &n, &m, &K, &D);
-    Grafo* grafo = CriaGrafo(n, m);
+    Grafo* grafo = CriarGrafo(n, m);
     int iteracoes = Difusao(grafo, K, D);
     ImprimirVertices(grafo, iteracoes);
     LiberaGrafo(grafo);
