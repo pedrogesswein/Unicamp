@@ -3,19 +3,19 @@
 #include <stdint.h>
 
 typedef struct {
-    int chave;
-    int valor;
+    unsigned long chave;
+    long valor;
     int ocupado;
 } dado;
 
 typedef struct {
     dado* t1;
     dado* t2;
-    int n;
-    int m;
+    long n;
+    long m;
 } tabela;
 
-tabela* Inserir(tabela* T, int chave, int valor);
+tabela* Inserir(tabela* T, unsigned long chave, long valor);
 
 void LiberarMemoria(tabela* T) {
     if (T == NULL) {
@@ -27,15 +27,15 @@ void LiberarMemoria(tabela* T) {
     return;
 }
 
-tabela* CriarTabela(int n) {
-    int m = n/1.4 + 1;
+tabela* CriarTabela(long n) {
+    long m = n/1.4 + 1;
     tabela* nova = malloc(sizeof(tabela));
     nova->t1 = malloc((m) * sizeof(dado));
     nova->t2 = malloc((m) * sizeof(dado));
     nova->n = 0;
     nova->m = m;
 
-    for (int i = 0; i < m; i++) {
+    for (long i = 0; i < m; i++) {
         nova->t1[i].ocupado = 0;
         nova->t2[i].ocupado = 0;
     }
@@ -52,7 +52,7 @@ seeds são simplesmente constantes escolhidas para resultarem em um espalhamento
 interessante.
 =============================================================================*/
 
-uint32_t Transformar(uint32_t chave, uint32_t seed) {
+uint32_t Transformar(uint64_t chave, uint64_t seed) {
     chave ^= (chave >> 17);
     chave *= seed;
     chave ^= (chave >> 7);
@@ -60,23 +60,23 @@ uint32_t Transformar(uint32_t chave, uint32_t seed) {
     return chave;
 }
 
-int h1(int chave, int m) {
+long h1(unsigned long chave, long m) {
     return (Transformar(chave, 637291) % m);
 }
 
-int h2(int chave, int m) {
+long h2(unsigned long chave, long m) {
     return (Transformar(chave, 392483) % m);
 }
 
 /*=============================================================================
 =============================================================================*/
 
-dado* Buscar( tabela* T, int chave) {
+dado* Buscar(tabela* T, unsigned long chave) {
     if (T == NULL) {
         return NULL;
     }
-    int i1 = h1(chave, T->m);
-    int i2 = h2(chave, T->m);
+    long i1 = h1(chave, T->m);
+    long i2 = h2(chave, T->m);
     if (T->t1[i1].ocupado) {
         if (T->t1[i1].chave == chave) {
             return &T->t1[i1];
@@ -92,7 +92,7 @@ dado* Buscar( tabela* T, int chave) {
 
 tabela* Redimencionar(tabela* T) {
     tabela* novaT = CriarTabela(2.8 * T->m);
-    for (int i = 0; i < T->m; i++) {
+    for (long i = 0; i < T->m; i++) {
         if (T->t1[i].ocupado) {
             novaT = Inserir(novaT, T->t1[i].chave, T->t1[i].valor);
         }
@@ -104,7 +104,7 @@ tabela* Redimencionar(tabela* T) {
     return novaT;
 }
 
-tabela* Inserir(tabela* T, int chave, int valor) {
+tabela* Inserir(tabela* T, unsigned long chave, long valor) {
     if (T == NULL) {
         return T;
     }
@@ -119,7 +119,7 @@ tabela* Inserir(tabela* T, int chave, int valor) {
         T = Redimencionar(T);
     }
 
-    int i = h1(chave, T->m);
+    long i = h1(chave, T->m);
     dado* atual = &T->t1[i];
     dado aux;
     dado novo;
@@ -128,8 +128,8 @@ tabela* Inserir(tabela* T, int chave, int valor) {
     novo.ocupado = 1;
 
     int tabela_atual = 1;
-    int contagem = 0;
-    int limiar = T->m/2 + 1;
+    long contagem = 0;
+    long limiar = T->m/2 + 1;
     while (contagem < limiar) {
         if (!atual->ocupado) {
             *atual = novo;
@@ -157,7 +157,7 @@ tabela* Inserir(tabela* T, int chave, int valor) {
     return Inserir(T, novo.chave, novo.valor);
 }   
 
-void Remover(tabela* T, int chave) {
+void Remover(tabela* T, unsigned long chave) {
     if (T == NULL) {
         return;
     }
@@ -174,33 +174,33 @@ int main(void) {
     tabela* T = NULL;
     int status = 1;
     char operacao;
-    int n;
-    int chave;
-    int valor;
+    long n;
+    unsigned long chave;
+    long valor;
 
     while (status) {
         scanf(" %c", &operacao);
         if (operacao == 'c') {
-            scanf("%d", &n);
+            scanf("%ld", &n);
             LiberarMemoria(T);
             T = CriarTabela(n);
         }
         else if (operacao == 'i') {
-            scanf("%d %d", &chave, &valor);
+            scanf("%lu %ld", &chave, &valor);
             T = Inserir(T, chave, valor);
         }
         else if (operacao == 'r') {
-            scanf("%d", &chave);
+            scanf("%lu", &chave);
             Remover(T, chave);
         }
         else if (operacao == 'b') {
-            scanf("%d", &chave);
+            scanf("%lu", &chave);
             dado* busca = Buscar(T, chave);
             if (busca != NULL) {
-                printf("%d -> %d\n", chave, busca->valor);
+                printf("%lu -> %ld\n", chave, busca->valor);
             }
             else {
-                printf("%d -> !E\n", chave);
+                printf("%lu -> !E\n", chave);
             }
         }
         else if (operacao == 'f') {
