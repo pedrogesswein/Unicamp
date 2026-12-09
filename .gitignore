@@ -1,0 +1,6 @@
+*.out
+__pycache__/
+*.exe
+
+MC102/tarefa07/**/*.pgm
+MC102/tarefa08/**/*.out.json
